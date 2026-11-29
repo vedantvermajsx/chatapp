@@ -5,7 +5,7 @@ import { toast } from 'sonner';
 import LoaderMini from '../../common/Loader';
 import { useTheme } from '../../../contexts/ThemeContext';
 
-const MIN_ZOOM = -5;
+const MIN_ZOOM = 0;
 const MAX_ZOOM = 5;
 const MAX_FINE_ANGLE = 45;
 const FRAME_RATIO = 0.82;
