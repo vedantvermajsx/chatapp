@@ -3,6 +3,7 @@ import { X, Download } from "lucide-react";
 import { useTheme } from "../../../contexts/ThemeContext";
 import { useDownloads } from "../../../contexts/DownloadsContext";
 import { isSafeMediaUrl } from "../../../utils/mediaUrl.js";
+import VideoPlayer from "../Message/VideoPlayer";
 
 export const ImageZoomModal = ({
   imageUrl,
@@ -90,10 +91,10 @@ export const ImageZoomModal = ({
       {!displayUrl ? (
         <p className="text-white text-sm">This media link is not from a trusted source.</p>
       ) : isVideo ? (
-        <video
+        <VideoPlayer
           src={displayUrl}
-          controls
-          autoPlay
+          qualities={media?.qualities}
+          wrapperClassName="max-h-[85vh] max-w-[90vw]"
           className="max-h-[85vh] max-w-[90vw] rounded-lg shadow-2xl"
         />
       ) : (

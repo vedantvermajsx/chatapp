@@ -1,3 +1,19 @@
+const VIDEO_EXT = /\.(mp4|mov|avi|webm|mkv)$/i;
+
+// Video renditions. "hd" is always the original upload. Keep in sync with the backend's addQualities.js.
+export const VIDEO_HEIGHTS = [144, 360, 480, 720];
+
+export function buildVideoQualities(url) {
+  const qualities = {};
+  for (const height of VIDEO_HEIGHTS) {
+    qualities[`${height}p`] = url
+      .replace('/upload/', `/upload/c_limit,h_${height},q_auto/`)
+      .replace(VIDEO_EXT, '.mp4');
+  }
+  qualities.hd = url;
+  return qualities;
+}
+
 export function _addQualities(data) {
   if (!data.url || data.type === 'gif') {
     return data;
@@ -6,6 +22,10 @@ export function _addQualities(data) {
   data.low = data.url.replace("/upload", "/upload/fl_lossy,q_40").replace(/\.(mp4|mov|avi|webm|mkv)$/i, '.avif');
   data.mid = data.url.replace("/upload", "/upload/fl_lossy,q_60").replace(/\.(mp4|mov|avi|webm|mkv)$/i, '.avif');
   data.hd = data.url.replace("/upload", "/upload/fl_lossy,q_100").replace(/\.(mp4|mov|avi|webm|mkv)$/i, '.avif');
+
+  if (data.type === 'video') {
+    data.qualities = buildVideoQualities(data.url);
+  }
 
   return data;
 }

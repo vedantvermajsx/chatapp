@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { Play } from 'lucide-react';
 import LoaderMini from '../../common/Loader';
 import AudioPlayer from './AudioPlayer';
+import VideoPlayer from './VideoPlayer';
 import ProgressLoader from './ProgressLoader';
 import { cancelUpload } from '../../../services/uploadCancel.js';
 import { isSafeMediaUrl } from '../../../utils/mediaUrl.js';
@@ -88,10 +89,10 @@ function MediaContent({ msg, isOwn, theme }) {
       )}
 
       {media?.type === 'video' && showMedia && mediaUrl && (
-        <video
+        <VideoPlayer
           src={mediaUrl}
-          controls
-          autoPlay
+          qualities={isPending ? null : media?.qualities}
+          wrapperClassName="w-full"
           className="rounded-lg max-h-48 md:max-h-64 w-full"
           onDoubleClick={() => openZoom('video')}
         />

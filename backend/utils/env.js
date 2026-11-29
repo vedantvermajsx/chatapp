@@ -6,6 +6,13 @@ const first = (...names) => {
   return undefined;
 };
 
+/**
+ * Central place for backend configuration.
+ *
+ * Canonical names are MONGO_URI / CACHE_SERVICE_ROOT_URL / MESSAGE_BROKER_URL.
+ * The older documented names are accepted as aliases so existing deployments
+ * keep working while docs and .env.example converge on one set.
+ */
 export const env = {
   get mongoUri() {
     return first('MONGO_URI', 'MONGODB_URI') || 'mongodb://localhost:27017/chatnow';
