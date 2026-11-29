@@ -8,6 +8,7 @@ import messageService from '../../../services/message.service';
 import Avatar from '../../common/Avatar';
 import { useTheme } from '../../../contexts/ThemeContext';
 import BlockedUsersList from './BlockedUsersList';
+import ImageCropModal from './ImageCropModal';
 
 const GroupSettingsModal = ({ room, onClose, onUpdateSuccess }) => {
   const { theme } = useTheme();
@@ -17,6 +18,7 @@ const GroupSettingsModal = ({ room, onClose, onUpdateSuccess }) => {
   const [groupPic, setGroupPic] = useState(room.groupPic || '');
   const [isUploading, setIsUploading] = useState(false);
   const [isSaving, setIsSaving] = useState(false);
+  const [cropFile, setCropFile] = useState(null);
   const fileInputRef = useRef(null);
 
   const hasChanges = useMemo(() => {
@@ -27,8 +29,10 @@ const GroupSettingsModal = ({ room, onClose, onUpdateSuccess }) => {
     );
   }, [groupName, groupDescription, groupPic, room.groupName, room.groupDescription, room.groupPic]);
 
-  const handleFileUpload = async (e) => {
+  // Step 1: validate the picked file, then let the user crop / rotate it.
+  const handleFileSelect = (e) => {
     const file = e.target.files[0];
+    e.target.value = ''; // allow picking the same file again
     if (!file) return;
 
     if (!file.type.startsWith('image/')) {
@@ -41,10 +45,16 @@ const GroupSettingsModal = ({ room, onClose, onUpdateSuccess }) => {
       return;
     }
 
+    setCropFile(file);
+  };
+
+  // Step 2: upload the cropped result.
+  const handleCropConfirm = async (croppedFile) => {
+    setCropFile(null);
     setIsUploading(true);
 
     try {
-      const result = await messageService.uploadFile(file, 'avatar');
+      const result = await messageService.uploadFile(croppedFile, 'avatar');
       setGroupPic(result.url);
       toast.success('Image uploaded successfully');
     } catch (error) {
@@ -115,7 +125,16 @@ const GroupSettingsModal = ({ room, onClose, onUpdateSuccess }) => {
                 >
                   {isUploading ? <LoaderMini className="w-4 h-4 animate-spin" style={{ color: theme.otherUsernameColor }} /> : <Camera className="w-4 h-4" style={{ color: theme.otherUsernameColor }} />}
                 </button>
-                <input type="file" ref={fileInputRef} onChange={handleFileUpload} accept="image/*" className="hidden" />
+                <input type="file" ref={fileInputRef} onChange={handleFileSelect} accept="image/*" className="hidden" />
+                {cropFile && (
+                  <ImageCropModal
+                    file={cropFile}
+                    shape="round"
+                    title="Adjust group picture"
+                    onCancel={() => setCropFile(null)}
+                    onConfirm={handleCropConfirm}
+                  />
+                )}
               </div>
             </div>
 

@@ -22,9 +22,10 @@ export const ImageZoomModal = ({
       if (event.key === "Escape") onClose();
     };
     window.addEventListener("keydown", onKeyDown);
-    closeRef.current?.focus();
+    // For videos the player takes focus so its keyboard shortcuts (space, arrows, f, m) work at once.
+    if (mediaType !== "video") closeRef.current?.focus();
     return () => window.removeEventListener("keydown", onKeyDown);
-  }, [isOpen, onClose]);
+  }, [isOpen, onClose, mediaType]);
 
   const isLight =
     theme.background === "#e6e6e6" ||
@@ -94,8 +95,9 @@ export const ImageZoomModal = ({
         <VideoPlayer
           src={displayUrl}
           qualities={media?.qualities}
-          wrapperClassName="max-h-[85vh] max-w-[90vw]"
-          className="max-h-[85vh] max-w-[90vw] rounded-lg shadow-2xl"
+          autoFocus
+          wrapperClassName="max-h-[85vh] max-w-[90vw] shadow-2xl"
+          className="max-h-[85vh] max-w-[90vw]"
         />
       ) : (
         <img

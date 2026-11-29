@@ -35,7 +35,6 @@ export const loadJoinedRoomsHandler = async (
     ]);
 
     const fetched = Array.isArray(roomData.data) ? roomData.data : roomData?.rooms ?? [];
-    hasMore = roomData.hasMore;
 
     setJoinedRooms(prev => mergeByKey(prev, fetched, roomKey));
     joinedRooms = mergeByKey(cached, fetched, roomKey);
