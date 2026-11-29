@@ -29,10 +29,9 @@ function MediaContent({ msg, isOwn, theme }) {
 
   const imageBlock = (isVideoThumb = false) => (
     <div
-      className={`relative flex justify-center rounded-xl max-h-[230px] md:max-h-[307px] overflow-hidden ${!mediaLoaded ? 'min-h-[180px] md:min-h-[240px] min-w-[220px] md:min-w-[280px] w-full animate-pulse' : ''}`}
+      className={`relative rounded-xl overflow-hidden w-[300px] h-[300px] max-w-full ${!mediaLoaded ? 'animate-pulse' : ''}`}
       style={{
         backgroundColor: theme.isLight ? '#e5e7eb' : '#374151',
-        boxShadow: theme.isLight ? 'inset 0 2px 4px rgba(0,0,0,0.06)' : 'inset 0 2px 4px rgba(0,0,0,0.3)',
       }}
     >
       {!mediaLoaded && (
@@ -45,19 +44,19 @@ function MediaContent({ msg, isOwn, theme }) {
           src={thumbnailUrl}
           alt=""
           aria-hidden="true"
-          className="absolute inset-0 object-contain w-full h-full filter blur-[4px] opacity-50"
+          className="absolute inset-0 object-cover w-full h-full filter blur-[4px] opacity-50"
         />
       )}
       <button
         type="button"
-        className="w-full h-full flex items-center justify-center"
+        className="absolute inset-0 w-full h-full"
         aria-label={isVideoThumb ? 'Open video' : 'View image full size'}
         onClick={() => openZoom(isVideoThumb ? 'video' : undefined)}
       >
         <img
           src={thumbnailUrl}
           alt={isVideoThumb ? `Video thumbnail from ${msg.username || 'a user'}` : `Image shared by ${msg.username || 'a user'}`}
-          className={`object-contain w-full max-h-[230px] md:max-h-[307px] hover:opacity-90 transition ${!mediaLoaded ? 'opacity-0 absolute inset-0' : 'block rounded-xl opacity-100'}`}
+          className={`w-full h-full object-cover hover:opacity-90 transition ${!mediaLoaded ? 'opacity-0' : 'opacity-100'}`}
           loading="lazy"
           onLoad={() => setMediaLoaded(true)}
         />

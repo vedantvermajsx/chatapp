@@ -2,7 +2,7 @@ import { useEffect, useRef } from "react";
 import { X, Download } from "lucide-react";
 import { useDownloads } from "../../../contexts/DownloadsContext";
 import { isSafeMediaUrl } from "../../../utils/mediaUrl.js";
-import VideoPlayer from "../Message/VideoPlayer";
+import VideoPlayer from "../Message/VideoPlayerFull";
 
 export const ImageZoomModal = ({
   imageUrl,
@@ -84,9 +84,10 @@ export const ImageZoomModal = ({
       ) : isVideo ? (
         <VideoPlayer
           src={displayUrl}
+          qualities={media?.qualities}
           autoFocus
-          wrapperClassName="max-h-[92vh] max-w-[98vw] rounded-xl shadow-2xl"
-          className="max-h-[92vh] max-w-[98vw]"
+          wrapperClassName="max-h-[85vh] max-w-[90vw] shadow-2xl"
+          className="max-h-[85vh] max-w-[90vw]"
         />
       ) : (
         <img
