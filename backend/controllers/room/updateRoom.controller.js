@@ -1,4 +1,4 @@
-import Room from '../../models/room.model.js';
+import { enqueueRoomUpdate } from '../../utils/queueClient.js';
 import emitRoomUpdated from '../../emitters/roomUpdated.emitter.js';
 import roomCacheClient from '../../database/roomCacheClient.js';
 import transformCloudinaryUrl from '../../utils/transformCloudinaryUrl.js';
@@ -39,15 +39,21 @@ export async function updateRoom(req, res) {
       updates.groupPic = transformCloudinaryUrl(groupPic);
     }
     
-    const updatedRoom = await Room.findByIdAndUpdate(roomId, updates, { new: true }).select('-groupMembers');
-    if (!updatedRoom) {
+    const cached = await roomCacheClient.getRoomById(roomId);
+    if (!cached) {
       return res.status(404).json({ message: 'Room not found' });
     }
-    await roomCacheClient.refreshRoomCache(roomId);
+
+    updates.updatedAt = new Date();
+    const updatedRoom = { ...cached, ...updates };
+    await roomCacheClient.addRoomToCache(roomId, updatedRoom);
+    enqueueRoomUpdate(roomId, updates);
+
+    const { groupMembers, ...publicRoom } = updatedRoom;
+
+    emitRoomUpdated(publicRoom);
     
-    emitRoomUpdated(updatedRoom);
-    
-    res.json({ message: 'Room updated successfully', room: updatedRoom });
+    res.json({ message: 'Room updated successfully', room: publicRoom });
   } catch (err) {
     res.status(500).json({ message: err.message });
   }

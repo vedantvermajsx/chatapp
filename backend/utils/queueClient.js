@@ -18,6 +18,10 @@ export function enqueueRoomCreation({ room, creatorId }) {
   emitNewRoom(room);
 }
 
+export function enqueueRoomUpdate(roomId, updates) {
+  publish('room.updated', { roomId, updates });
+}
+
 export function enqueueRoomDeletion(roomId) {
   publish('room.deleted', { roomId });
 }

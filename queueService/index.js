@@ -7,6 +7,7 @@ import { handleGuestRegistered } from './processors/guest/guestRegistrationProce
 import { handleRoomCreated } from './processors/room/handleRoomCreated.js';
 import { handleMemberJoined } from './processors/room/handleMemberJoined.js';
 import { handleMemberLeft } from './processors/room/handleMemberLeft.js';
+import { handleRoomUpdated } from './processors/room/handleRoomUpdated.js';
 import { handleRoomDeleted } from './processors/room/handleRoomDeleted.js';
 import { handlePrivateUnread } from './processors/notification/handlePrivateUnread.js';
 import { handleRoomLastRead } from './processors/notification/handleRoomLastRead.js';
@@ -71,6 +72,7 @@ const roomQueue = new BatchQueue({
     if (_eventType === 'room.created') return handleRoomCreated(payload);
     if (_eventType === 'room.member.joined') return handleMemberJoined(payload);
     if (_eventType === 'room.member.left') return handleMemberLeft(payload);
+    if (_eventType === 'room.updated') return handleRoomUpdated(payload);
     if (_eventType === 'room.deleted') return handleRoomDeleted(payload);
   },
 });
@@ -135,6 +137,9 @@ async function start() {
 
   subscribe('room.member.left');
   on('room.member.left', (data) => roomQueue.add({ _eventType: 'room.member.left', ...data }));
+
+  subscribe('room.updated');
+  on('room.updated', (data) => roomQueue.add({ _eventType: 'room.updated', ...data }));
 
   subscribe('room.deleted');
   on('room.deleted', (data) => roomQueue.add({ _eventType: 'room.deleted', ...data }));

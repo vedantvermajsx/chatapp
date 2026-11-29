@@ -136,6 +136,11 @@ class RoomCacheService {
 
     room.groupMembers = [...new Set((room.groupMembers || []).map(String))];
 
+    const prev = this.roomsById.get(roomId);
+    if (prev && !prev.isDeleted && prev.groupName !== room.groupName) {
+      this.trie.remove(prev.groupName, roomId);
+    }
+
     this.roomsById.set(roomId, room);
     this.cachedAt.set(roomId, Date.now());
 
