@@ -2,7 +2,7 @@ import { X } from 'lucide-react';
 
 function ProgressLoader({ progress, onCancel }) {
     return (
-        <div className="absolute inset-0 flex items-center justify-center pointer-events-none z-10 rounded-lg bg-black/55">
+        <div className="absolute inset-0 flex items-center justify-center pointer-events-none z-10 rounded-xl bg-black/55">
             <div className="relative w-14 h-14">
                 <svg className="w-full h-full -rotate-90" viewBox="0 0 100 100">
                     <circle cx="50" cy="50" r="46" fill="none" stroke="rgba(255,255,255,0.25)" strokeWidth="6" />

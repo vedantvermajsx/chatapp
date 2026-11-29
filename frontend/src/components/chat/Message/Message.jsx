@@ -70,6 +70,8 @@ const Message = memo(function Message({ msg, isOwn, senderAvatar = null, gender 
   const showAvatar = !isOwn && (!grouped || !!replyTo);
   const emojiOnly = !msg.media && !replyTo && isEmojiOnly(msg.text);
   const hasBubble = !emojiOnly;
+  const hasMedia = ['image', 'video', 'gif'].includes(msg.media?.type); // audio keeps the normal padding
+  const inset = hasMedia ? 'px-2' : '';
 
   return (
     <article
@@ -101,7 +103,7 @@ const Message = memo(function Message({ msg, isOwn, senderAvatar = null, gender 
         </div>
       )}
 
-      <div className={`flex flex-col min-w-0 max-w-[80%] md:max-w-[65%] ${isOwn ? 'items-end' : 'items-start'}`}>
+      <div className={`flex flex-col min-w-0 ${hasMedia ? 'max-w-[96%] md:max-w-[78%]' : 'max-w-[80%] md:max-w-[65%]'} ${isOwn ? 'items-end' : 'items-start'}`}>
         {showName && (
           <span className="font-semibold text-[12px] truncate max-w-full mb-0.5 px-1" style={{ color: theme.otherUsernameColor }}>
             {msg?.username?.length > 20 ? `${msg.username.substring(0, 20)}…` : msg?.username}
@@ -109,7 +111,7 @@ const Message = memo(function Message({ msg, isOwn, senderAvatar = null, gender 
         )}
 
         <div
-          className={hasBubble ? 'rounded-2xl px-3 py-2 min-w-0 max-w-full' : 'min-w-0 max-w-full'}
+          className={hasBubble ? `rounded-2xl min-w-0 max-w-full ${hasMedia ? 'p-1' : 'px-3 py-2'}` : 'min-w-0 max-w-full'}
           onTouchStart={startPress}
           onTouchMove={cancelPress}
           onTouchEnd={cancelPress}
@@ -126,7 +128,7 @@ const Message = memo(function Message({ msg, isOwn, senderAvatar = null, gender 
             <button
               type="button"
               onClick={() => onReplyQuoteClick?.(replyTo)}
-              className="flex items-center gap-1.5 max-w-full text-left text-xs mb-1.5 px-2 py-1 rounded-md hover:opacity-80"
+              className={`flex items-center gap-1.5 max-w-full text-left text-xs mb-1.5 px-2 py-1 rounded-md hover:opacity-80 ${hasMedia ? 'mx-1 mt-1' : ''}`}
               style={{ backgroundColor: isOwn ? 'rgba(128,128,128,0.25)' : 'rgba(128,128,128,0.15)', borderLeft: `3px solid ${isOwn ? bubbleText : theme.otherUsernameColor}` }}
               aria-label={`Replying to ${replyTo.username || 'unknown user'}. Jump to message`}
             >
@@ -136,12 +138,12 @@ const Message = memo(function Message({ msg, isOwn, senderAvatar = null, gender 
             </button>
           )}
 
-          {msg?.media && <div className="mb-1"><MediaContent msg={msg} isOwn={isOwn} theme={theme} /></div>}
+          {msg?.media && (hasMedia ? <MediaContent msg={msg} isOwn={isOwn} theme={theme} /> : <div className="mb-1"><MediaContent msg={msg} isOwn={isOwn} theme={theme} /></div>)}
 
-          <TextContent text={msg?.text} textColor={bubbleText} bubbleBg={bubbleBg} accent={isOwn ? bubbleText : (theme.primary || theme.myMessageBubble)} isOwn={isOwn} />
+          <div className={inset}><TextContent text={msg?.text} textColor={bubbleText} bubbleBg={bubbleBg} accent={isOwn ? bubbleText : (theme.primary || theme.myMessageBubble)} isOwn={isOwn} /></div>
 
           {hasBubble && (
-            <div className="flex items-center justify-end gap-1 mt-0.5 -mb-0.5">
+            <div className={`flex items-center justify-end gap-1 mt-0.5 ${hasMedia ? 'px-2 pb-0.5' : '-mb-0.5'}`}>
               <time className="text-[10px] whitespace-nowrap" style={{ color: muted }}>{time}</time>
               {msg.isPending && <LoaderMini className="w-3 h-3 animate-spin flex-shrink-0" style={{ color: muted }} aria-label="Sending" />}
             </div>

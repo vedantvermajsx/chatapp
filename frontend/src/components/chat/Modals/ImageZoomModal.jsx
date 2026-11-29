@@ -1,6 +1,5 @@
 import { useEffect, useRef } from "react";
 import { X, Download } from "lucide-react";
-import { useTheme } from "../../../contexts/ThemeContext";
 import { useDownloads } from "../../../contexts/DownloadsContext";
 import { isSafeMediaUrl } from "../../../utils/mediaUrl.js";
 import VideoPlayer from "../Message/VideoPlayer";
@@ -12,7 +11,6 @@ export const ImageZoomModal = ({
   isOpen,
   onClose,
 }) => {
-  const { theme } = useTheme();
   const { startDownload } = useDownloads();
   const closeRef = useRef(null);
 
@@ -26,14 +24,6 @@ export const ImageZoomModal = ({
     if (mediaType !== "video") closeRef.current?.focus();
     return () => window.removeEventListener("keydown", onKeyDown);
   }, [isOpen, onClose, mediaType]);
-
-  const isLight =
-    theme.background === "#e6e6e6" ||
-    theme.background === "#e0f7fa" ||
-    theme.background === "#fff3e0" ||
-    theme.background === "#e8f5e9" ||
-    theme.background === "#f3e5f5" ||
-    theme.background === "#fce4ec";
 
   if (!isOpen) return null;
 
@@ -74,7 +64,7 @@ export const ImageZoomModal = ({
 
   return (
     <div
-      className="fixed inset-0 z-50 flex items-center justify-center bg-black/85"
+      className="fixed inset-0 z-50 flex items-center justify-center bg-black/90"
       onClick={handleBackgroundClick}
       role="dialog"
       aria-modal="true"
@@ -84,9 +74,9 @@ export const ImageZoomModal = ({
         ref={closeRef}
         onClick={onClose}
         aria-label="Close media preview"
-        className="absolute top-4 right-4 z-10 rounded-full p-2 text-white/80 transition-colors hover:bg-white/10 hover:text-white"
+        className="absolute top-3 right-3 z-10 rounded-full bg-black/50 p-1.5 text-white/90 backdrop-blur-sm transition-colors hover:bg-black/70 hover:text-white"
       >
-        <X className="h-7 w-7" />
+        <X className="h-5 w-5" />
       </button>
 
       {!displayUrl ? (
@@ -94,51 +84,36 @@ export const ImageZoomModal = ({
       ) : isVideo ? (
         <VideoPlayer
           src={displayUrl}
-          qualities={media?.qualities}
           autoFocus
-          wrapperClassName="max-h-[85vh] max-w-[90vw] shadow-2xl"
-          className="max-h-[85vh] max-w-[90vw]"
+          wrapperClassName="max-h-[92vh] max-w-[98vw] rounded-xl shadow-2xl"
+          className="max-h-[92vh] max-w-[98vw]"
         />
       ) : (
         <img
           src={displayUrl}
           alt="Zoomed"
-          className="max-h-[85vh] max-w-[90vw] rounded-lg object-contain shadow-2xl"
+          className="max-h-[92vh] max-w-[98vw] rounded-xl object-contain shadow-2xl"
         />
       )}
 
-      <div className="absolute bottom-6 left-1/2 flex -translate-x-1/2 items-center gap-3">
+      <div className="absolute bottom-4 left-1/2 flex -translate-x-1/2 items-center gap-2">
         {hasQualities ? (
           qualities.map(({ label, url }) => (
             <button
               key={label}
               onClick={() => handleDownload(url, label.toLowerCase())}
-              className="flex items-center gap-2 rounded-xl px-4 py-2.5 text-sm font-semibold transition-[filter] hover:brightness-110 active:brightness-95"
-              style={{
-                backgroundColor: isLight
-                  ? "#ffffff"
-                  : "#1e1e1e",
-                color: isLight ? "#1f2937" : "#f3f4f6",
-                boxShadow: "0 4px 16px rgba(0,0,0,0.25)",
-              }}
+              className="flex items-center gap-1.5 rounded-full bg-black/55 px-3 py-1.5 text-xs font-medium text-white/90 backdrop-blur-sm transition-colors hover:bg-black/75 hover:text-white"
             >
-              <Download className="h-4 w-4" />
+              <Download className="h-3.5 w-3.5" />
               {label}
             </button>
           ))
         ) : (
           <button
             onClick={() => handleDownload(imageUrl, "original")}
-            className="flex items-center gap-2 rounded-xl px-5 py-2.5 text-sm font-semibold transition-[filter] hover:brightness-110 active:brightness-95"
-            style={{
-              backgroundColor: isLight
-                ? "#ffffff"
-                : "#1e1e1e",
-              color: isLight ? "#1f2937" : "#f3f4f6",
-              boxShadow: "0 4px 16px rgba(0,0,0,0.25)",
-            }}
+            className="flex items-center gap-1.5 rounded-full bg-black/55 px-3 py-1.5 text-xs font-medium text-white/90 backdrop-blur-sm transition-colors hover:bg-black/75 hover:text-white"
           >
-            <Download className="h-4 w-4" />
+            <Download className="h-3.5 w-3.5" />
             Download
           </button>
         )}

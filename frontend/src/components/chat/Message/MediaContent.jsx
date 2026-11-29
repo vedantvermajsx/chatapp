@@ -29,7 +29,7 @@ function MediaContent({ msg, isOwn, theme }) {
 
   const imageBlock = (isVideoThumb = false) => (
     <div
-      className={`mt-2 relative flex justify-center rounded-lg max-h-48 md:max-h-64 overflow-hidden ${!mediaLoaded ? 'min-h-[150px] md:min-h-[200px] min-w-[150px] md:min-w-[200px] w-full animate-pulse' : ''}`}
+      className={`relative flex justify-center rounded-xl max-h-[230px] md:max-h-[307px] overflow-hidden ${!mediaLoaded ? 'min-h-[180px] md:min-h-[240px] min-w-[220px] md:min-w-[280px] w-full animate-pulse' : ''}`}
       style={{
         backgroundColor: theme.isLight ? '#e5e7eb' : '#374151',
         boxShadow: theme.isLight ? 'inset 0 2px 4px rgba(0,0,0,0.06)' : 'inset 0 2px 4px rgba(0,0,0,0.3)',
@@ -57,7 +57,7 @@ function MediaContent({ msg, isOwn, theme }) {
         <img
           src={thumbnailUrl}
           alt={isVideoThumb ? `Video thumbnail from ${msg.username || 'a user'}` : `Image shared by ${msg.username || 'a user'}`}
-          className={`object-contain w-full max-h-48 md:max-h-64 hover:opacity-90 transition ${!mediaLoaded ? 'opacity-0 absolute inset-0' : 'block rounded-lg opacity-100'}`}
+          className={`object-contain w-full max-h-[230px] md:max-h-[307px] hover:opacity-90 transition ${!mediaLoaded ? 'opacity-0 absolute inset-0' : 'block rounded-xl opacity-100'}`}
           loading="lazy"
           onLoad={() => setMediaLoaded(true)}
         />
@@ -74,11 +74,11 @@ function MediaContent({ msg, isOwn, theme }) {
       {shouldAutoRender && imageBlock()}
 
       {media?.type === 'video' && !showMedia && thumbnailUrl && (
-        <button type="button" className="relative cursor-pointer w-full" onClick={() => setShowMedia(true)}>
+        <button type="button" className="relative block cursor-pointer w-full overflow-hidden rounded-xl bg-black min-w-[220px] md:min-w-[280px]" onClick={() => setShowMedia(true)}>
           <img
             src={thumbnailUrl}
             alt={`Video thumbnail from ${msg.username || 'a user'}`}
-            className="rounded-lg max-h-64 w-full object-contain"
+            className="max-h-[230px] md:max-h-[307px] w-full object-contain"
           />
           <div className="absolute inset-0 flex items-center justify-center" aria-hidden="true">
             <div className="bg-black/60 rounded-full p-3">
@@ -92,8 +92,9 @@ function MediaContent({ msg, isOwn, theme }) {
         <VideoPlayer
           src={mediaUrl}
           qualities={isPending ? null : media?.qualities}
-          wrapperClassName="w-full"
-          className="rounded-lg max-h-48 md:max-h-64 w-full"
+          preferredQuality="360p"
+          wrapperClassName="w-full min-w-[220px] md:min-w-[280px] rounded-xl"
+          className="max-h-[230px] md:max-h-[307px] w-full"
           onDoubleClick={() => openZoom('video')}
         />
       )}

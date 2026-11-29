@@ -92,9 +92,7 @@ const GroupSettingsModal = ({ room, onClose, onUpdateSuccess }) => {
           <h2 className="text-xl font-bold" style={{ color: theme.otherMessageText }}>Group Settings</h2>
           <button onClick={onClose} className="p-2 rounded-full transition-all" style={{
             backgroundColor: theme.background,
-            boxShadow: isLight
-              ? '0px 1px 1px rgba(0,0,0,0.1), -1px -1px 1px rgba(255,255,255,0.8)'
-              : '0px 1px 1px rgba(0,0,0,0.4), -1px -1px 1px rgba(255,255,255,0.05)'
+            boxShadow: isLight ? '0 1px 2px rgba(0,0,0,0.06)' : '0 1px 2px rgba(0,0,0,0.28)'
           }}>
             <X className="w-5 h-5" style={{ color: theme.otherUsernameColor }} />
           </button>
@@ -105,9 +103,7 @@ const GroupSettingsModal = ({ room, onClose, onUpdateSuccess }) => {
             <div className="flex flex-col items-center gap-4">
               <div className="relative">
                 <Avatar url={groupPic} name={groupName} size={24} className="w-24 h-24 text-3xl" style={{
-                  boxShadow: isLight
-                    ? 'inset 1px 1px 3px rgba(0,0,0,0.1), inset -1px -1px 3px rgba(255,255,255,0.8)'
-                    : 'inset 1px 1px 3px rgba(0,0,0,0.4), inset -1px -1px 3px rgba(255,255,255,0.05)'
+                  boxShadow: 'none'
                 }} isGroup />
                 <button
                   type="button"
@@ -116,9 +112,7 @@ const GroupSettingsModal = ({ room, onClose, onUpdateSuccess }) => {
                   className="absolute bottom-0 right-0 p-2 rounded-full transition-all border"
                   style={{
                     backgroundColor: theme.background,
-                    boxShadow: isLight
-                      ? '2px 2px 4px rgba(0,0,0,0.1), -2px -2px 4px rgba(255,255,255,0.8)'
-                      : '2px 2px 4px rgba(0,0,0,0.4), -2px -2px 4px rgba(255,255,255,0.05)',
+                    boxShadow: isLight ? '0 1px 2px rgba(0,0,0,0.06)' : '0 1px 2px rgba(0,0,0,0.28)',
                     borderColor: isLight ? '#e2e8f0' : '#4a5568'
                   }}
                   title="Upload group picture"
@@ -148,9 +142,7 @@ const GroupSettingsModal = ({ room, onClose, onUpdateSuccess }) => {
                 style={{
                   backgroundColor: theme.background,
                   color: theme.otherMessageText,
-                  boxShadow: isLight
-                    ? 'inset 1px 1px 2px rgba(0,0,0,0.1), inset -1px -1px 2px rgba(255,255,255,0.8)'
-                    : 'inset 1px 1px 2px rgba(0,0,0,0.4), inset -1px -2px 2px rgba(255,255,255,0.05)'
+                  boxShadow: isLight ? 'inset 0 0 0 1px rgba(0,0,0,0.06)' : 'inset 0 0 0 1px rgba(255,255,255,0.08)'
                 }}
                 required
               />
@@ -166,9 +158,7 @@ const GroupSettingsModal = ({ room, onClose, onUpdateSuccess }) => {
                 style={{
                   backgroundColor: theme.background,
                   color: theme.otherMessageText,
-                  boxShadow: isLight
-                    ? 'inset 1px 1px 2px rgba(0,0,0,0.1), inset -1px -1px 2px rgba(255,255,255,0.8)'
-                    : 'inset 1px 1px 2px rgba(0,0,0,0.4), inset -1px -2px 2px rgba(255,255,255,0.05)'
+                  boxShadow: isLight ? 'inset 0 0 0 1px rgba(0,0,0,0.06)' : 'inset 0 0 0 1px rgba(255,255,255,0.08)'
                 }}
                 placeholder="Group description..."
                 required
@@ -193,9 +183,7 @@ const GroupSettingsModal = ({ room, onClose, onUpdateSuccess }) => {
             style={{
               backgroundColor: theme.background,
               color: theme.primary || theme.myMessageBubble,
-              boxShadow: isLight
-                ? 'inset 1px 1px 2px rgba(0,0,0,0.1), inset -1px -1px 2px rgba(255,255,255,0.8)'
-                : 'inset 1px 1px 2px rgba(0,0,0,0.4), inset -1px -2px 2px rgba(255,255,255,0.05)'
+              boxShadow: isLight ? 'inset 0 0 0 1px rgba(0,0,0,0.06)' : 'inset 0 0 0 1px rgba(255,255,255,0.08)'
             }}
           >
             {isSaving ? (
