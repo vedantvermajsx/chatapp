@@ -104,6 +104,7 @@ function VideoPlayer({
   const [hud, setHud] = useState('');
   const [width, setWidth] = useState(0);
   const [height, setHeight] = useState(0);
+  const [lockedSize, setLockedSize] = useState(null); // keeps the player size stable when quality changes
 
   const compact = width > 0 && width < COMPACT_WIDTH;
   const canPip = typeof document !== 'undefined' && !!document.pictureInPictureEnabled;
@@ -253,6 +254,11 @@ function VideoPlayer({
   const selectQuality = (key) => {
     setMenu('closed');
     if (key === quality) return;
+    const el = containerRef.current;
+    if (el && !lockedSize && !isFullscreen) {
+      const r = el.getBoundingClientRect();
+      setLockedSize({ w: r.width, h: r.height });
+    }
     const video = videoRef.current;
     resumeRef.current = video ? { time: video.currentTime, wasPlaying: !video.paused } : null;
     previousKeyRef.current = quality;
@@ -492,6 +498,7 @@ function VideoPlayer({
       role="group"
       aria-label="Video player"
       onKeyDown={handleKeyDown}
+      style={!isFullscreen && lockedSize ? { width: lockedSize.w, height: lockedSize.h } : undefined}
       onPointerDown={(e) => {
         pointerTypeRef.current = e.pointerType;
       }}
@@ -513,7 +520,7 @@ function VideoPlayer({
         loop={loop}
         playsInline
         preload="metadata"
-        className={isFullscreen ? 'block h-full w-full object-contain' : `block ${className}`}
+        className={isFullscreen || lockedSize ? 'block h-full w-full object-cover' : `block ${className}`}
         onClick={handleVideoClick}
         onDoubleClick={handleVideoDoubleClick}
         onLoadedMetadata={handleLoadedMetadata}
