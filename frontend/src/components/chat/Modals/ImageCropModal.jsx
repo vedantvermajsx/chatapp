@@ -5,10 +5,10 @@ import { toast } from 'sonner';
 import LoaderMini from '../../common/Loader';
 import { useTheme } from '../../../contexts/ThemeContext';
 
-const MIN_ZOOM = 1;
+const MIN_ZOOM = -5;
 const MAX_ZOOM = 5;
 const MAX_FINE_ANGLE = 45;
-const FRAME_RATIO = 0.82; // crop frame size relative to the stage
+const FRAME_RATIO = 0.82;
 const MAX_OUTPUT_PX = 1024;
 const NUDGE_PX = 12;
 
@@ -16,13 +16,6 @@ const clamp = (v, lo, hi) => Math.min(hi, Math.max(lo, v));
 const toRad = (deg) => (deg * Math.PI) / 180;
 const rotate = (x, y, rad) => [x * Math.cos(rad) - y * Math.sin(rad), x * Math.sin(rad) + y * Math.cos(rad)];
 
-/**
- * Geometry of the editor. The image is rotated by `angle` and scaled by `scale` around its
- * centre; the crop frame (a `frame`×`frame` square) is fixed at the stage centre.
- * `u` is the frame centre expressed in the image's own (pre-rotation) pixel space, relative
- * to the image centre. Keeping the pan in that space makes zoom/rotate keep the same subject
- * under the frame. The frame must stay fully inside the image, which bounds u to ±halfX/halfY.
- */
 function getGeometry(nw, nh, frame, angle, zoom) {
   const rad = toRad(angle);
   const spread = Math.abs(Math.cos(rad)) + Math.abs(Math.sin(rad));
@@ -65,10 +58,8 @@ async function renderCrop({ image, nw, nh, frame, offset, scale, angle, mime }) 
 /**
  * Crop / rotate / zoom an image before it is uploaded as a profile or group picture.
  *
- * Drag the picture to choose the part inside the frame; mouse wheel, pinch or the slider zoom;
- * the buttons rotate by 90° and the "Straighten" slider fine-tunes the angle. Arrow keys nudge,
- * +/- zoom, Enter applies, Esc cancels. `onConfirm` receives the cropped image as a File.
- */
+ * */
+
 const ImageCropModal = ({ file, shape = 'round', title = 'Adjust picture', onCancel, onConfirm }) => {
   const { theme } = useTheme();
   const isLight = ['#e6e6e6', '#e0f7fa', '#fff3e0', '#e8f5e9', '#f3e5f5', '#fce4ec'].includes(theme.background);
@@ -82,8 +73,8 @@ const ImageCropModal = ({ file, shape = 'round', title = 'Adjust picture', onCan
   const [stageSize, setStageSize] = useState(0);
   const [u, setU] = useState({ x: 0, y: 0 });
   const [zoom, setZoom] = useState(1);
-  const [quarter, setQuarter] = useState(0); // number of 90° turns
-  const [fine, setFine] = useState(0); // -45..45 degrees
+  const [quarter, setQuarter] = useState(0);
+  const [fine, setFine] = useState(0);
   const [isDragging, setIsDragging] = useState(false);
   const [isApplying, setIsApplying] = useState(false);
 
@@ -202,7 +193,6 @@ const ImageCropModal = ({ file, shape = 'round', title = 'Adjust picture', onCan
     beginGesture();
   };
 
-  // Wheel zoom needs a non-passive listener so the page behind does not scroll.
   useEffect(() => {
     const el = stageRef.current;
     if (!el) return undefined;
@@ -301,8 +291,8 @@ const ImageCropModal = ({ file, shape = 'round', title = 'Adjust picture', onCan
   }
 
   const neumorph = isLight
-    ? '2px 2px 4px rgba(0,0,0,0.1), -2px -2px 4px rgba(255,255,255,0.8)'
-    : '2px 2px 4px rgba(0,0,0,0.4), -2px -2px 4px rgba(255,255,255,0.05)';
+    ? '1px 1px 2px rgba(0,0,0,0.1), -0px -0px 2px rgba(255,255,255,0.4)'
+    : '1px 1px 2px rgba(0,0,0,0.4), -0px -0px 2px rgba(255,255,255,0.05)';
   const iconButton =
     'flex h-10 w-10 items-center justify-center rounded-full transition-all hover:brightness-110 active:scale-95 disabled:opacity-50';
   const iconButtonStyle = { backgroundColor: theme.background, boxShadow: neumorph, color: theme.otherUsernameColor };
@@ -339,9 +329,8 @@ const ImageCropModal = ({ file, shape = 'round', title = 'Adjust picture', onCan
             onPointerUp={onPointerUp}
             onPointerCancel={onPointerUp}
             onKeyDown={onStageKeyDown}
-            className={`relative mx-auto aspect-square w-full max-w-[380px] touch-none select-none overflow-hidden rounded-xl bg-black outline-none focus-visible:ring-2 ${
-              isDragging ? 'cursor-grabbing' : 'cursor-grab'
-            }`}
+            className={`relative mx-auto aspect-square w-full max-w-[380px] touch-none select-none overflow-hidden rounded-xl bg-black outline-none focus-visible:ring-2 ${isDragging ? 'cursor-grabbing' : 'cursor-grab'
+              }`}
           >
             {image && <img src={image.src} alt="" draggable={false} style={imageStyle} />}
 
