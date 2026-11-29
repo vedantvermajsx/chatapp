@@ -2,7 +2,7 @@ import rateLimit from 'express-rate-limit';
 
 export const internalLimiter = rateLimit({
   windowMs: parseInt(process.env.RATE_LIMIT_WINDOW_MS, 10) || 60 * 1000, 
-  max:50000,
+  max: parseInt(process.env.RATE_LIMIT_MAX, 10) || 50000,
   standardHeaders: true,
   legacyHeaders: false,
   handler: (req, res) => {

@@ -1,11 +1,19 @@
 import { authenticate } from './auth.middleware.js';
 
 export const socketAuthMiddleware = (socket, next) => {
-  let token = socket.handshake.auth?.token;
+  // Accept either the raw token or a "Bearer <token>" value, then normalize to
+  // the raw token before handing it to the shared auth middleware.
+  const stripBearer = (value) => {
+    if (typeof value !== 'string') return null;
+    const match = /^Bearer\s+(.+)$/i.exec(value.trim());
+    return (match ? match[1] : value).trim() || null;
+  };
+
+  let token = stripBearer(socket.handshake.auth?.token);
   
   const authHeader = socket.handshake.headers?.authorization;
-  if (!token && authHeader && authHeader.startsWith('Bearer ')) {
-    token = authHeader.split(' ')[1];
+  if (!token && authHeader) {
+    token = stripBearer(authHeader);
   }
 
   if (!token && socket.handshake.headers?.cookie) {
@@ -14,7 +22,7 @@ export const socketAuthMiddleware = (socket, next) => {
       acc[name] = value.join('=');
       return acc;
     }, {});
-    token = cookies.token || token;
+    token = stripBearer(cookies.token) || token;
   }
 
   const req = {

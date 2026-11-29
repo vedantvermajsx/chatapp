@@ -10,6 +10,9 @@ dotenv.config();
 
 import ServerHealthManager from './ServerHealthManager.js';
 import LoadBalancerQueue from './LoadBalancerQueue.js';
+import { getClientIp, getClientOrigins } from './utils/clientInfo.js';
+
+export { getClientOrigins };
 
 class LoadBalancer {
   constructor(servers, options = {}) {
@@ -58,22 +61,20 @@ class LoadBalancer {
         agent,
       });
 
-      proxy.on('error', (err, req, res) => {
+      proxy.on('error', (err, _req, res) => {
         console.error(
           `[${new Date().toISOString()}] [LB] Proxy error (${server}):`,
           err.message
         );
         this.healthManager.markUnhealthy(server);
 
-        if (res && !res.headersSent && typeof res.writeHead === 'function') {
-          if (res.status) {
-            this.queue.handleProxyError(req, res, server);
-          } else {
+        if (!res || typeof res.status !== 'function') {
+          if (res && !res.headersSent && typeof res.writeHead === 'function') {
             res.writeHead(502);
             res.end('Bad gateway');
+          } else if (res && res.destroy) {
+            res.destroy();
           }
-        } else if (res && res.destroy) {
-          res.destroy();
         }
       });
 
@@ -104,9 +105,13 @@ class LoadBalancer {
     this.app = express();
     this.app.set('trust proxy', 1);
 
+    const allowedOrigins = new Set(getClientOrigins());
     this.app.use(
       cors({
-        origin: process.env.CLIENT_URL,
+        origin: (origin, callback) => {
+          if (!origin || allowedOrigins.has(origin)) return callback(null, true);
+          return callback(new Error('Not allowed by CORS'));
+        },
         methods: 'GET,POST,PUT,DELETE,PATCH,OPTIONS',
         allowedHeaders: 'Content-Type,Authorization',
         maxAge: 86400,
@@ -120,20 +125,8 @@ class LoadBalancer {
   }
 
   setupRequestLogger() {
-    this.app.use((req, res, next) => {
-     // const start = Date.now();
-      // console.log(
-      //   `[${new Date().toISOString()}] ${req.method} ${req.originalUrl} from ${req.ip} - Started`
-      // );
-
-      // res.on('finish', () => {
-      //   console.log(
-      //     `[${new Date().toISOString()}] ${req.method} ${req.originalUrl} - ${res.statusCode} (${Date.now() - start}ms)`
-      //   );
-      // });
-
-      next();
-    });
+    // Request logging is intentionally disabled on the hot path. Use the
+    // structured logs in the backend services when debugging requests.
   }
 
   setupRateLimiter() {
@@ -159,11 +152,11 @@ class LoadBalancer {
     });
 
     this.app.use(async (req, res) => {
-      this.stampClientIp(req);
+      const clientIp = this.stampClientIp(req);
       const isSocketIO = req.path.startsWith('/socket.io');
 
       if (isSocketIO) {
-        const target = this.getStickyServer(this.getClientIp(req));
+        const target = this.getStickyServer(clientIp);
         if (!target) {
           return res.status(502).json({ error: 'No healthy backend servers available' });
         }
@@ -187,22 +180,21 @@ class LoadBalancer {
   }
 
   getClientIp(req) {
-    const cf = req.headers['cf-connecting-ip'] || req.headers['true-client-ip'];
-    if (cf) return String(cf).trim();
-    if (req.ip) return req.ip;
-    const xff = req.headers['x-forwarded-for'];
-    if (xff) {
-      const parts = xff.split(',').map((s) => s.trim()).filter(Boolean);
-      if (parts.length) return parts[parts.length - 1];
-    }
-    return req.socket?.remoteAddress || '0.0.0.0';
+    return getClientIp(req);
   }
 
   stampClientIp(req) {
+    const clientIp = this.getClientIp(req);
+
+    delete req.headers['cf-connecting-ip'];
+    delete req.headers['true-client-ip'];
+    delete req.headers['x-forwarded-for'];
     delete req.headers['x-client-ip'];
     delete req.headers['x-lb-secret'];
-    req.headers['x-client-ip'] = this.getClientIp(req);
+
+    req.headers['x-client-ip'] = clientIp;
     if (process.env.LB_SECRET) req.headers['x-lb-secret'] = process.env.LB_SECRET;
+    return clientIp;
   }
 
   
@@ -257,15 +249,8 @@ class LoadBalancer {
       socket.setNoDelay(true); // Disable Nagle's algorithm for lower latency
     });
 
-    
-    
-    
-    
-    
-    
     this.server.on('upgrade', (req, socket, head) => {
-      this.stampClientIp(req);
-      const clientIp = req.headers['x-client-ip'];
+      const clientIp = this.stampClientIp(req);
       const target = this.getStickyServer(clientIp);
 
       if (!target) {

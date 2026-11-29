@@ -10,12 +10,6 @@ export const loadJoinedRoomsHandler = async (
   setUnreadCounts,
   socket
 ) => {
-  let hasMore=true;
-
-  if(!hasMore){
-    return;
-  }
-
   const subscribeAll = (rooms) => {
     if (!socket || !Array.isArray(rooms)) return;
     rooms.forEach(r => {

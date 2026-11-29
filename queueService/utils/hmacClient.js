@@ -17,8 +17,9 @@ export function buildSignatureHeaders(method, fullPath, body = '') {
   const HMAC_SECRET = requireSecret();
   const SERVICE_ID = process.env.SERVICE_ID || 'queueservice';
   const timestamp = Date.now().toString();
+  const nonce = crypto.randomUUID();
   const bodyHash = sha256(body);
-  const signingString = `${method.toUpperCase()}\n${fullPath}\n${timestamp}\n${bodyHash}`;
+  const signingString = `${method.toUpperCase()}\n${fullPath}\n${timestamp}\n${nonce}\n${bodyHash}`;
   const signature = crypto
     .createHmac('sha256', HMAC_SECRET)
     .update(signingString, 'utf8')
@@ -27,6 +28,7 @@ export function buildSignatureHeaders(method, fullPath, body = '') {
   return {
     'x-service-id': SERVICE_ID,
     'x-timestamp': timestamp,
+    'x-nonce': nonce,
     'x-signature': signature,
   };
 }
@@ -65,12 +67,13 @@ export function signWsMessage(msgObj) {
   const HMAC_SECRET = requireSecret();
   const SERVICE_ID = process.env.SERVICE_ID || 'queueservice';
   const timestamp = Date.now().toString();
+  const nonce = crypto.randomUUID();
   const payloadStr = msgObj.payload !== undefined ? JSON.stringify(msgObj.payload) : '';
-  const signingString = `${msgObj.type}\n${msgObj.channel || ''}\n${timestamp}\n${payloadStr}`;
+  const signingString = `${msgObj.type}\n${msgObj.channel || ''}\n${timestamp}\n${nonce}\n${payloadStr}`;
   const signature = crypto
     .createHmac('sha256', HMAC_SECRET)
     .update(signingString, 'utf8')
     .digest('hex');
 
-  return { ...msgObj, serviceId: SERVICE_ID, timestamp, signature };
+  return { ...msgObj, serviceId: SERVICE_ID, timestamp, nonce, signature };
 }

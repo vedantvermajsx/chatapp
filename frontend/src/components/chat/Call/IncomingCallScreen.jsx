@@ -6,7 +6,7 @@ const IncomingCallScreen = () => {
   const { incomingCall, acceptCall, rejectCall } = useCall();
   const { theme } = useTheme();
 
-  const temp = 'https://res.cloudinary.com/dfxi4ihfs/image/upload/w_50,h_50,c_fill/v1782369805/male_g68rxt.avif';
+  const temp = 'https://res.cloudinary.com/dfxi4ihfs/image/upload/w_200,h_200,c_fill/v1782369805/male_g68rxt.avif';
 
   if (!incomingCall) return null;
 
@@ -36,7 +36,7 @@ const IncomingCallScreen = () => {
             <div className="absolute inset-0 rounded-full" style={{ backgroundColor: theme?.background }} />
             <div className="absolute inset-[3px] rounded-full overflow-hidden shadow-xl bg-gray-200">
               <img
-                src={caller?.avatar?.replace('w_50,h_50,c_fill', 'w_100,h_100,c_fill') || temp}
+                src={caller?.avatar || temp}
                 alt="Caller"
                 loading="eager"
                 decoding="async"

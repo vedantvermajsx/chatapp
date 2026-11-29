@@ -87,6 +87,8 @@ export const useChatSocket = (user, {
   setHasMoreNewerMessages
 }) => {
   const socketRef = useRef(null);
+  // Expose the live instance as state so consumers re-render once it exists.
+  const [socket, setSocket] = useState(null);
   const userRef = useRef(user);
   const currentRoomRef = useRef(currentRoom);
   const currentPrivateChatRef = useRef(currentPrivateChat);
@@ -117,26 +119,33 @@ export const useChatSocket = (user, {
         socketRef.current.disconnect();
         socketRef.current = null;
       }
-      return;
-    }
-    const token = localStorage.getItem('token');
-    if (!socketRef.current) {
-      socketRef.current = io(import.meta.env.VITE_LOAD_BALENCER_URL, {
-        transports: ['websocket', 'polling'],
-        withCredentials: true,
-        perMessageDeflate: true,
-        reconnection: true,
-        reconnectionAttempts: 1000,
-        reconnectionDelay: 3000,
-        reconnectionDelayMax: 5000,
-        randomizationFactor: 0.5,
-        auth: { token }
-      });
+      setSocket(null);
+      return undefined;
     }
 
+    const token = localStorage.getItem('token');
+    const socketUrl = import.meta.env.VITE_SOCKET_URL
+      || import.meta.env.VITE_LOAD_BALENCER_URL
+      || 'http://localhost:8080';
+    const instance = io(socketUrl, {
+      transports: ['websocket', 'polling'],
+      withCredentials: true,
+      perMessageDeflate: true,
+      reconnection: true,
+      reconnectionAttempts: 1000,
+      reconnectionDelay: 3000,
+      reconnectionDelayMax: 5000,
+      randomizationFactor: 0.5,
+      auth: { token },
+    });
+
+    socketRef.current = instance;
+    setSocket(instance);
+
     return () => {
-      socketRef.current?.disconnect();
-      socketRef.current = null;
+      instance.disconnect();
+      if (socketRef.current === instance) socketRef.current = null;
+      setSocket(null);
     };
   }, [user?._id || user?.id]);
 
@@ -155,8 +164,7 @@ export const useChatSocket = (user, {
   }, []);
 
   useEffect(() => {
-    if (!socketRef.current) return;
-    const socket = socketRef.current;
+    if (!socket) return undefined;
 
     const handleConnect = async () => {
       const currentUser = userRef.current;
@@ -171,13 +179,14 @@ export const useChatSocket = (user, {
       loadJoinedRoomsRef.current?.(socket);
       loadPrivateChatsRef.current?.();
 
-      const cache = messageCacheRef.current;
+      // messageCacheRef is a ref to a ref: entries live at .current.current[key].
+      const cache = messageCacheRef.current?.current;
       const activeRoomId = currentRoomRef.current?._id;
       const activePrivateChatId = currentPrivateChatRef.current?.id;
 
       if (activeRoomId) {
         const cacheKey = `room_${activeRoomId}`;
-        const data = cache[cacheKey];
+        const data = cache?.[cacheKey];
         if (data?.messages?.length) {
           const activeRoom = currentRoomRef.current;
           await catchUpNewerMessagesHandler(
@@ -188,7 +197,7 @@ export const useChatSocket = (user, {
         }
       } else if (activePrivateChatId) {
         const cacheKey = `private_${activePrivateChatId}`;
-        const data = cache[cacheKey];
+        const data = cache?.[cacheKey];
         if (data?.messages?.length) {
           await catchUpNewerMessagesHandler(
             activePrivateChatId, 'private', data.messages,
@@ -580,7 +589,7 @@ export const useChatSocket = (user, {
 
     socket.on('connect', handleConnect);
     socket.on('connect_error', (error) => console.error('Socket connection error:', error));
-    socket.on('disconnect', (reason) => console.log('Socket disconnected:', reason));
+    socket.on('disconnect', (reason) => console.debug('[socket] disconnected:', reason));
     socket.on('newMessage', handleNewMessage);
     socket.on('newPrivateMessage', handleNewPrivateMessage);
     socket.on('newRoom', handleNewRoom);
@@ -621,7 +630,7 @@ export const useChatSocket = (user, {
       socket.off('typingRoom', handleTypingRoom);
       socket.off('stopTypingRoom', handleStopTypingRoom);
     };
-  }, [setMessages, setPrivateChats, setRoomMembers, setUnreadCounts, setJoinedRooms, setCurrentRoom]);
+  }, [socket, setMessages, setPrivateChats, setRoomMembers, setUnreadCounts, setJoinedRooms, setCurrentRoom]);
 
-  return { socket: socketRef.current, typingUsers };
+  return { socket, typingUsers };
 };

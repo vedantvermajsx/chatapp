@@ -1,5 +1,5 @@
 {
-  "name": "GatherUp-lb",
+  "name": "chatnow-load-balancer",
   "version": "1.0.0",
   "description": "",
   "license": "ISC",
@@ -8,7 +8,7 @@
   "main": "index.js",
   "scripts": {
     "start": "node index.js",
-    "test": "echo \"Error: no test specified\" && exit 1"
+    "test": "node --test"
   },
   "dependencies": {
     "cors": "^2.8.6",

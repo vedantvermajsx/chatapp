@@ -91,7 +91,7 @@ const Message = memo(function Message({ msg, isOwn, senderAvatar = null, gender 
               aria-label={`View ${msg.username}'s photo`}
               onClick={() => {
                 if (senderAvatar) {
-                  window.dispatchEvent(new CustomEvent('openImageZoom', { detail: { url: senderAvatar.replace('w_50,h_50,c_fill', 'w_500,h_500,c_fill') } }));
+                  window.dispatchEvent(new CustomEvent('openImageZoom', { detail: { url: senderAvatar } }));
                 }
               }}
             >

@@ -1,6 +1,7 @@
 import { cloudinaryService } from '../../utils/cloudinary.utils.js';
 import { ALL_SUPPORTED_FORMATS } from '../../utils/constants.js';
 import { _addQualities } from '../../utils/addQualities.js';
+import transformCloudinaryUrl from '../../utils/transformCloudinaryUrl.js';
 
 export async function uploadMedia(req, res) {
   try {
@@ -31,6 +32,14 @@ export async function uploadMedia(req, res) {
       folder: targetFolder,
       resource_type: resourceType,
     }, isAvatar);
+
+    if (isAvatar) {
+      // Avatars are stored and served as-is: return the final transformed URL, no quality variants.
+      return res.json({
+        url: transformCloudinaryUrl(result.secure_url),
+        type: mediaType
+      });
+    }
 
     res.json(_addQualities({
       url: result.secure_url,

@@ -22,13 +22,8 @@ class AuthService{
   }
 
   async guestLogin(guestData) {
-   try{
     const response = await api.post(`${this.basePath}/guest`, guestData);
-    
     return response.data;
-   }catch(error){
-    return error.response.data;
-   }
   }
 
   async logout() {

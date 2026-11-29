@@ -90,6 +90,16 @@ export const CallProvider = ({ children, socket }) => {
   useEffect(() => { activeCallRef.current = activeCall; }, [activeCall]);
   useEffect(() => { rtcRef.current = rtc; }, [rtc]);
 
+  // Release media tracks and the peer connection even when the provider
+  // unmounts without an explicit end-call (logout, navigation, hot reload).
+  useEffect(() => () => {
+    const activeCallSnap = activeCallRef.current;
+    if (socket && activeCallSnap?.targetId) {
+      socket.emit('webrtcSignal', { targetId: activeCallSnap.targetId, type: 'end-call' });
+    }
+    rtcRef.current?.cleanup?.();
+  }, [socket]);
+
   useEffect(() => {
     if (rtc.connectionState === 'connected' && activeCall && !callConnectedTimeRef.current) {
       const now = Date.now();
@@ -114,14 +124,14 @@ export const CallProvider = ({ children, socket }) => {
   useEffect(() => {
     const handleBeforeUnload = () => {
       const activeCallSnap = activeCallRef.current;
-      rtc.localStreamRef?.current?.getTracks().forEach((t) => t.stop());
+      rtcRef.current?.cleanup?.();
       if (socket && activeCallSnap?.targetId) {
         socket.emit('webrtcSignal', { targetId: activeCallSnap.targetId, type: 'end-call' });
       }
     };
     window.addEventListener('beforeunload', handleBeforeUnload);
     return () => window.removeEventListener('beforeunload', handleBeforeUnload);
-  }, [socket, rtc]);
+  }, [socket]);
 
   useEffect(() => {
     if (!socket || !user) return;

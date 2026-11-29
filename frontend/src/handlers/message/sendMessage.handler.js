@@ -3,6 +3,7 @@ import messageService from '../../services/message.service.js';
 import { updatePrivateChatOptimistically } from '../private/updatePrivateChatOptimistically.handler.js';
 import { dbService } from '../../services/indexedDB.service.js';
 import { capNewest, withCap } from '../../utils/messageList.js';
+import { createBlobUrl, revokeBlobUrls } from '../../utils/blobUrlManager.js';
 import { toast } from 'sonner';
 import { maskProfanity, addProfanityCount, isProfanityBlocked, getProfanityCount, PROFANITY_LIMIT, PROFANITY_BLOCK_MESSAGE } from '../../utils/profanity.js';
 
@@ -70,7 +71,7 @@ export const sendMessageHandler = async (
   let localPreviewUrl = null;
 
   if (selectedFile) {
-    localPreviewUrl = URL.createObjectURL(selectedFile);
+    localPreviewUrl = createBlobUrl(tempId, selectedFile);
     pendingMedia = {
       type: selectedFile.type.startsWith('image/gif') ? 'gif' : selectedFile.type.startsWith('video') ? 'video' : 'image',
       url: localPreviewUrl,
@@ -231,7 +232,7 @@ export const sendMessageHandler = async (
           };
         }
         
-        if (localPreviewUrl) URL.revokeObjectURL(localPreviewUrl);
+        revokeBlobUrls(tempId);
         await dbService.addPendingMessage({ ...pendingMessageData, media: finalMediaToUse });
       }
 
@@ -334,9 +335,14 @@ export const sendMessageHandler = async (
         await dbService.removeMessage(blockedKey, tempId);
         await dbService.removePendingMessage(tempId);
         if (selectedFile) await dbService.removeFile(tempId);
+        revokeBlobUrls(tempId);
         return;
       }
       console.error('Failed to send message immediately:', error);
+      if (/encryption key unavailable/i.test(error?.message || '')) {
+        toast.error('Recipient encryption key unavailable; message not sent.');
+        // Keep the message pending for retry once the key becomes available.
+      }
     }
   })();
 };

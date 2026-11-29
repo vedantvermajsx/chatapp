@@ -2,6 +2,7 @@ import WebSocket from 'ws';
 import dotenv from 'dotenv';
 import { randomUUID } from 'crypto';
 import { signWsMessage } from './hmacClient.js';
+import { env } from './env.js';
 
 dotenv.config();
 
@@ -28,10 +29,10 @@ const pendingOutbox = [];
 const RECONNECT_DELAY_MS = 5000;
 
 export function connectToBroker() {
-  const MESSAGE_BROKER_URL = process.env.MESSAGE_BROKER_URL;
-  console.log('message broker:', MESSAGE_BROKER_URL);
+  const brokerUrl = env.brokerUrl;
+  console.log('message broker:', brokerUrl);
 
-  ws = new WebSocket(MESSAGE_BROKER_URL);
+  ws = new WebSocket(brokerUrl);
 
   ws.on('open', () => {
     isOpen = true;

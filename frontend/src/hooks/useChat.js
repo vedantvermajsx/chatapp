@@ -14,7 +14,7 @@ export const useProfile = () =>
 export const useLogin = () => {
   const qc = useQueryClient();
   return useMutation({
-    mutationFn: ({ email, password }) => authService.login({ email, password }),
+    mutationFn: (credentials) => authService.login(credentials),
     onSuccess: () => qc.invalidateQueries({ queryKey: ['profile'] }),
   });
 };
@@ -30,7 +30,7 @@ export const useRegister = () => {
 export const useGuestLogin = () => {
   const qc = useQueryClient();
   return useMutation({
-    mutationFn: ({ gender, age }) => authService.guestLogin({ gender, age }),
+    mutationFn: (guestData) => authService.guestLogin(guestData),
     onSuccess: () => qc.invalidateQueries({ queryKey: ['profile'] }),
   });
 };
@@ -139,7 +139,7 @@ export const useDeletePrivateChat = () => {
 export const useSendRoomMessage = (roomId) => {
   const qc = useQueryClient();
   return useMutation({
-    mutationFn: (content) => messageService.sendMessage(roomId, content),
+    mutationFn: (payload) => messageService.sendRoomMessage({ roomId, ...payload }),
     onSuccess: () => qc.invalidateQueries({ queryKey: ['roomMessages', roomId] }),
   });
 };
@@ -147,8 +147,8 @@ export const useSendRoomMessage = (roomId) => {
 export const useSendPrivateMessage = (otherUserId) => {
   const qc = useQueryClient();
   return useMutation({
-    mutationFn: ({ content, receiverModel }) =>
-      messageService.sendPrivateMessage(otherUserId, content, receiverModel),
+    mutationFn: (payload) =>
+      messageService.sendPrivateMessage({ receiverId: otherUserId, ...payload }),
     onSuccess: () => {
       qc.invalidateQueries({ queryKey: ['privateMessages', otherUserId] });
       qc.invalidateQueries({ queryKey: ['privateChats'] });

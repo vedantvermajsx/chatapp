@@ -11,7 +11,7 @@ export const connectDB = async () => {
   if (connectingPromise) return connectingPromise;
 
   connectingPromise = mongoose
-    .connect(process.env.MONGO_URI)
+    .connect(process.env.MONGO_URI || process.env.MONGODB_URI || 'mongodb://localhost:27017/chatnow')
     .then(() => {
       isConnected = true;
       connectingPromise = null;

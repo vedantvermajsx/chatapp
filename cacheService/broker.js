@@ -12,7 +12,7 @@ const pendingOutbox = [];
 const RECONNECT_DELAY_MS = 5000;
 
 export function connectToBroker() {
-  const MESSAGE_BROKER_URL = process.env.MESSAGE_BROKER_URL;
+  const MESSAGE_BROKER_URL = process.env.MESSAGE_BROKER_URL || process.env.BROKER_URL;
   if (!MESSAGE_BROKER_URL) {
     console.warn('[CacheService] MESSAGE_BROKER_URL not set — cache invalidation will stay local to this instance');
     return;

@@ -20,12 +20,22 @@ export async function createGuest(req, res) {
          return res.status(400).json({message:"Invalid gender !"});
     }
 
-    if (refactoredUsername.length < 2 || refactoredUsername.length > 30) {
-      return res.status(400).json({ message: 'Username must be 2–30 characters' });
+    if (refactoredUsername.length < 3 || refactoredUsername.length > 30) {
+      return res.status(400).json({ message: 'Username must be 3–30 characters' });
     }
 
     if (!USERNAME_CHARS_REGEX.test(refactoredUsername)) {
       return res.status(400).json({ message: 'Username can only contain letters, numbers, and underscores' });
+    }
+
+    if (publicKey !== undefined && publicKey !== null) {
+      if (
+        typeof publicKey !== 'string' ||
+        publicKey.length > 16 * 1024 ||
+        !/-----BEGIN (?:RSA )?PUBLIC KEY-----/.test(publicKey)
+      ) {
+        return res.status(400).json({ message: 'Invalid publicKey' });
+      }
     }
 
     const taken = await isUsernameTaken(refactoredUsername);

@@ -77,7 +77,6 @@ export async function sendPrivateMessage(req, res) {
       senderUsername: sender.username,
       username: sender.username,
       receiverId: receiverIdStr,
-      senderId: senderIdStr,
       content: sanitizedContent,
       iv: iv || null,
       senderKeyWrapped: senderKeyWrapped || null,

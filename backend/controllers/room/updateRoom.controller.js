@@ -1,6 +1,7 @@
 import Room from '../../models/room.model.js';
 import emitRoomUpdated from '../../emitters/roomUpdated.emitter.js';
 import roomCacheClient from '../../database/roomCacheClient.js';
+import transformCloudinaryUrl from '../../utils/transformCloudinaryUrl.js';
 
 export async function updateRoom(req, res) {
   try {
@@ -35,7 +36,7 @@ export async function updateRoom(req, res) {
       if (groupPic && !isCloudinaryUrl) {
         return res.status(400).json({ message: 'Invalid image URL' });
       }
-      updates.groupPic = groupPic;
+      updates.groupPic = transformCloudinaryUrl(groupPic);
     }
     
     const updatedRoom = await Room.findByIdAndUpdate(roomId, updates, { new: true }).select('-groupMembers');

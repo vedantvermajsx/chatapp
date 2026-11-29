@@ -3,6 +3,7 @@ import mongoose from 'mongoose';
 import userCacheClient from '../../database/userCacheClient.js';
 import { handleAuthSuccess } from './auth.helper.js';
 import { getDefaultAvatar } from '../../utils/getDefaultAvtar.js';
+import transformCloudinaryUrl from '../../utils/transformCloudinaryUrl.js';
 import { enqueueUserRegistration } from '../../utils/queueClient.js';
 import User from '../../models/user.model.js';
 import { isUsernameTaken } from './usernameTaken.js';
@@ -51,7 +52,7 @@ export async function register(req, res) {
 
     const hashedPassword = await bcrypt.hash(password, SALT_ROUNDS);
     const userId = new mongoose.Types.ObjectId().toString();
-    const resolvedAvatar = avatar || getDefaultAvatar(gender);
+    const resolvedAvatar = transformCloudinaryUrl(avatar) || getDefaultAvatar(gender);
     const { publicKey, privateKey } = generateKeyPair();
     const { encrypted: privateKeyEncrypted, salt: keySalt } = encryptPrivateKeyWithPassword(privateKey, password);
 

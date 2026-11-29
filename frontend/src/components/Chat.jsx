@@ -222,7 +222,13 @@ function Chat() {
       return;
     }
 
-    Promise.all([loadJoinedRooms(), loadPrivateChats()]);
+    Promise.allSettled([loadJoinedRooms(), loadPrivateChats()]).then((results) => {
+      results.forEach((result) => {
+        if (result.status === 'rejected') {
+          console.error('[Chat] initial data load failed:', result.reason);
+        }
+      });
+    });
   }, [user, navigate]);
 
   // Show the onboarding tour once, right after a fresh registration or guest sign-in.
@@ -400,7 +406,7 @@ function Chat() {
             onRemoveFile={handleRemoveFile}
             sendMessage={handleSendMessage}
             sendSticker={sendSticker}
-            leaveRoomSocket={(roomId) => socket.emit('leaveRoom', roomId)}
+            leaveRoomSocket={(roomId) => socket?.emit('leaveRoom', roomId)}
             showMembersModal={showMembersModal}
             setShowMembersModal={setShowMembersModal}
             roomMembers={roomMembers}

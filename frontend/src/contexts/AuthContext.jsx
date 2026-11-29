@@ -12,6 +12,24 @@ const AuthContext = createContext();
 // New accounts (and guests) get the onboarding tour the first time they land in the chat.
 const tourKey = (id) => `tour_pending_${id}`;
 
+const authErrorMessage = (fallback) => (error) =>
+  error?.response?.data?.message || error?.message || fallback;
+
+// Never persist a half-shaped response (e.g. an error body returned as data).
+const assertAuthResponse = (res) => {
+  if (!res?.token || !res?.user?._id) {
+    const error = new Error('Invalid authentication response');
+    error.invalidAuthResponse = true;
+    throw error;
+  }
+  return res;
+};
+
+const clearStoredSession = () => {
+  localStorage.removeItem('token');
+  localStorage.removeItem('user');
+};
+
 export const AuthProvider = ({ children }) => {
   const [user, setUser] = useState(null);
   const [ban, setBan] = useState(() => {
@@ -44,7 +62,7 @@ export const AuthProvider = ({ children }) => {
 
   const login = useCallback(async (username, password) => {
     try {
-      const res = await authService.login({ username, password });
+      const res = assertAuthResponse(await authService.login({ username, password }));
       allowDB();
       localStorage.setItem('token', res.token);
       localStorage.setItem('user', JSON.stringify(res.user));
@@ -56,13 +74,14 @@ export const AuthProvider = ({ children }) => {
       if (res.privateKey) await keyManager.setSelfPrivateKey(res.user._id, res.privateKey);
       return { success: true };
     } catch (error) {
-      return { success: false, message: error.response?.data?.message || 'Login failed' };
+      if (error.invalidAuthResponse) clearStoredSession();
+      return { success: false, message: authErrorMessage('Login failed')(error) };
     }
   }, []);
 
   const register = useCallback(async (username, email, gender, password) => {
     try {
-      const res = await authService.register({ username, email, gender, password });
+      const res = assertAuthResponse(await authService.register({ username, email, gender, password }));
       allowDB();
       localStorage.setItem('token', res.token);
       localStorage.setItem('user', JSON.stringify(res.user));
@@ -71,14 +90,17 @@ export const AuthProvider = ({ children }) => {
       if (res.privateKey) await keyManager.setSelfPrivateKey(res.user._id, res.privateKey);
       return { success: true };
     } catch (error) {
-      return { success: false, message: error.response?.data?.message || 'Registration failed' };
+      if (error.invalidAuthResponse) clearStoredSession();
+      return { success: false, message: authErrorMessage('Registration failed')(error) };
     }
   }, []);
 
   const guestLogin = useCallback(async (username, gender) => {
     try {
       const { publicKeyPem, privateKeyPem } = await generateRsaKeyPairPem();
-      const res = await authService.guestLogin({ username, gender, publicKey: publicKeyPem });
+      const res = assertAuthResponse(
+        await authService.guestLogin({ username, gender, publicKey: publicKeyPem })
+      );
       allowDB();
       localStorage.setItem('token', res.token);
       localStorage.setItem('user', JSON.stringify(res.user));
@@ -87,7 +109,8 @@ export const AuthProvider = ({ children }) => {
       await keyManager.setSelfPrivateKey(res.user._id, privateKeyPem);
       return { success: true };
     } catch (error) {
-      return { success: false, message: error.response?.data?.message || 'Guest login failed' };
+      if (error.invalidAuthResponse) clearStoredSession();
+      return { success: false, message: authErrorMessage('Guest login failed')(error) };
     }
   }, []);
 

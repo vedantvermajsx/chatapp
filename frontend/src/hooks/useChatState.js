@@ -17,6 +17,8 @@ import roomService from '../services/room.service';
 import userService from '../services/user.service';
 import { toast } from 'sonner';
 import { dbService } from '../services/indexedDB.service';
+import { revokeBlobUrls } from '../utils/blobUrlManager.js';
+import { revokePreviewUrl } from '../services/pendingMessageView.js';
 import { setOfflineHandlerDependencies, setupOfflineHandler, sendPendingMessages, syncAllChats } from '../services/offlineMessageHandler.js';
 
 export const useChatState = (user) => {
@@ -50,15 +52,24 @@ export const useChatState = (user) => {
   const [unreadCounts, setUnreadCounts] = useState({});
   const [syncingAll, setSyncingAll] = useState(false);
 
+  const unreadHydratedRef = useRef(false);
+
   useEffect(() => {
-    dbService.loadUnreadCounts().then(saved => {
-      if (saved && Object.keys(saved).length > 0) {
+    let cancelled = false;
+    dbService.loadUnreadCounts()
+      .then((saved) => {
+        if (cancelled || !saved || Object.keys(saved).length === 0) return;
         setUnreadCounts(prev => ({ ...saved, ...prev }));
-      }
-    });
+      })
+      .catch(() => {})
+      .finally(() => { if (!cancelled) unreadHydratedRef.current = true; });
+    return () => { cancelled = true; };
   }, []);
 
   useEffect(() => {
+    // Do not persist before hydration completes, or the initial {} would
+    // overwrite counts that are still being read from IndexedDB.
+    if (!unreadHydratedRef.current) return;
     dbService.saveUnreadCounts(unreadCounts);
   }, [unreadCounts]);
 
@@ -100,6 +111,8 @@ export const useChatState = (user) => {
       setMessages(prev => drop(prev));
       await dbService.removePendingMessage(tempId);
       await dbService.removeFile(tempId);
+      revokeBlobUrls(tempId);
+      revokePreviewUrl(tempId);
     };
 
     window.addEventListener('upload-cancelled', handleUploadCancelled);
@@ -110,6 +123,7 @@ export const useChatState = (user) => {
     const handlePendingSent = (e) => {
       const { cacheKey, tempId, message } = e.detail || {};
       if (!cacheKey || !tempId || !message) return;
+      revokePreviewUrl(tempId);
 
       const reconcile = (list) => {
         const withoutTemp = list.filter(m => (m.id || m._id) !== tempId);
@@ -158,7 +172,7 @@ export const useChatState = (user) => {
   }, [joinedRooms]);
 
   useEffect(() => {
-    setupOfflineHandler();
+    return setupOfflineHandler();
   }, []);
 
   const clearUnread = useCallback((chatKey) => {

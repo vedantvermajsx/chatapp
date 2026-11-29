@@ -42,7 +42,7 @@ const CallContent = ({
       >
 
         <img
-          src={target?.avatar?.replace('w_50,h_50,c_fill', 'w_100,h_100,c_fill') || 'https://res.cloudinary.com/dfxi4ihfs/image/upload/w_50,h_50,c_fill/v1782369805/male_g68rxt.avif'}
+          src={target?.avatar || 'https://res.cloudinary.com/dfxi4ihfs/image/upload/w_200,h_200,c_fill/v1782369805/male_g68rxt.avif'}
           alt={target?.username || 'User'}
           className={
             isMinimized

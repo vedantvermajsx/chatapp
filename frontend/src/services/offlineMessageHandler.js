@@ -322,19 +322,27 @@ export const sendPendingMessages = async () => {
 };
 
 export const setupOfflineHandler = () => {
-  window.addEventListener('online', async () => {
+  const handleOnline = async () => {
     isOnline = true;
     const pending = await dbService.getPendingMessages();
     if (pending.length > 0) {
       toast.success('Back online! Catching up on new messages and sending pending messages...');
     }
     sendPendingMessages();
-  });
+  };
 
-  window.addEventListener('offline', () => {
+  const handleOffline = () => {
     isOnline = false;
     toast.info('You are offline. Messages will be sent when you are back online.');
-  });
+  };
+
+  window.addEventListener('online', handleOnline);
+  window.addEventListener('offline', handleOffline);
 
   sendPendingMessages();
+
+  return () => {
+    window.removeEventListener('online', handleOnline);
+    window.removeEventListener('offline', handleOffline);
+  };
 };

@@ -14,17 +14,26 @@ class MessageService {
   constructor() {
     this.basePath = '/messages';
     this._publicKeyCache = new Map();
+    this._publicKeyFailures = new Map();
   }
 
   async _getPublicKey(userId) {
     if (this._publicKeyCache.has(userId)) return this._publicKeyCache.get(userId);
+
+    const failedAt = this._publicKeyFailures.get(userId);
+    if (failedAt && Date.now() - failedAt < 30_000) return null;
+
     try {
       const profile = await userService.getUserProfile(userId);
       const publicKey = profile?.publicKey || null;
-      if (publicKey) this._publicKeyCache.set(userId, publicKey);
+      if (publicKey) {
+        this._publicKeyCache.set(userId, publicKey);
+        this._publicKeyFailures.delete(userId);
+      }
       return publicKey;
     } catch (err) {
       console.error('[messageService] failed to fetch public key:', err.message);
+      this._publicKeyFailures.set(userId, Date.now());
       return null;
     }
   }
@@ -149,17 +158,16 @@ class MessageService {
       const selfPublicKey = await this._getSelfPublicKey();
       const receiverPublicKey = await this._getPublicKey(receiverId);
 
-      if (selfPublicKey && receiverPublicKey) {
-        const { content: enc, iv, senderKeyWrapped, receiverKeyWrapped } =
-          await encryptPrivateMessage(content, selfPublicKey, receiverPublicKey);
-        body.content = enc;
-        body.iv = iv;
-        body.senderKeyWrapped = senderKeyWrapped;
-        body.receiverKeyWrapped = receiverKeyWrapped;
-      } else {
-        console.warn('[messageService] Missing public key for encryption.', { selfPublicKey: !!selfPublicKey, receiverPublicKey: !!receiverPublicKey });
-        body.content = content;
+      if (!selfPublicKey || !receiverPublicKey) {
+        throw new Error('Recipient encryption key unavailable; message not sent.');
       }
+
+      const { content: enc, iv, senderKeyWrapped, receiverKeyWrapped } =
+        await encryptPrivateMessage(content, selfPublicKey, receiverPublicKey);
+      body.content = enc;
+      body.iv = iv;
+      body.senderKeyWrapped = senderKeyWrapped;
+      body.receiverKeyWrapped = receiverKeyWrapped;
     } else {
       body.content = content;
     }
@@ -265,6 +273,9 @@ class MessageService {
         url: uploadResponse.data.secure_url,
         type: mediaType
       };
+
+      // Avatars / group pics are transformed once by the backend when saved; no quality variants needed.
+      if (folder === 'avatar') return result;
 
       return _addQualities(result);
     } catch (error) {

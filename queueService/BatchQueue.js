@@ -6,6 +6,7 @@ class BatchQueue {
     this.maxSize = options.maxSize || Infinity;
     this.flushInterval = options.flushInterval || 1000;
     this.flushTimer = null;
+    this.backoffTimer = null;
     this.consecutiveFailures = 0;
     this.maxBackoffMs = options.maxBackoffMs || 30000;
     // A batch that keeps failing is dropped after this many attempts so a single
@@ -55,6 +56,10 @@ class BatchQueue {
       clearTimeout(this.flushTimer);
       this.flushTimer = null;
     }
+    if (this.backoffTimer) {
+      clearTimeout(this.backoffTimer);
+      this.backoffTimer = null;
+    }
     const batch = this.queue.splice(0, this.batchSize);
     try {
       await this.processBatch(batch);
@@ -74,7 +79,10 @@ class BatchQueue {
       if (this.queue.length > 0) {
         if (this.consecutiveFailures > 0) {
           const backoff = Math.min(1000 * 2 ** (this.consecutiveFailures - 1), this.maxBackoffMs);
-          setTimeout(() => this.processQueue(), backoff);
+          this.backoffTimer = setTimeout(() => {
+            this.backoffTimer = null;
+            this.processQueue();
+          }, backoff);
         } else {
           this.processQueue();
         }

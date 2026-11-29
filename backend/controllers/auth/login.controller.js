@@ -7,11 +7,11 @@ export async function login(req, res) {
   try {
     const { username, password } = req.body;
 
-    const refactoredUsername = username.trim().toLowerCase();
-
-    if (!refactoredUsername || !password) {
+    if (typeof username !== 'string' || typeof password !== 'string' || !username.trim() || !password) {
       return res.status(400).json({ message: 'Username and password required' });
     }
+
+    const refactoredUsername = username.trim().toLowerCase();
 
     const user = await User.findOne({ username: refactoredUsername }).select('+privateKeyEncrypted +keySalt');
     if (!user) return res.status(401).json({ message: 'Invalid credentials' });
@@ -44,7 +44,7 @@ export async function login(req, res) {
       }
     }
 
-    await handleAuthSuccess(res, user, user.role || 'user', privateKey);
+    await handleAuthSuccess(res, user, user.role || 'user', privateKey, 200);
   } catch (err) {
     res.status(500).json({ message: err.message });
   }

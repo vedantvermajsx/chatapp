@@ -23,6 +23,13 @@ const UserSettingsModal = ({ user, onClose, onUpdateSuccess }) => {
   const fileInputRef = useRef(null);
   const requestRef = useRef(0);
 
+  // Save is only enabled when username, bio or picture differ from what's stored.
+  // Username is compared the way the backend stores it (trimmed + lowercased).
+  const hasChanges =
+    username.trim().toLowerCase() !== (user.username || '').trim().toLowerCase() ||
+    bio.trim() !== (user.bio || '').trim() ||
+    avatarUrl !== (user.avatar || '');
+
   const { enabled: notifOn, busy: notifBusy, enable: enableNotifications, disable: disableNotifications } = useNotifications();
 
   const toggleNotifications = async () => {
@@ -126,6 +133,7 @@ const UserSettingsModal = ({ user, onClose, onUpdateSuccess }) => {
 
   const handleSubmit = async (e) => {
     e.preventDefault();
+    if (!hasChanges) return;
     setIsSaving(true);
     try {
       const updatedData = { username: username.trim(), bio: bio.trim(), avatar: avatarUrl };
@@ -162,7 +170,7 @@ const UserSettingsModal = ({ user, onClose, onUpdateSuccess }) => {
               <>
                 <div className="flex flex-col items-center gap-4">
                   <div className="relative">
-                    <Avatar url={avatarUrl.replace("w_50,h_50,c_fill", "w_100,h_100,c_fill")} name={username} gender={user.gender} size={24} className="w-24 h-24 text-3xl" style={{
+                    <Avatar url={avatarUrl} name={username} gender={user.gender} size={24} className="w-24 h-24 text-3xl" style={{
                       boxShadow: isLight
                         ? 'inset 1px 1px 3px rgba(0,0,0,0.1), inset -1px -1px 3px rgba(255,255,255,0.8)'
                         : 'inset 1px 1px 3px rgba(0,0,0,0.4), inset -1px -1px 3px rgba(255,255,255,0.05)'
@@ -246,7 +254,7 @@ const UserSettingsModal = ({ user, onClose, onUpdateSuccess }) => {
             <button
               type="submit"
               form="profile-form"
-              disabled={isSaving || isUploading}
+              disabled={isSaving || isUploading || !hasChanges}
               className="w-full py-4 font-bold rounded-2xl transition-all flex justify-center items-center gap-2 disabled:opacity-50 disabled:cursor-not-allowed"
               style={{
                 backgroundColor: theme.background,

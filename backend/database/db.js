@@ -1,10 +1,11 @@
 import mongoose from 'mongoose';
 import Room from '../models/room.model.js';
 import { setupGuestChangeStream } from '../models/guest.model.js';
+import { env } from '../utils/env.js';
 
 export const connectDB = async () => {
   try {
-    await mongoose.connect(process.env.MONGO_URI);
+    await mongoose.connect(env.mongoUri);
     console.log('Connected to MongoDB');
 
     setupGuestChangeStream();

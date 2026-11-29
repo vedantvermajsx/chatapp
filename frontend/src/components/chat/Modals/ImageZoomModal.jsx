@@ -1,6 +1,8 @@
+import { useEffect, useRef } from "react";
 import { X, Download } from "lucide-react";
 import { useTheme } from "../../../contexts/ThemeContext";
 import { useDownloads } from "../../../contexts/DownloadsContext";
+import { isSafeMediaUrl } from "../../../utils/mediaUrl.js";
 
 export const ImageZoomModal = ({
   imageUrl,
@@ -11,6 +13,17 @@ export const ImageZoomModal = ({
 }) => {
   const { theme } = useTheme();
   const { startDownload } = useDownloads();
+  const closeRef = useRef(null);
+
+  useEffect(() => {
+    if (!isOpen) return undefined;
+    const onKeyDown = (event) => {
+      if (event.key === "Escape") onClose();
+    };
+    window.addEventListener("keydown", onKeyDown);
+    closeRef.current?.focus();
+    return () => window.removeEventListener("keydown", onKeyDown);
+  }, [isOpen, onClose]);
 
   const isLight =
     theme.background === "#e6e6e6" ||
@@ -24,7 +37,8 @@ export const ImageZoomModal = ({
 
   const isVideo = mediaType === "video";
 
-  const displayUrl = isVideo ? imageUrl : media?.mid || imageUrl;
+  const rawDisplayUrl = isVideo ? imageUrl : media?.mid || imageUrl;
+  const displayUrl = isSafeMediaUrl(rawDisplayUrl) ? rawDisplayUrl : null;
 
   const handleDownload = (url, label) => {
     if (!url) return;
@@ -52,7 +66,7 @@ export const ImageZoomModal = ({
       { label: "Low", url: media?.low },
       { label: "Medium", url: media?.mid },
       { label: "HD", url: media?.hd || media?.url || imageUrl },
-    ].filter((q) => q.url);
+    ].filter((q) => q.url && isSafeMediaUrl(q.url));
 
   const hasQualities = qualities.length > 0;
 
@@ -60,15 +74,22 @@ export const ImageZoomModal = ({
     <div
       className="fixed inset-0 z-50 flex items-center justify-center bg-black/85"
       onClick={handleBackgroundClick}
+      role="dialog"
+      aria-modal="true"
+      aria-label="Media preview"
     >
       <button
+        ref={closeRef}
         onClick={onClose}
+        aria-label="Close media preview"
         className="absolute top-4 right-4 z-10 rounded-full p-2 text-white/80 transition-colors hover:bg-white/10 hover:text-white"
       >
         <X className="h-7 w-7" />
       </button>
 
-      {isVideo ? (
+      {!displayUrl ? (
+        <p className="text-white text-sm">This media link is not from a trusted source.</p>
+      ) : isVideo ? (
         <video
           src={displayUrl}
           controls

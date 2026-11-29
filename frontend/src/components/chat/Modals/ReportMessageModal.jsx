@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { Flag, X, Loader2 } from 'lucide-react';
 import { toast } from 'sonner';
 import { useTheme } from '../../../contexts/ThemeContext';
@@ -19,6 +19,16 @@ export default function ReportMessageModal({ message, roomId = null, onClose }) 
   const [reason, setReason] = useState('profanity');
   const [note, setNote] = useState('');
   const [submitting, setSubmitting] = useState(false);
+  const closeRef = useRef(null);
+
+  useEffect(() => {
+    const onKeyDown = (event) => {
+      if (event.key === 'Escape') onClose?.();
+    };
+    window.addEventListener('keydown', onKeyDown);
+    closeRef.current?.focus();
+    return () => window.removeEventListener('keydown', onKeyDown);
+  }, [onClose]);
 
   const reportedUserId = message?.senderId || message?.userId || null;
   const preview = message?.text || (message?.media?.type ? `[${message.media.type}]` : '');
@@ -53,6 +63,9 @@ export default function ReportMessageModal({ message, roomId = null, onClose }) 
       className="fixed inset-0 z-50 flex items-center justify-center p-4"
       style={{ backgroundColor: 'rgba(0,0,0,0.6)' }}
       onClick={onClose}
+      role="dialog"
+      aria-modal="true"
+      aria-label="Report message"
     >
       <div
         className="w-full max-w-sm rounded-2xl p-5 flex flex-col gap-4 max-h-[85vh] overflow-y-auto"
@@ -64,7 +77,7 @@ export default function ReportMessageModal({ message, roomId = null, onClose }) 
             <Flag className="w-4 h-4" style={{ color: '#ef4444' }} />
             <h3 className="text-base font-semibold" style={{ color: theme.otherMessageText }}>Report message</h3>
           </div>
-          <button onClick={onClose} className="p-1 rounded-full" style={{ color: theme.muted }}>
+          <button ref={closeRef} onClick={onClose} aria-label="Close report dialog" className="p-1 rounded-full" style={{ color: theme.muted }}>
             <X className="w-5 h-5" />
           </button>
         </div>

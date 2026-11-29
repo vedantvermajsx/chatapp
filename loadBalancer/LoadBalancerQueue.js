@@ -71,7 +71,9 @@ class LoadBalancerQueue {
       proxy.removeListener('error', onProxyError);
 
       this.activeCount--;
-      if (retries < this.maxRetries) {
+      const method = String(req.method || 'GET').toUpperCase();
+      const retriable = ['GET', 'HEAD', 'OPTIONS', 'PUT', 'DELETE'].includes(method);
+      if (retriable && retries < this.maxRetries) {
         this.pendingRequests.unshift({ req, res, retries: retries + 1 });
       } else if (!res.headersSent) {
         res.status(502).json({ error: 'All retries exhausted' });
@@ -107,19 +109,6 @@ class LoadBalancerQueue {
 
   process() {
     this._drain();
-  }
-
-  handleProxyError(req, res, failedTarget) {
-    const existing = this.pendingRequests.findIndex((r) => r.req === req);
-    if (existing !== -1) {
-      const [item] = this.pendingRequests.splice(existing, 1);
-      if (item.retries < this.maxRetries) {
-        this.pendingRequests.unshift({ req, res, retries: item.retries + 1 });
-        this._drain();
-      } else if (!res.headersSent) {
-        res.status(502).json({ error: 'All retries exhausted' });
-      }
-    }
   }
 
   getQueueLength() {

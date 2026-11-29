@@ -3,12 +3,13 @@ import http from 'http';
 import https from 'https';
 import dotenv from 'dotenv';
 import { attachHmacInterceptor } from '../utils/hmacClient.js';
+import { env } from '../utils/env.js';
 dotenv.config();
 
 class MessageCountCacheClient {
   constructor() {
     this.client = axios.create({
-      baseURL: process.env.CACHE_SERVICE_ROOT_URL,
+      baseURL: env.cacheServiceUrl,
       headers: { 'Content-Type': 'application/json' },
       timeout: 10000,
       httpAgent: new http.Agent({ keepAlive: true, maxSockets: 1000 }),

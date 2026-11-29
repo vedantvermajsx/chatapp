@@ -3,7 +3,8 @@ import { toast } from 'sonner';
 import { wipeLocalChatData } from './logoutCleanup';
 
 const apiClient = axios.create({
-  baseURL: import.meta.env.VITE_LOAD_BALENCER_URL_,
+  // Canonical names first; legacy names are accepted so existing .env files keep working.
+  baseURL: import.meta.env.VITE_API_URL || import.meta.env.VITE_LOAD_BALENCER_URL_ || 'http://localhost:8080/api',
   withCredentials: true,
   headers: {
     'Content-Type': 'application/json',

@@ -8,6 +8,7 @@ import {
   useState,
 } from "react";
 import { toast } from "sonner";
+import { isSafeMediaUrl } from "../utils/mediaUrl.js";
 
 const DownloadsContext = createContext(null);
 
@@ -99,6 +100,10 @@ export const DownloadsProvider = ({ children }) => {
   const startDownload = useCallback(
     async ({ url, filename, mediaType = "file", label = "" }) => {
       if (!url) return;
+      if (!isSafeMediaUrl(url)) {
+        toast.error("This media link is not from a trusted source.");
+        return;
+      }
 
       const id = `${Date.now()}-${Math.random().toString(36).slice(2, 8)}`;
       const toastId = `download-${id}`;

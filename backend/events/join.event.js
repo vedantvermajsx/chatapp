@@ -5,12 +5,23 @@ import roomCacheClient from '../database/roomCacheClient.js';
 import { publish } from '../utils/messageBroker.js';
 import { flushBufferedSignals } from '../utils/callSessions.js';
 
+/**
+ * Registers presence for the authenticated socket.
+ *
+ * Identity is taken exclusively from `socket.user` (set by the socket auth
+ * middleware). The payload of the legacy `join` event is deliberately ignored:
+ * trusting client-supplied userId/role/username let any authenticated user
+ * subscribe to another user's personal room (DMs, call signaling, presence).
+ */
 export default function handleJoin(socket, io) {
-  return async (data) => {
-    const { role, username, gender } = data;
-    const userId = String(data.userId);
-    console.log('User joining:', username);
+  return async () => {
+    const userId = String(socket.user?._id || socket.user?.id || '');
+    if (!userId || userId === 'undefined' || userId === 'null') {
+      console.warn('[socket] join ignored: socket has no authenticated user');
+      return;
+    }
 
+    const { role, username, gender } = socket.user;
 
     const pendingTimer = disconnectTimers.get(userId);
     if (pendingTimer) {
@@ -18,8 +29,8 @@ export default function handleJoin(socket, io) {
       disconnectTimers.delete(userId);
     }
 
-    socket.join(String(userId));
-    
+    socket.join(userId);
+
     try {
       const memberRooms = await roomCacheClient.getRoomsByUserId(userId);
       for (const room of memberRooms) {
@@ -37,24 +48,27 @@ export default function handleJoin(socket, io) {
       userId,
       role,
       username,
-      gender
+      gender,
     });
 
-    // Callee just (re)connected: replay any offer/ICE buffered while they were away (e.g. app
-    // woken by the call push). Uses the authenticated socket user, not the client-sent id.
-    const authedId = String(socket.user?._id || socket.user?.id || userId);
-    flushBufferedSignals(socket, authedId);
+    // Replay offers/ICE buffered while the callee was away. Always use the
+    // authenticated id here as well.
+    flushBufferedSignals(socket, userId);
 
     const lastSeen = new Date();
 
-    await userCacheClient.updateUserById(userId, {
-      isOnline: true,
-      lastSeen
-    });
+    try {
+      await userCacheClient.updateUserById(userId, {
+        isOnline: true,
+        lastSeen,
+      });
+    } catch (err) {
+      console.error('[socket] failed to update presence for', username, err.message);
+    }
 
     publish('user.presence.online', {
       userId,
-      lastSeen: lastSeen.toISOString()
+      lastSeen: lastSeen.toISOString(),
     });
 
     io.emit('userOnline', { userId });

@@ -383,7 +383,7 @@ class RoomCacheService {
       groupName: r.groupName,
       groupDescription: r.groupDescription,
       groupAdmin: r.groupAdmin,
-      groupPic: r.groupPic.replace('upload/', 'upload/w_50,h_50,c_fill/'),
+      groupPic: r.groupPic,
       publicKey: r.publicKey ?? null,
       privateKey: r.privateKey ?? null,
       createdAt: r.createdAt,

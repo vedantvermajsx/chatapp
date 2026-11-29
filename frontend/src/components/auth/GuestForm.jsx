@@ -26,7 +26,7 @@ function GuestForm({ setCurrForm }) {
         const check = async () => {
             const t = guestUsername.trim();
             if (!t) { setUsernameStatus(null); return; }
-            if (t.length < 2) { setUsernameStatus('invalid'); return; }
+            if (t.length < 3) { setUsernameStatus('invalid'); return; }
             setUsernameStatus('checking');
             try {
                 const res = await authService.checkUsername(t);
@@ -43,7 +43,7 @@ function GuestForm({ setCurrForm }) {
         e.preventDefault();
         setError('');
         if (!guestUsername.trim()) { setError('Please enter a username.'); return; }
-        if (guestUsername.trim().length < 2 || guestUsername.trim().length > 30) { setError('Username must be 2–30 characters.'); return; }
+        if (guestUsername.trim().length < 3 || guestUsername.trim().length > 30) { setError('Username must be 3–30 characters.'); return; }
         if (!isValidUsername(guestUsername.trim())) { setError(USERNAME_HINT); return; }
         if (!agreedToTerms) { setError('Please accept the Terms and Conditions to continue.'); return; }
         setIsLoading(true);

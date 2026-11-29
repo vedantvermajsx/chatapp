@@ -29,7 +29,7 @@ export async function createRoom(req, res) {
       groupName,
       groupDescription,
       groupPic:
-        'https://res.cloudinary.com/dfxi4ihfs/image/upload/w_50,h_50,c_fill/v1781261557/UI__15-1024-195514528_vf6uwo.avif',
+        'https://res.cloudinary.com/dfxi4ihfs/image/upload/w_200,h_200,c_fill/v1781261557/UI__15-1024-195514528_vf6uwo.avif',
       groupMembers: [groupAdmin],
       publicKey,
       privateKey,

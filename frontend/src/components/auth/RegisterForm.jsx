@@ -51,7 +51,7 @@ function RegisterForm({ setCurrForm }) {
     const check = async () => {
       const t = username.trim();
       if (!t) { setUsernameStatus(null); return; }
-      if (t.length < 2) { setUsernameStatus('invalid'); return; }
+      if (t.length < 3) { setUsernameStatus('invalid'); return; }
       setUsernameStatus('checking');
       try {
         const res = await authService.checkUsername(t);

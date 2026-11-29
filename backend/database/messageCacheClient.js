@@ -3,12 +3,13 @@ import http from 'http';
 import https from 'https';
 import dotenv from 'dotenv';
 import { attachHmacInterceptor } from '../utils/hmacClient.js';
+import { env } from '../utils/env.js';
 
 dotenv.config();
 
 class MessageCacheClient {
   constructor() {
-    this.baseUrl = process.env.CACHE_SERVICE_ROOT_URL;
+    this.baseUrl = env.cacheServiceUrl;
     this.client = axios.create({
       baseURL: this.baseUrl,
       headers: { 'Content-Type': 'application/json' },

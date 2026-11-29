@@ -4,7 +4,7 @@ import { recordUserIp } from '../../utils/block/recordUserIp.js';
 import { getActiveBan } from '../../utils/block/getActiveBan.js';
 import { isAdminUser } from '../../middleware/admin.middleware.js';
 
-export async function handleAuthSuccess(res, userDocument, role, privateKey = null) {
+export async function handleAuthSuccess(res, userDocument, role, privateKey = null, statusCode = 201) {
   const isGuest = role === 'guest';
   const isAdmin = isAdminUser({ username: userDocument.username, role });
   const userData = {
@@ -76,5 +76,5 @@ export async function handleAuthSuccess(res, userDocument, role, privateKey = nu
     response.privateKey = privateKey;
   }
 
-  res.status(201).json(response);
+  res.status(statusCode).json(response);
 }

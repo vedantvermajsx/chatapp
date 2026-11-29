@@ -1,4 +1,4 @@
-# GatherUp — Frontend Feature & Component Map
+# ChatNow — Frontend Feature & Component Map
 
 > Purpose: a complete inventory of **every user-facing feature** in the frontend and **which component(s) implement it**, so the UI can be redesigned without losing any functionality.
 > Source: derived by reading the actual source in `src/`. No features are listed that do not exist in code.
