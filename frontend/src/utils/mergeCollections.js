@@ -61,7 +61,6 @@ export function mergeByKey(prev, incoming, getKey) {
   const result = [];
   const seen = new Set();
 
-  // 1. Walk the existing list first — order stays exactly as the user saw it.
   for (const item of prevList) {
     const key = getKey(item);
     const keyStr = key === null || key === undefined ? null : String(key);

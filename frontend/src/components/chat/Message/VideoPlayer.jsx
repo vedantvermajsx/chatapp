@@ -2,8 +2,6 @@ import { useCallback, useEffect, useRef, useState } from 'react';
 import { Play, Pause, Volume2, VolumeX } from 'lucide-react';
 import { isSafeMediaUrl } from '../../../utils/mediaUrl.js';
 
-// Flip to true if you want a small mute/unmute icon in the corner.
-// Videos always START muted either way; the "m" key also toggles sound.
 const SHOW_MUTE_BUTTON = false;
 const DOUBLE_CLICK_MS = 220;
 const ICON_FLASH_MS = 700;
@@ -48,7 +46,7 @@ function VideoPlayer({
   const togglePlay = useCallback(() => {
     const video = videoRef.current;
     if (!video) return;
-    if (video.paused || video.ended) video.play().catch(() => {});
+    if (video.paused || video.ended) video.play().catch(() => { });
     else video.pause();
     setFlashIcon(true);
     clearTimeout(flashTimerRef.current);
@@ -175,9 +173,8 @@ function VideoPlayer({
           />
         ) : (
           <div
-            className={`rounded-full bg-black/50 p-3.5 backdrop-blur-sm transition-opacity duration-200 ${
-              showIcon ? 'opacity-100' : 'opacity-0'
-            }`}
+            className={`rounded-full bg-black/50 p-3.5 backdrop-blur-sm transition-opacity duration-200 ${showIcon ? 'opacity-100' : 'opacity-0'
+              }`}
             aria-hidden="true"
           >
             {playing ? (

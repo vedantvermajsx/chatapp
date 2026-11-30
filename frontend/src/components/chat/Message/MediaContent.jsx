@@ -1,11 +1,12 @@
 import { useState } from 'react';
-import { Play } from 'lucide-react';
+import { Play, FileText, Download } from 'lucide-react';
 import LoaderMini from '../../common/Loader';
 import AudioPlayer from './AudioPlayer';
 import VideoPlayer from './VideoPlayer';
 import ProgressLoader from './ProgressLoader';
 import { cancelUpload } from '../../../services/uploadCancel.js';
 import { isSafeMediaUrl } from '../../../utils/mediaUrl.js';
+import { formatFileSize, getFileExtension } from '../../../utils/media.utils.js';
 
 function MediaContent({ msg, isOwn, theme }) {
   const [showMedia, setShowMedia] = useState(false);
@@ -63,6 +64,50 @@ function MediaContent({ msg, isOwn, theme }) {
       </button>
     </div>
   );
+
+  if (media?.type === 'file') {
+    const name = media.name || 'File';
+    const ext = getFileExtension(name).toUpperCase().slice(0, 5);
+    const fg = isOwn ? (theme.myMessageText || theme.onPrimary) : theme.otherMessageText;
+    const card = (
+      <>
+        <div className="relative flex-shrink-0 w-10 h-10 rounded-lg flex items-center justify-center" style={{ backgroundColor: 'rgba(128,128,128,0.25)' }}>
+          <FileText className="w-5 h-5" style={{ color: fg }} aria-hidden="true" />
+          {ext && <span className="absolute -bottom-1 -right-1 text-[8px] font-bold px-1 rounded bg-black/70 text-white">{ext}</span>}
+        </div>
+        <div className="min-w-0 flex-1">
+          <p className="text-sm font-medium truncate" style={{ color: fg }}>{name}</p>
+          <p className="text-xs opacity-70" style={{ color: fg }}>{formatFileSize(media.size || 0)}</p>
+        </div>
+        {!isPending && mediaUrl && <Download className="w-4 h-4 flex-shrink-0 opacity-80" style={{ color: fg }} aria-hidden="true" />}
+      </>
+    );
+    return (
+      <div className="mt-1 relative min-w-[220px] max-w-[320px]">
+        {isPending && (
+          <ProgressLoader progress={msg.uploadProgress || 0} onCancel={() => cancelUpload(msg.id || msg._id)} />
+        )}
+        {!isPending && mediaUrl ? (
+          <a
+            href={mediaUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            download={name}
+            className="flex items-center gap-3 p-2 rounded-xl hover:opacity-80 transition"
+            style={{ backgroundColor: 'rgba(128,128,128,0.15)' }}
+            aria-label={`Download ${name}`}
+          >
+            {card}
+          </a>
+        ) : (
+          <div className="flex items-center gap-3 p-2 rounded-xl" style={{ backgroundColor: 'rgba(128,128,128,0.15)' }}>{card}</div>
+        )}
+        {media?.url && !mediaUrl && !isPending && (
+          <p className="text-xs italic opacity-70">File from an untrusted source was blocked.</p>
+        )}
+      </div>
+    );
+  }
 
   return (
     <div className="mt-1 relative">

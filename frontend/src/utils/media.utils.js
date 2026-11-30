@@ -15,7 +15,7 @@ export function buildVideoQualities(url) {
 }
 
 export function _addQualities(data) {
-  if (!data.url || data.type === 'gif') {
+  if (!data.url || data.type === 'gif' || data.type === 'file') {
     return data;
   }
   data.thumbnail = data.url.replace("/upload", "/upload/fl_lossy,q_20,w_200").replace(/\.(mp4|mov|avi|webm|mkv)$/i, '.avif');
@@ -30,6 +30,27 @@ export function _addQualities(data) {
   return data;
 }
 
+import { SUPPORTED_FORMATS, MAX_GENERIC_FILE_MB, BLOCKED_FILE_EXTENSIONS } from './constants.js';
+
+export function isGenericFile(file) {
+  return !Object.values(SUPPORTED_FORMATS).some((types) => types.includes(file?.type));
+}
+
+export function getFileExtension(name = '') {
+  const i = name.lastIndexOf('.');
+  return i > 0 ? name.slice(i + 1).toLowerCase() : '';
+}
+
+export function isBlockedFile(file) {
+  return BLOCKED_FILE_EXTENSIONS.includes(getFileExtension(file?.name));
+}
+
+export function formatFileSize(bytes = 0) {
+  if (bytes < 1024) return `${bytes} B`;
+  if (bytes < 1024 * 1024) return `${(bytes / 1024).toFixed(1)} KB`;
+  return `${(bytes / 1024 / 1024).toFixed(1)} MB`;
+}
+
 export function getMediaMeta(mimetype) {
   if (mimetype.startsWith('video/')) {
     return { mediaType: 'video', resourceType: 'video' };
@@ -42,7 +63,8 @@ export function getMediaMeta(mimetype) {
 }
 
 // Cloudinary free plan: 100MB for video/audio, 10MB for everything else
-export function getMaxFileSize(mimetype = '') {
+export function getMaxFileSize(mimetype = '', file = null) {
+  if (file && isGenericFile(file)) return MAX_GENERIC_FILE_MB * 1024 * 1024;
   const { resourceType } = getMediaMeta(mimetype);
   return (resourceType === 'video' ? 100 : 10) * 1024 * 1024;
 }

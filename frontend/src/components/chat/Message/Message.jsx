@@ -9,7 +9,7 @@ import StickerMessage from './StickerMessage';
 import MediaContent from './MediaContent';
 import TextContent, { isEmojiOnly } from './TextContent';
 
-const REPLY_MEDIA_LABELS = { image: 'Photo', video: 'Video', audio: 'Voice message', sticker: 'Sticker', gif: 'GIF' };
+const REPLY_MEDIA_LABELS = { image: 'Photo', video: 'Video', audio: 'Voice message', sticker: 'Sticker', gif: 'GIF', file: 'File' };
 
 const copyText = async (text) => {
   try {

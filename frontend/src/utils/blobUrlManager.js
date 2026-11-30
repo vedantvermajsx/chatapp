@@ -1,6 +1,3 @@
-// Tracks object URLs by message id so every create has a matching revoke,
-// including cancelled and rejected sends. Pending messages keep their URL
-// alive until they are removed or successfully replaced by a CDN URL.
 const urls = new Map();
 
 export const createBlobUrl = (id, blob) => {

@@ -12,6 +12,8 @@ const configuredHosts = (import.meta.env.VITE_MEDIA_ALLOWED_HOSTS || '')
   .filter(Boolean);
 
 const ALLOWED_HOSTS = new Set([...DEFAULT_ALLOWED_HOSTS, ...configuredHosts]);
+// Uploadcare CDN (incl. per-project subdomains) for document / font / file attachments.
+const ALLOWED_HOST_SUFFIXES = ['.ucarecdn.com', '.ucarecd.net'];
 
 /**
  * Media URLs arrive from other users, so only https URLs on known CDN hosts
@@ -33,7 +35,9 @@ export function isSafeMediaUrl(url, { allowBlob = false } = {}) {
     const parsed = new URL(url);
     if (parsed.protocol !== 'https:') return false;
     if (parsed.username || parsed.password) return false;
-    return ALLOWED_HOSTS.has(parsed.hostname.toLowerCase());
+    const host = parsed.hostname.toLowerCase();
+    return ALLOWED_HOSTS.has(host) || host === 'ucarecdn.com' || host === 'ucarecd.net'
+      || ALLOWED_HOST_SUFFIXES.some((s) => host.endsWith(s));
   } catch {
     return false;
   }

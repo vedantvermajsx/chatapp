@@ -1,7 +1,7 @@
 import api from './api.js';
 import { toast } from 'sonner';
 import axios from 'axios';
-import { _addQualities, getMediaMeta, getMaxFileSize } from '../utils/media.utils.js';
+import { _addQualities, getMediaMeta, getMaxFileSize, isGenericFile, isBlockedFile, getFileExtension } from '../utils/media.utils.js';
 
 import userService from './user.service.js';
 import keyManager from './keyManager.js';
@@ -125,7 +125,7 @@ class MessageService {
   }
 
   async sendRoomMessage({ roomId, text, media, uuid, roomPublicKey, replyTo, taggedUser }) {
-    const strippedMedia = media ? { url: media.url, type: media.type } : null;
+    const strippedMedia = media ? { url: media.url, type: media.type, ...(media.type === 'file' && { name: media.name, size: media.size }) } : null;
     const body = { roomId, media: strippedMedia, uuid, replyTo: replyTo || null, taggedUser: taggedUser || null };
 
     if (text && roomPublicKey) {
@@ -142,7 +142,7 @@ class MessageService {
   }
 
   async sendPrivateMessage({ receiverId, content, receiverModel = 'User', media, uuid, isSystemMessage, systemType, replyTo, taggedUser }) {
-    const strippedMedia = media ? { url: media.url, type: media.type } : null;
+    const strippedMedia = media ? { url: media.url, type: media.type, ...(media.type === 'file' && { name: media.name, size: media.size }) } : null;
     const body = {
       receiverId,
       receiverModel,
@@ -235,7 +235,62 @@ class MessageService {
     }
   }
 
+  // Documents, fonts, source files, archives... uploaded straight to Uploadcare with a
+  // short-lived signature issued by our backend (the private key never reaches the browser).
+  async _uploadGenericFile(file, skipToast, onProgress, signal) {
+    try {
+      const sig = (await api.get(`${this.basePath}/file-upload-signature`, {
+        params: { name: file.name, size: file.size },
+      })).data;
+
+      const formData = new FormData();
+      formData.append('UPLOADCARE_PUB_KEY', sig.pub_key);
+      formData.append('UPLOADCARE_STORE', '1');
+      formData.append('signature', sig.signature);
+      formData.append('expire', String(sig.expire));
+      formData.append('file', file, sig.name || file.name);
+
+      const res = await axios.post('https://upload.uploadcare.com/base/', formData, {
+        signal,
+        onUploadProgress: ({ loaded, total }) => {
+          if (!total) return;
+          onProgress?.(Math.min(99, Math.floor((loaded * 100) / total)));
+        },
+      });
+      const uuid = res.data?.file;
+      if (!uuid) throw new Error('Upload failed');
+      onProgress?.(100);
+
+      const name = sig.name || file.name;
+      return {
+        url: `${sig.cdn_base}/${uuid}/${encodeURIComponent(name)}`,
+        type: 'file',
+        name,
+        size: file.size,
+      };
+    } catch (error) {
+      if (axios.isCancel(error)) throw error;
+      if (navigator.onLine && !skipToast) {
+        const d = error.response?.data;
+        toast.error(d?.message || d?.error?.content || (typeof d?.error === 'string' ? d.error : '') || error.message || 'Failed to upload file');
+      }
+      throw error;
+    }
+  }
+
   async uploadFile(file, folder = 'data', skipToast = false, onProgress = null, signal = null) {
+    if (isGenericFile(file)) {
+      const limit = getMaxFileSize(file.type, file);
+      if (isBlockedFile(file) || file.size > limit) {
+        const msg = isBlockedFile(file)
+          ? `".${getFileExtension(file.name)}" files are not allowed`
+          : `File size exceeds the ${limit / 1024 / 1024}MB limit`;
+        if (!skipToast) toast.error(msg);
+        throw new Error(msg);
+      }
+      return this._uploadGenericFile(file, skipToast, onProgress, signal);
+    }
+
     const maxSize = getMaxFileSize(file.type);
     if (file.size > maxSize) {
       const msg = `File size exceeds the ${maxSize / 1024 / 1024}MB limit`;

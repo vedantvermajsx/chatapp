@@ -5,6 +5,7 @@ import { dbService } from '../../services/indexedDB.service.js';
 import { capNewest, withCap } from '../../utils/messageList.js';
 import { createBlobUrl, revokeBlobUrls } from '../../utils/blobUrlManager.js';
 import { toast } from 'sonner';
+import { isGenericFile } from '../../utils/media.utils.js';
 import { maskProfanity, addProfanityCount, isProfanityBlocked, getProfanityCount, PROFANITY_LIMIT, PROFANITY_BLOCK_MESSAGE } from '../../utils/profanity.js';
 
 function replaceAndDedupe(prev, tempId, finalMessage) {
@@ -73,9 +74,10 @@ export const sendMessageHandler = async (
   if (selectedFile) {
     localPreviewUrl = createBlobUrl(tempId, selectedFile);
     pendingMedia = {
-      type: selectedFile.type.startsWith('image/gif') ? 'gif' : selectedFile.type.startsWith('video') ? 'video' : 'image',
+      type: isGenericFile(selectedFile) ? 'file' : selectedFile.type.startsWith('image/gif') ? 'gif' : selectedFile.type.startsWith('video') ? 'video' : selectedFile.type.startsWith('audio') ? 'audio' : 'image',
       url: localPreviewUrl,
-      isPending: true
+      isPending: true,
+      ...(isGenericFile(selectedFile) && { name: selectedFile.name, size: selectedFile.size })
     };
   }
 

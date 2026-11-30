@@ -9,7 +9,7 @@ import StickerPicker from './StickerPicker';
 import MentionDropdown from './MentionDropdown';
 import { SUPPORTED_FORMATS } from '../../../utils/constants.js';
 import roomService from '../../../services/room.service.js';
-import { getMaxFileSize } from '../../../utils/media.utils.js';
+import { getMaxFileSize, isGenericFile, isBlockedFile, getFileExtension } from '../../../utils/media.utils.js';
 
 const ChatInput = memo(forwardRef(({
   user,
@@ -247,13 +247,12 @@ const ChatInput = memo(forwardRef(({
     const file = e.target.files[0];
     if (!file) return;
 
-    const category = getFormatCategory(file.type);
-    if (!category) {
-      toast.error(`Format "${file.type}" is not supported!`);
+    if (isGenericFile(file) && isBlockedFile(file)) {
+      toast.error(`".${getFileExtension(file.name)}" files are not allowed for security reasons`);
       return;
     }
 
-    const maxSize = getMaxFileSize(file.type);
+    const maxSize = getMaxFileSize(file.type, file);
     if (file.size > maxSize) {
       toast.error(`File size must be less than ${maxSize / 1024 / 1024}MB!`);
       return;
@@ -316,10 +315,8 @@ const ChatInput = memo(forwardRef(({
     if (e.dataTransfer?.files?.length > 0) {
       for (let i = 0; i < e.dataTransfer.files.length; i++) {
         const file = e.dataTransfer.files[i];
-        if (file.type.startsWith('image/') || file.type.startsWith('video/')) {
-          handleFileSelect({ target: { files: [file] } });
-          return;
-        }
+        handleFileSelect({ target: { files: [file] } });
+        return;
       }
     }
   };
@@ -411,7 +408,7 @@ const ChatInput = memo(forwardRef(({
             </p>
             <p className="text-xs truncate" style={{ color: theme.otherMessageText }}>
               {replyingTo.media
-                ? { image: 'Photo', video: 'Video', audio: 'Voice message', sticker: 'Sticker', gif: 'GIF' }[replyingTo.media.type] || 'Attachment'
+                ? { image: 'Photo', video: 'Video', audio: 'Voice message', sticker: 'Sticker', gif: 'GIF', file: 'File' }[replyingTo.media.type] || 'Attachment'
                 : replyingTo.text || 'Message'}
             </p>
           </div>
@@ -454,7 +451,7 @@ const ChatInput = memo(forwardRef(({
             id="file-upload"
             name="file"
             type="file"
-            accept="image/*,video/*,audio/*"
+            accept="*/*"
             onChange={handleFileSelect}
             className="hidden"
             disabled={disabled}
@@ -622,7 +619,7 @@ const ChatInput = memo(forwardRef(({
                 style={{ boxShadow: 'none' }}
                 onMouseDown={(e) => e.preventDefault()}
                 onTouchStart={(e) => e.preventDefault()}
-                title="Attach image/video"
+                title="Attach photo, video, document or file"
               >
                 <Paperclip className="w-6 h-6" style={{ color: theme.otherUsernameColor }} />
               </label>

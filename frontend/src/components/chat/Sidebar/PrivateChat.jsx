@@ -89,6 +89,7 @@ const PrivateChat = memo(function PrivateChat({
                 if (t === 'image') return 'Photo';
                 if (t === 'video') return 'Video';
                 if (t === 'audio') return 'Audio';
+                if (t === 'file') return msg.media?.name || 'File';
                 return 'Attachment';
               }
               if (!msg.content) return 'No messages yet';

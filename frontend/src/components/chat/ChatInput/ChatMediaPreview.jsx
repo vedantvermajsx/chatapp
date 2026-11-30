@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react';
 import { X, Mic, Play } from 'lucide-react';
 import LoaderMini from '../../common/Loader';
+import { formatFileSize } from '../../../utils/media.utils.js';
 import { useNeumorphism } from '../../../hooks/useNeumorphism';
 
 const THUMB = 'w-24 h-24 md:w-28 md:h-28';
@@ -87,7 +88,7 @@ export default function ChatMediaPreview({ selectedFile, isProcessingMedia, onRe
           )}
           <div className="flex-1 min-w-0">
             <p className="text-sm font-semibold truncate" style={{ color: theme.otherMessageText }}>{selectedFile.name}</p>
-            <p className="text-xs" style={{ color: theme.otherUsernameColor }}>{(selectedFile.size / 1024 / 1024).toFixed(1)} MB</p>
+            <p className="text-xs" style={{ color: theme.otherUsernameColor }}>{formatFileSize(selectedFile.size)}</p>
           </div>
           <button
             type="button"
