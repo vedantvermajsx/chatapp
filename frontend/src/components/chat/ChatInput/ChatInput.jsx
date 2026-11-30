@@ -1,10 +1,11 @@
-import { Send, Paperclip, Sticker, X } from 'lucide-react';
+import { Send, Sticker, X } from 'lucide-react';
 import { useRef, useState, useEffect, useCallback, forwardRef, useImperativeHandle, memo } from 'react';
 import { toast } from 'sonner';
 import { useTheme } from '../../../contexts/ThemeContext';
 import { useNeumorphism } from '../../../hooks/useNeumorphism';
 import ChatMediaPreview from './ChatMediaPreview';
 import ChatVoiceRecorder from './ChatVoiceRecorder';
+import AttachMenu from './AttachMenu';
 import StickerPicker from './StickerPicker';
 import MentionDropdown from './MentionDropdown';
 import { SUPPORTED_FORMATS } from '../../../utils/constants.js';
@@ -613,16 +614,15 @@ const ChatInput = memo(forwardRef(({
             </button>
           ) : (
             <>
-              <label
-                htmlFor="file-upload"
-                className="flex items-center justify-center rounded-full transition-all flex-shrink-0 cursor-pointer"
-                style={{ boxShadow: 'none' }}
-                onMouseDown={(e) => e.preventDefault()}
-                onTouchStart={(e) => e.preventDefault()}
-                title="Attach photo, video, document or file"
-              >
-                <Paperclip className="w-6 h-6" style={{ color: theme.otherUsernameColor }} />
-              </label>
+              <AttachMenu
+                theme={theme}
+                disabled={disabled}
+                onPick={(accept) => {
+                  if (!fileInputRef.current) return;
+                  fileInputRef.current.accept = accept;
+                  fileInputRef.current.click();
+                }}
+              />
 
               <ChatVoiceRecorder
                 theme={theme}
