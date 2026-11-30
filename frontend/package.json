@@ -34,6 +34,7 @@
     "fdir": "^6.5.0",
     "firebase": "^10.14.1",
     "framer-motion": "^12.40.0",
+    "jszip": "^3.10.2",
     "lucide-react": "^1.18.0",
     "postcss": "^8.4.49",
     "react": "^18.2.0",

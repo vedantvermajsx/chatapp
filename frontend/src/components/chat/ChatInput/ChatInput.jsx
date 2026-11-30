@@ -11,6 +11,8 @@ import MentionDropdown from './MentionDropdown';
 import { SUPPORTED_FORMATS } from '../../../utils/constants.js';
 import roomService from '../../../services/room.service.js';
 import { getMaxFileSize, isGenericFile, isBlockedFile, getFileExtension } from '../../../utils/media.utils.js';
+import { zipFiles } from '../../../utils/zip.utils.js';
+import { MAX_GENERIC_FILE_MB } from '../../../utils/constants.js';
 
 const ChatInput = memo(forwardRef(({
   user,
@@ -244,27 +246,64 @@ const ChatInput = memo(forwardRef(({
     return null;
   };
 
-  const handleFileSelect = (e) => {
-    const file = e.target.files[0];
-    if (!file) return;
+  const resetFileInput = () => {
+    if (fileInputRef.current) fileInputRef.current.value = '';
+  };
 
-    if (isGenericFile(file) && isBlockedFile(file)) {
-      toast.error(`".${getFileExtension(file.name)}" files are not allowed for security reasons`);
+  const handleFileSelect = async (e) => {
+    const picked = Array.from(e.target.files || []);
+    resetFileInput();
+    if (!picked.length) return;
+
+    // Anything that is not a plain image/video/audio file goes out as ONE zip.
+    const generic = [];
+    const visual = [];
+    for (const file of picked) {
+      if (isGenericFile(file) && isBlockedFile(file)) {
+        toast.error(`".${getFileExtension(file.name)}" files are not allowed for security reasons`);
+        return;
+      }
+      (isGenericFile(file) ? generic : visual).push(file);
+    }
+
+    // Several files in one pick: zip everything together so the message carries one attachment.
+    const toZip = picked.length > 1 ? picked : generic;
+    if (toZip.length === 0) {
+      const file = visual[0];
+      const maxSize = getMaxFileSize(file.type, file);
+      if (file.size > maxSize) {
+        toast.error(`File size must be ${maxSize / 1024 / 1024}MB or less!`);
+        return;
+      }
+      onFileSelect?.(file);
       return;
     }
 
-    const maxSize = getMaxFileSize(file.type, file);
-    if (file.size > maxSize) {
-      toast.error(`File size must be ${maxSize / 1024 / 1024}MB or less!`);
+    // A lone .zip is already what we want to send.
+    if (toZip.length === 1 && /\.zip$/i.test(toZip[0].name)) {
+      if (toZip[0].size > MAX_GENERIC_FILE_MB * 1024 * 1024) {
+        toast.error(`File size must be ${MAX_GENERIC_FILE_MB}MB or less!`);
+        return;
+      }
+      onFileSelect?.(toZip[0]);
       return;
     }
 
-    if (onFileSelect) {
-      onFileSelect(file);
+    const total = toZip.reduce((sum, f) => sum + f.size, 0);
+    if (total > MAX_GENERIC_FILE_MB * 1024 * 1024) {
+      toast.error(`Selected files total ${(total / 1024 / 1024).toFixed(1)}MB - the limit is ${MAX_GENERIC_FILE_MB}MB`);
+      return;
     }
 
-    if (fileInputRef.current) {
-      fileInputRef.current.value = '';
+    const toastId = toast.loading(toZip.length > 1 ? `Zipping ${toZip.length} files…` : 'Zipping file…');
+    try {
+      const archive = await zipFiles(toZip, (percent) => {
+        toast.loading(`Zipping… ${percent}%`, { id: toastId });
+      });
+      toast.dismiss(toastId);
+      onFileSelect?.(archive);
+    } catch (err) {
+      toast.error(err?.message || 'Could not zip the selected files', { id: toastId });
     }
   };
 
@@ -453,6 +492,7 @@ const ChatInput = memo(forwardRef(({
             name="file"
             type="file"
             accept="*/*"
+            multiple
             onChange={handleFileSelect}
             className="hidden"
             disabled={disabled}
