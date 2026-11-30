@@ -68,7 +68,7 @@ chatnow/
 ## Getting Started
 
 ### Prerequisites
-- Node.js (v18 or later)
+- Node.js (v18 or later; v20 recommended)
 - MongoDB (local or Atlas)
 
 ### Installation &amp; Setup
@@ -78,81 +78,72 @@ chatnow/
 ```bash
 git clone &lt;repo-url&gt;
 cd chatnow
-npm install
-cd frontend &amp;&amp; npm install &amp;&amp; cd ..
-cd backend &amp;&amp; npm install &amp;&amp; cd ..
-cd cacheService &amp;&amp; npm install &amp;&amp; cd ..
-cd queueService &amp;&amp; npm install &amp;&amp; cd ..
-cd messagebroker &amp;&amp; npm install &amp;&amp; cd ..
-cd loadBalancer &amp;&amp; npm install &amp;&amp; cd ..
+
+# Install every workspace service
+for dir in backend frontend cacheService queueService messagebroker loadBalancer; do
+  (cd "$dir" && npm install)
+done
 ```
 
-2. Configure environment variables for each service. Create `.env` files in each service directory:
-
-**backend/.env**
-```
-PORT=5000
-MONGODB_URI=mongodb://localhost:27017/chatnow
-JWT_SECRET=your-jwt-secret
-CACHE_SERVICE_URL=http://localhost:3000
-BROKER_URL=ws://localhost:4000
-```
-
-**cacheService/.env**
-```
-PORT=3000
-MONGODB_URI=mongodb://localhost:27017/chatnow
-HMAC_SECRET=your-hmac-secret
-ALLOWED_ORIGINS=http://localhost:5174
-```
-
-**queueService/.env**
-```
-PORT=6000
-MONGODB_URI=mongodb://localhost:27017/chatnow
-BROKER_URL=ws://localhost:4000
-```
-
-**messagebroker/.env**
-```
-PORT=4000
-```
-
-**loadBalancer/.env**
-```
-PORT=8080
-```
-
-**frontend/.env**
-```
-VITE_API_URL=http://localhost:8080/api
-VITE_SOCKET_URL=http://localhost:8080
-```
-
-3. Start all services (from project root):
+2. Configure environment variables. Each service ships an `.env.example`; copy it to `.env` in the same directory and fill in real secrets:
 
 ```bash
-# Start services in separate terminals
-# Terminal 1: Message Broker
+cp backend/.env.example backend/.env
+cp cacheService/.env.example cacheService/.env
+cp queueService/.env.example queueService/.env
+cp messagebroker/.env.example messagebroker/.env
+cp loadBalancer/.env.example loadBalancer/.env
+cp frontend/.env.example frontend/.env
+```
+
+Canonical names are `MONGO_URI`, `CACHE_SERVICE_ROOT_URL`, `MESSAGE_BROKER_URL`, `VITE_API_URL`, and `VITE_SOCKET_URL`. Older names (`MONGODB_URI`, `CACHE_SERVICE_URL`, `BROKER_URL`, `VITE_LOAD_BALENCER_URL`, `VITE_LOAD_BALENCER_URL_`) are still accepted as aliases.
+
+`HMAC_SECRET` must be identical in backend, cacheService, queueService, and messagebroker. `LB_SECRET` must match between loadBalancer, backend, and messagebroker. See [API_README.md](./API_README.md#6-environment-variables-reference) for the full reference.
+
+3. Start all services (from the project root, in separate terminals):
+
+```bash
+# Terminal 1: Message Broker (4000)
 cd messagebroker &amp;&amp; npm start
 
-# Terminal 2: Cache Service
+# Terminal 2: Cache Service (3000)
 cd cacheService &amp;&amp; npm start
 
-# Terminal 3: Queue Service
+# Terminal 3: Queue Service (6000)
 cd queueService &amp;&amp; npm start
 
-# Terminal 4: Backend (or multiple instances for load balancing)
+# Terminal 4: Backend (3001, or multiple instances for load balancing)
 cd backend &amp;&amp; npm start
 
-# Terminal 5: Load Balancer
+# Terminal 5: Load Balancer (8080)
 cd loadBalancer &amp;&amp; npm start
 
-# Terminal 6: Frontend
+# Terminal 6: Frontend (5173)
 cd frontend &amp;&amp; npm run dev
 ```
 
-4. Visit the frontend at `http://localhost:5174`!
+4. Visit the frontend at `http://localhost:5173`.
+
+### Tests
+
+Unit tests use Node's built-in test runner — no extra dependencies are required:
+
+```bash
+# All services from the repo root
+npm test
+
+# Or an individual service
+cd backend && npm test
+```
+
+CI runs the same per-service test commands on every push and pull request (see `.github/workflows/ci.yml`).
+
+### Operational notes
+
+- Rooms are public by design; no room membership check is required to join or read.
+- Queue admin endpoints (`/stats`, `/ws`) are loopback-only by default. Set `ADMIN_HOST` and `ADMIN_TOKEN` before exposing them.
+- Client IPs from `x-forwarded-for` / `cf-connecting-ip` are ignored unless `TRUST_PROXY_IP_HEADERS=1` or the request is stamped by another load balancer with the shared `LB_SECRET`.
+- HMAC requests and broker messages include a timestamp and nonce; replays within five minutes are rejected.
 
 ## License
 

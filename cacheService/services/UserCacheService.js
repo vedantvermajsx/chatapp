@@ -4,8 +4,10 @@ import Guest from '../models/guest.model.js';
 
 const isGuestId = (id) => String(id).startsWith('guest_');
 
-const USER_TTL   = null;
-const INDEX_TTL  = null;
+// User entries (and their username/email -> id indexes) expire after 1 hour by default,
+// so stale profiles are re-read from the DB.
+const USER_TTL   = 60 * 60; // seconds
+const INDEX_TTL  = USER_TTL;
 const SEARCH_TTL = 30; // seconds
 
 const inFlight = new Map();

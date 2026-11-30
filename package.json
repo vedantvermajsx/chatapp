@@ -1,5 +1,5 @@
 {
-  "name": "GatherUp",
+  "name": "chatnow",
   "version": "1.0.0",
   "description": "Real-time chat application",
   "type": "module",
@@ -7,7 +7,7 @@
     "install:frontend": "npm i && cd frontend && npm i && npm run build",
     "install:backend": "cd backend && npm i",
     "start": "cd backend && npm run start",
-    "test": "echo \"Error: no test specified\" && exit 1"
+    "test": "node --test \"backend/test/*.test.js\" \"messagebroker/test/*.test.js\" \"cacheService/test/*.test.js\" \"queueService/test/*.test.js\" \"loadBalancer/test/*.test.js\""
   },
   "keywords": [
     "chat",

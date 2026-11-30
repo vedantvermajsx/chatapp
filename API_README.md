@@ -1106,17 +1106,32 @@ ChatNow enables peer-to-peer audio and video calling through Socket.IO signaling
 
 ## 6. Environment Variables Reference
 
+Canonical variable names are listed first. Legacy aliases are accepted so existing deployments keep working:
+
+| Canonical | Legacy alias | Used by |
+| :--- | :--- | :--- |
+| `MONGO_URI` | `MONGODB_URI` | all services |
+| `CACHE_SERVICE_ROOT_URL` | `CACHE_SERVICE_URL` | backend |
+| `MESSAGE_BROKER_URL` | `BROKER_URL` | backend, cacheService, queueService |
+| `VITE_API_URL` | `VITE_LOAD_BALENCER_URL_` | frontend |
+| `VITE_SOCKET_URL` | `VITE_LOAD_BALENCER_URL` | frontend |
+
+Every service directory contains an `.env.example` with the full set of supported variables.
+
 ### Backend (`backend/.env`)
 
 ```ini
 PORT=3001
 NODE_ENV=development
 CLIENT_URL=http://localhost:5173
-MONGODB_URI=mongodb://localhost:27017/chatnow
+MONGO_URI=mongodb://localhost:27017/chatnow
 JWT_SECRET=your_super_secret_jwt_key
 CACHE_SERVICE_ROOT_URL=http://localhost:3000
-BROKER_URL=ws://localhost:4000
+MESSAGE_BROKER_URL=ws://localhost:4000
+HMAC_SECRET=your_shared_hmac_secret
+SERVICE_ID=backend
 KEY_ENCRYPTION_SECRET=your_32_byte_aes_secret_key
+LB_SECRET=your_load_balancer_secret
 
 # Cloudinary
 CLOUDINARY_CLOUD_NAME=your_cloud_name
@@ -1141,30 +1156,49 @@ KLIPY_API_KEY=your_klipy_api_key
 
 ```ini
 PORT=3000
-MONGODB_URI=mongodb://localhost:27017/chatnow
+MONGO_URI=mongodb://localhost:27017/chatnow
 HMAC_SECRET=your_shared_hmac_secret
+SERVICE_ID=cacheservice
 ALLOWED_ORIGINS=http://localhost:5173
+MESSAGE_BROKER_URL=ws://localhost:4000
 ```
 
 ### Queue Service (`queueService/.env`)
 
 ```ini
 PORT=6000
-MONGODB_URI=mongodb://localhost:27017/chatnow
-BROKER_URL=ws://localhost:4000
+MONGO_URI=mongodb://localhost:27017/chatnow
+MESSAGE_BROKER_URL=ws://localhost:4000
+HMAC_SECRET=your_shared_hmac_secret
+SERVICE_ID=queueservice
+
+# Admin endpoints are loopback-only unless ADMIN_TOKEN is set.
+ADMIN_HOST=127.0.0.1
+ADMIN_TOKEN=your_admin_token
 ```
 
 ### Message Broker (`messagebroker/.env`)
 
 ```ini
 PORT=4000
+HMAC_SECRET=your_shared_hmac_secret
+LB_SECRET=your_load_balancer_secret
 ```
 
 ### Load Balancer (`loadBalancer/.env`)
 
 ```ini
 PORT=8080
-SERVERS=http://localhost:3001,http://localhost:3002
+SERVERLIST=http://localhost:3001,http://localhost:3002
+CLIENT_URL=http://localhost:5173
+LB_SECRET=your_load_balancer_secret
+```
+
+### Frontend (`frontend/.env`)
+
+```ini
+VITE_API_URL=http://localhost:8080/api
+VITE_SOCKET_URL=http://localhost:8080
 ```
 
 ---
@@ -1182,11 +1216,11 @@ SERVERS=http://localhost:3001,http://localhost:3002
 | `409 Conflict` | Unique constraint violation | Username or email already registered |
 | `410 Gone` | Resource deleted | Attempting actions on an already-deleted room |
 | `429 Too Many Requests` | Rate limit breached | Exceeding 20 auth calls / 5 min or 100 messages / min |
-| `498 Invalid Token` | JWT expired or corrupt | Cookie token signature verification failure |
+| `498 Invalid Token` | JWT expired or corrupt | Expired or malformed bearer token; responses include `code: "TOKEN_EXPIRED"` or `code: "TOKEN_INVALID"` |
 | `500 Internal Server Error` | Unhandled backend exception | Database connection drop or syntax error |
 | `502 Bad Gateway` | Upstream service failure | Third-party Klipy API failure |
 | `503 Service Unavailable` | Microservice dependency offline | Cache service unreachable during critical operation |
 
 ---
 
-*Documentation maintained for ChatNow. Built with Node.js, Express, Socket.IO, MongoDB, and Redis/In-Memory Cache.*
+*Documentation maintained for ChatNow. Built with Node.js, Express, Socket.IO, MongoDB, and an in-memory cache service.*
