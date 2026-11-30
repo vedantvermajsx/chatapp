@@ -255,7 +255,7 @@ const ChatInput = memo(forwardRef(({
 
     const maxSize = getMaxFileSize(file.type, file);
     if (file.size > maxSize) {
-      toast.error(`File size must be less than ${maxSize / 1024 / 1024}MB!`);
+      toast.error(`File size must be ${maxSize / 1024 / 1024}MB or less!`);
       return;
     }
 

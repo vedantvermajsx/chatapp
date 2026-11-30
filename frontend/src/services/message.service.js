@@ -284,7 +284,7 @@ class MessageService {
       if (isBlockedFile(file) || file.size > limit) {
         const msg = isBlockedFile(file)
           ? `".${getFileExtension(file.name)}" files are not allowed`
-          : `File size exceeds the ${limit / 1024 / 1024}MB limit`;
+          : `File size must be ${limit / 1024 / 1024}MB or less`;
         if (!skipToast) toast.error(msg);
         throw new Error(msg);
       }

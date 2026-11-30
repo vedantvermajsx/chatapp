@@ -7,10 +7,12 @@ import ProgressLoader from './ProgressLoader';
 import { cancelUpload } from '../../../services/uploadCancel.js';
 import { isSafeMediaUrl } from '../../../utils/mediaUrl.js';
 import { formatFileSize, getFileExtension } from '../../../utils/media.utils.js';
+import { useDownloads } from '../../../contexts/DownloadsContext';
 
 function MediaContent({ msg, isOwn, theme }) {
   const [showMedia, setShowMedia] = useState(false);
   const [mediaLoaded, setMediaLoaded] = useState(false);
+  const { startDownload } = useDownloads();
 
   const media = msg.media;
   const isPending = !!media?.isPending;
@@ -103,17 +105,21 @@ function MediaContent({ msg, isOwn, theme }) {
           <ProgressLoader progress={msg.uploadProgress || 0} onCancel={() => cancelUpload(msg.id || msg._id)} />
         )}
         {!isPending && mediaUrl ? (
-          <a
-            href={downloadUrl}
-            target="_blank"
-            rel="noopener noreferrer"
-            download={name}
-            className="flex items-center gap-3 p-2 rounded-xl hover:opacity-80 transition"
+          <button
+            type="button"
+            onClick={() => startDownload({
+              url: mediaUrl,
+              fallbackUrl: downloadUrl,
+              filename: name,
+              mediaType: 'file',
+              label: 'file',
+            })}
+            className="w-full text-left flex items-center gap-3 p-2 rounded-xl hover:opacity-80 transition cursor-pointer"
             style={{ backgroundColor: 'rgba(128,128,128,0.15)' }}
             aria-label={`Download ${name}`}
           >
             {card}
-          </a>
+          </button>
         ) : (
           <div className="flex items-center gap-3 p-2 rounded-xl" style={{ backgroundColor: 'rgba(128,128,128,0.15)' }}>{card}</div>
         )}

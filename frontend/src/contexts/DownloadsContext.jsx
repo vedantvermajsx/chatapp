@@ -61,6 +61,8 @@ const triggerSave = (href, filename) => {
   a.href = href;
   a.download = filename;
   a.rel = "noopener noreferrer";
+  a.target = "_self";
+  a.style.display = "none";
   document.body.appendChild(a);
   a.click();
   document.body.removeChild(a);
@@ -98,7 +100,7 @@ export const DownloadsProvider = ({ children }) => {
   }, []);
 
   const startDownload = useCallback(
-    async ({ url, filename, mediaType = "file", label = "" }) => {
+    async ({ url, filename, mediaType = "file", label = "", fallbackUrl = null }) => {
       if (!url) return;
       if (!isSafeMediaUrl(url)) {
         toast.error("This media link is not from a trusted source.");
@@ -186,7 +188,7 @@ export const DownloadsProvider = ({ children }) => {
       } catch (err) {
         // fetch can fail on CORS; fall back to letting the browser download the URL itself.
         try {
-          triggerSave(addAttachmentFlag(url, safeName) || url, safeName);
+          triggerSave(fallbackUrl || addAttachmentFlag(url, safeName) || url, safeName);
           patch(id, { status: "completed", progress: 100, completedAt: Date.now() });
           toast.success(`Downloaded ${safeName}`, { id: toastId });
         } catch {
