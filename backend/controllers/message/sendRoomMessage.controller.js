@@ -5,6 +5,7 @@ import { enqueueMessage } from '../../utils/queueClient.js';
 import { messageCacheClient } from '../../database/messageCacheClient.js';
 import { onlineUsers } from '../../socket.js';
 import { _addQualities } from '../../utils/addQualities.js';
+import { sanitizeMedia } from '../../utils/sanitizeMedia.js';
 import { compact } from '../../utils/compact.js';
 import { resolveReplyTo } from '../../utils/resolveReplyTo.js';
 import { isBlockedInRoom } from '../../utils/block/isBlockedInRoom.js';
@@ -60,7 +61,7 @@ export async function sendRoomMessage(req, res) {
       systemType: systemType || null,
       roomId,
       receiverId: null,
-      media: media || null,
+      media: sanitizeMedia(media),
       timestamp,
       taggedUser: safeTaggedUser,
       replyTo: resolvedReplyTo,
@@ -82,7 +83,7 @@ export async function sendRoomMessage(req, res) {
       avatar: sender.avatar,
       isOnline: sender.isOnline,
       lastSeen: sender.lastSeen,
-      media: media ? _addQualities(media) : null,
+      media: sanitizeMedia(media) ? _addQualities(sanitizeMedia(media)) : null,
       taggedUser: safeTaggedUser,
       replyTo: resolvedReplyTo,
       wrappedKey: wrappedKey || null,

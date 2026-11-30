@@ -84,12 +84,20 @@ const messageSchema = new mongoose.Schema(
     media: {
       type: {
         type: String,
-        enum: ['image', 'video', 'gif', 'audio','sticker'],
+        enum: ['image', 'video', 'gif', 'audio','sticker','file'],
         default: null
       },
       url: {
         type: String,
         default: null
+      },
+      name: {
+        type: String,
+        default: undefined
+      },
+      size: {
+        type: Number,
+        default: undefined
       }
     },
 

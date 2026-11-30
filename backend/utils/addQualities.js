@@ -16,7 +16,7 @@ function buildVideoQualities(url) {
 }
 
 export function _addQualities(data){
-  if(!data.url || data.type === 'gif'){
+  if(!data.url || data.type === 'gif' || data.type === 'file'){
     return data;
   }
   data.thumbnail=data.url.replace("/upload", "/upload/fl_lossy,q_20,w_200").replace(/\.(mp4|mov|avi|webm|mkv)$/i, '.avif');

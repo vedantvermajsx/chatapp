@@ -4,6 +4,7 @@ import emitNewPrivateMessage from '../../emitters/newPrivateMessage.emitter.js';
 import { enqueueMessage } from '../../utils/queueClient.js';
 import { messageCacheClient } from '../../database/messageCacheClient.js';
 import { _addQualities } from '../../utils/addQualities.js';
+import { sanitizeMedia } from '../../utils/sanitizeMedia.js';
 import { compact } from '../../utils/compact.js';
 import { resolveReplyTo } from '../../utils/resolveReplyTo.js';
 import { isBlockedBetween } from '../../utils/block/isBlockedBetween.js';
@@ -59,7 +60,7 @@ export async function sendPrivateMessage(req, res) {
       senderId: senderIdStr,
       receiverId: receiverIdStr,
       roomId: null,
-      media: media || null,
+      media: sanitizeMedia(media),
       timestamp,
       status: 'sent',
       isSystemMessage: isSystemMessage || false,
@@ -86,7 +87,7 @@ export async function sendPrivateMessage(req, res) {
       avatar: sender.avatar,
       isOnline: sender.isOnline,
       lastSeen: sender.lastSeen,
-      media: media ? _addQualities(media) : null,
+      media: sanitizeMedia(media) ? _addQualities(sanitizeMedia(media)) : null,
       isSystemMessage: isSystemMessage || false,
       systemType: systemType || null,
       taggedUser: safeTaggedUser,

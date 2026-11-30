@@ -61,6 +61,7 @@ app.use(createMinigamesRouter()); // tic-tac-toe / connect four / rock-paper-sci
 // Route-specific limiters must be mounted before the global limiter so each
 // group gets exactly one policy instead of an unintended double limit.
 app.use('/api/messages/upload-signature', uploadLimiter);
+app.use('/api/messages/file-upload-signature', uploadLimiter);
 app.use('/api/messages', messagingLimiter, messageRoutes); // messaging: 100 req/min
 app.use('/api/admin', adminLimiter, adminRoutes); // admin analytics: 60 req/min
 app.use('/api/auth', authLimiter, authRoutes); // login/signup: 20 req/5min

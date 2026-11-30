@@ -1,4 +1,5 @@
 import { Router } from 'express';
+import { getFileUploadSignature } from '../controllers/message/getFileUploadSignature.controller.js';
 import { authenticate } from '../middleware/auth.middleware.js';
 import { sendRoomMessage } from '../controllers/message/sendRoomMessage.controller.js';
 import { sendPrivateMessage } from '../controllers/message/sendPrivateMessage.controller.js';
@@ -13,6 +14,7 @@ const router = Router();
 
 router.post('/send', authenticate, sendRoomMessage);
 router.post('/private/send', authenticate, sendPrivateMessage);
+router.get('/file-upload-signature', authenticate, getFileUploadSignature);
 router.get('/upload-signature', authenticate, getUploadSignature);
 router.get('/room/:roomId', authenticate, getRoomMessages);
 router.get('/private/:otherUserId/last-seen', authenticate, getLastReadStatus);
