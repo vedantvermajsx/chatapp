@@ -65,6 +65,21 @@ function MediaContent({ msg, isOwn, theme }) {
     </div>
   );
 
+  // Uploadcare serves a file as a download (Content-Disposition: attachment) when "-/inline/no/"
+  // sits between the file id and the file name:  https://<host>/<uuid>/-/inline/no/<name>
+  const downloadUrl = (() => {
+    if (!mediaUrl || isPending) return mediaUrl;
+    try {
+      const u = new URL(mediaUrl);
+      const [uuid, ...rest] = u.pathname.split('/').filter(Boolean);
+      if (!uuid || rest[0] === '-') return mediaUrl;
+      u.pathname = `/${uuid}/-/inline/no/${rest.join('/')}`;
+      return u.toString();
+    } catch {
+      return mediaUrl;
+    }
+  })();
+
   if (media?.type === 'file') {
     const name = media.name || 'File';
     const ext = getFileExtension(name).toUpperCase().slice(0, 5);
@@ -79,7 +94,7 @@ function MediaContent({ msg, isOwn, theme }) {
           <p className="text-sm font-medium truncate" style={{ color: fg }}>{name}</p>
           <p className="text-xs opacity-70" style={{ color: fg }}>{formatFileSize(media.size || 0)}</p>
         </div>
-        {!isPending && mediaUrl && <Download className="w-4 h-4 flex-shrink-0 opacity-80" style={{ color: fg }} aria-hidden="true" />}
+        {!isPending && mediaUrl && <Download className={`w-4 h-4 flex-shrink-0 opacity-80`} style={{ color: fg }} aria-hidden="true" />}
       </>
     );
     return (
@@ -89,7 +104,7 @@ function MediaContent({ msg, isOwn, theme }) {
         )}
         {!isPending && mediaUrl ? (
           <a
-            href={mediaUrl}
+            href={downloadUrl}
             target="_blank"
             rel="noopener noreferrer"
             download={name}
