@@ -11,6 +11,8 @@ dotenv.config();
 import ServerHealthManager from './ServerHealthManager.js';
 import LoadBalancerQueue from './LoadBalancerQueue.js';
 import { getClientIp, getClientOrigins } from './utils/clientInfo.js';
+const GAME_PATH = /^\/(start-chess|start-minigame|games\/)/;
+const skipCorsForGames = (mw) => (req, res, next) => (GAME_PATH.test(req.path) ? next() : mw(req, res, next));
 
 export { getClientOrigins };
 
@@ -107,7 +109,7 @@ class LoadBalancer {
 
     const allowedOrigins = new Set(getClientOrigins());
     this.app.use(
-      cors({
+      skipCorsForGames(cors({
         origin: (origin, callback) => {
           if (!origin || allowedOrigins.has(origin)) return callback(null, true);
           return callback(new Error('Not allowed by CORS'));
@@ -116,7 +118,7 @@ class LoadBalancer {
         allowedHeaders: 'Content-Type,Authorization',
         maxAge: 86400,
         credentials: true
-      })
+      }))
     );
 
     this.setupRequestLogger();

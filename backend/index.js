@@ -21,6 +21,9 @@ import { bloomFilter } from './utils/bloomFilterService.js';
 import { getClientOrigins } from './utils/clientOrigins.js';
 import { assertRequiredEnv } from './utils/env.js';
 
+const GAME_PATH = /^\/(start-chess|start-minigame|games\/)/;
+const skipCorsForGames = (mw) => (req, res, next) => (GAME_PATH.test(req.path) ? next() : mw(req, res, next));
+
 dotenv.config();
 
 const app = express();
@@ -36,7 +39,7 @@ server.headersTimeout = 66000;
 
 const allowedOrigins = new Set(getClientOrigins());
 
-app.use(cors({
+app.use(skipCorsForGames(cors({
   origin: (origin, callback) => {
     if (!origin || allowedOrigins.has(origin)) {
       return callback(null, true);
@@ -47,7 +50,7 @@ app.use(cors({
   allowedHeaders: 'Content-Type,Authorization',
   maxAge: 86400,
   credentials: true,
-}));
+})));
 
 app.use(express.json());
 app.use(cookieParser());
@@ -77,7 +80,6 @@ const MAX_PORT_RETRIES = 5;
 let currentPort = Number(process.env.PORT) || 3001;
 let portRetries = 0;
 
-// Register before listen() so socket errors are never uncaught.
 server.on('error', (error) => {
   if (error.code === 'EADDRINUSE' && portRetries < MAX_PORT_RETRIES) {
     portRetries += 1;
