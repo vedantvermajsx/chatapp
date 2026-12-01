@@ -6,7 +6,7 @@ import transformCloudinaryUrl from '../../utils/transformCloudinaryUrl.js';
 export async function updateRoom(req, res) {
   try {
     const { roomId } = req.params;
-    const { groupName, groupDescription, groupPic } = req.body;
+    const { groupName, groupDescription, groupPic, readOnly } = req.body;
 
     // isPrivate decides who can even find/enter the group, so it is immutable
     // after creation. Reject loudly rather than silently ignoring the field:
@@ -47,6 +47,9 @@ export async function updateRoom(req, res) {
     }
     
     if (groupDescription !== undefined) updates.groupDescription = groupDescription;
+    if (readOnly !== undefined) {
+      updates.readOnly = readOnly === true || readOnly === 'true';
+    }
     if (groupPic !== undefined) {
       const isCloudinaryUrl = typeof groupPic === 'string' &&
         /^https:\/\/res\.cloudinary\.com\//.test(groupPic);

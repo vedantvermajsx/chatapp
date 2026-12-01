@@ -12,6 +12,7 @@ import { isBlockedInRoom } from '../../utils/block/isBlockedInRoom.js';
 import { getActiveBan } from '../../utils/block/getActiveBan.js';
 import { getClientIp } from '../../utils/clientIp.js';
 import roomCacheClient from '../../database/roomCacheClient.js';
+import { canSendInRoom } from '../../utils/canSendInRoom.js';
 
 export async function sendRoomMessage(req, res) {
   try {
@@ -39,6 +40,13 @@ export async function sendRoomMessage(req, res) {
       return res.status(403).json({
         message: 'You are not a member of this room',
         reason: 'not-member',
+      });
+    }
+
+    if (!canSendInRoom(room, sender)) {
+      return res.status(403).json({
+        message: 'Only the room admin can send messages in this room',
+        reason: 'read-only',
       });
     }
 

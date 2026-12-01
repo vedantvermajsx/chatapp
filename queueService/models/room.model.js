@@ -9,6 +9,7 @@ const roomSchema = new mongoose.Schema({
   publicKey: { type: String, required: true },
   privateKey: { type: String, required: true },
   isPrivate: { type: Boolean, default: false },
+  readOnly: { type: Boolean, default: false },
   isDeleted: { type: Boolean, default: false }
 }, { timestamps: true });
 

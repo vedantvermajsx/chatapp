@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { Hash, AlignLeft, Lock } from 'lucide-react';
+import { Hash, AlignLeft, LockKeyhole, MessageSquareOff } from 'lucide-react';
 import { useTheme } from '../../../contexts/ThemeContext';
 
 const CreateRoomForm = ({
@@ -9,6 +9,8 @@ const CreateRoomForm = ({
   setNewRoomDesc,
   isPrivate,
   setIsPrivate,
+  readOnly,
+  setReadOnly,
   createRoom
 }) => {
   const { theme } = useTheme();
@@ -94,8 +96,9 @@ const CreateRoomForm = ({
           borderRadius: '10px',
         }}
       >
-        <Lock
+        <LockKeyhole
           className="w-3.5 h-3.5 flex-shrink-0"
+          strokeWidth={1.75}
           style={{ color: isPrivate ? accent : iconColor }}
         />
         <span className="flex-1 min-w-0 text-[13.5px] font-semibold leading-tight" style={{ color: theme.otherMessageText }}>
@@ -118,6 +121,52 @@ const CreateRoomForm = ({
               height: '14px',
               borderRadius: '50%',
               backgroundColor: isPrivate ? theme.onPrimary : (isLight ? '#ffffff' : '#c7c9cc'),
+            }}
+          />
+        </span>
+      </button>
+
+      {/* Read-only group: only the admin can post */}
+      <button
+        type="button"
+        onClick={() => setReadOnly?.((v) => !v)}
+        aria-pressed={!!readOnly}
+        aria-label="Read-only group"
+        className="w-full flex items-center gap-2.5 px-3 py-2.5 text-left transition-all duration-150"
+        style={{
+          backgroundColor: readOnly
+            ? (isLight ? 'rgba(88,101,242,0.10)' : 'rgba(88,101,242,0.18)')
+            : (isLight ? 'rgba(0,0,0,0.04)' : 'rgba(255,255,255,0.05)'),
+          border: `1.5px solid ${readOnly ? accent : (isLight ? 'rgba(0,0,0,0.10)' : 'rgba(255,255,255,0.08)')}`,
+          borderRadius: '10px',
+        }}
+      >
+        <MessageSquareOff
+          className="w-3.5 h-3.5 flex-shrink-0"
+          strokeWidth={1.75}
+          style={{ color: readOnly ? accent : iconColor }}
+        />
+        <span className="flex-1 min-w-0 text-[13.5px] font-semibold leading-tight" style={{ color: theme.otherMessageText }}>
+          Read-only group
+          <span className="block text-[11px] font-normal opacity-70">Only you can send messages</span>
+        </span>
+        <span
+          className="flex-shrink-0 relative inline-block transition-colors duration-150"
+          style={{
+            width: '32px',
+            height: '18px',
+            borderRadius: '999px',
+            backgroundColor: readOnly ? accent : (isLight ? 'rgba(0,0,0,0.18)' : 'rgba(255,255,255,0.18)'),
+          }}
+        >
+          <span
+            className="absolute top-1/2 -translate-y-1/2 transition-all duration-150"
+            style={{
+              left: readOnly ? '16px' : '2px',
+              width: '14px',
+              height: '14px',
+              borderRadius: '50%',
+              backgroundColor: readOnly ? theme.onPrimary : (isLight ? '#ffffff' : '#c7c9cc'),
             }}
           />
         </span>

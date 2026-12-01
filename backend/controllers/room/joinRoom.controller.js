@@ -4,6 +4,7 @@ import emitUserJoinedRoom from '../../emitters/userJoinedRoom.emitter.js';
 import emitRoomKeyNeeded from '../../emitters/roomKeyNeeded.emitter.js';
 import { enqueueMessage, enqueueRoomMemberJoined } from '../../utils/queueClient.js';
 import roomCacheClient from '../../database/roomCacheClient.js';
+import inviteKeyService from '../../services/InviteKeyService.js';
 import { messageCacheClient } from '../../database/messageCacheClient.js';
 import unreadCacheClient from '../../database/unreadCacheClient.js';
 import userCacheClient from '../../database/userCacheClient.js';
@@ -15,9 +16,10 @@ export async function joinRoom(req, res) {
     const username = req.user.username;
     inviteKey = typeof inviteKey === 'string' ? inviteKey.trim() : '';
 
-    // Join-by-key: the invite key alone identifies the private group.
+    // Join-by-key: the invite key alone identifies the private group. The raw
+    // key is hashed in the backend before the cache sees anything.
     if (!roomId && inviteKey) {
-      const resolved = await roomCacheClient.resolveInviteKey(inviteKey);
+      const resolved = await inviteKeyService.resolve(inviteKey);
       if (!resolved?.roomId) {
         return res.status(403).json({ message: 'Invalid or expired invite key', code: 'INVALID_INVITE_KEY' });
       }
@@ -49,7 +51,7 @@ export async function joinRoom(req, res) {
           code: 'PRIVATE_ROOM',
         });
       }
-      const validKey = await roomCacheClient.verifyInviteKey(roomId, inviteKey);
+      const validKey = await inviteKeyService.verify(roomId, inviteKey);
       if (!validKey) {
         return res.status(403).json({ message: 'Invalid or expired invite key', code: 'INVALID_INVITE_KEY' });
       }

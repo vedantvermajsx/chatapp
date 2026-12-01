@@ -189,15 +189,15 @@ class RoomCacheClient {
   }
 
   /**
-   * Mint a 30-minute private-group invite key. The plaintext is returned once;
-   * the cache service keeps only a one-way hash of it.
+   * Persist a private-group invite-key digest for its remaining TTL. The cache
+   * only stores it next to the room; generation and hashing happen here.
    */
-  async generateInviteKey(roomId) {
+  async storeInviteKey(roomId, { cachedKey, expiresAt }) {
     try {
-      const response = await this.client.post(`/rooms/${roomId}/invite-key`, {});
+      const response = await this.client.put(`/rooms/${roomId}/invite-key`, { cachedKey, expiresAt });
       return response.data;
     } catch (err) {
-      console.error(`[RoomCacheClient] Error in generateInviteKey for room ${roomId}:`, err.message);
+      console.error(`[RoomCacheClient] Error in storeInviteKey for room ${roomId}:`, err.message);
       return null;
     }
   }
@@ -213,20 +213,21 @@ class RoomCacheClient {
     }
   }
 
-  async verifyInviteKey(roomId, key) {
+  /** Compare a backend-produced digest with the one cached for the room. */
+  async checkInviteKey(roomId, cachedKey) {
     try {
-      const response = await this.client.post(`/rooms/${roomId}/invite-key/verify`, { key });
+      const response = await this.client.post(`/rooms/${roomId}/invite-key/check`, { cachedKey });
       return !!response.data?.valid;
     } catch (err) {
-      console.error(`[RoomCacheClient] Error in verifyInviteKey for room ${roomId}:`, err.message);
+      console.error(`[RoomCacheClient] Error in checkInviteKey for room ${roomId}:`, err.message);
       return false;
     }
   }
 
-  /** Resolve a presented invite key to the room it unlocks, or null. */
-  async resolveInviteKey(key) {
+  /** Resolve an already-hashed invite key to the room it unlocks, or null. */
+  async resolveInviteKey(cachedKey) {
     try {
-      const response = await this.client.post('/rooms/invite-key/resolve', { key });
+      const response = await this.client.post('/rooms/invite-key/resolve', { cachedKey });
       return response.data?.roomId ? response.data : null;
     } catch (err) {
       if (err.response?.status === 404) return null;

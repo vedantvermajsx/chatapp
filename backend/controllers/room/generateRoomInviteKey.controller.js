@@ -1,4 +1,4 @@
-import roomCacheClient from '../../database/roomCacheClient.js';
+import inviteKeyService from '../../services/InviteKeyService.js';
 
 /**
  * Admin-only: mint a fresh invite key for a private group.
@@ -6,19 +6,15 @@ import roomCacheClient from '../../database/roomCacheClient.js';
  */
 export async function generateRoomInviteKey(req, res) {
   try {
-    const issued = await roomCacheClient.generateInviteKey(req.room._id);
-
-    if (!issued?.inviteKey) {
-      return res.status(503).json({ message: 'Could not generate an invite key right now' });
-    }
+    const { key, expiresAt } = await inviteKeyService.generate(req.room._id);
 
     return res.status(201).json({
-      inviteKey: issued.inviteKey,
-      expiresAt: issued.expiresAt,
-      ttlSeconds: issued.ttlSeconds,
+      inviteKey: key,
+      expiresAt,
+      ttlSeconds: inviteKeyService.ttlSeconds,
     });
   } catch (err) {
     console.error('[generateRoomInviteKey] error:', err.message);
-    return res.status(500).json({ message: err.message });
+    return res.status(503).json({ message: 'Could not generate an invite key right now' });
   }
 }

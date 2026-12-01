@@ -1,12 +1,13 @@
 import mongoose from 'mongoose';
 import roomCacheClient from '../../database/roomCacheClient.js';
+import inviteKeyService from '../../services/InviteKeyService.js';
 import { enqueueRoomCreation } from '../../utils/queueClient.js';
 import unreadCacheClient from '../../database/unreadCacheClient.js';
 
 
 export async function createRoom(req, res) {
   try {
-    const { groupName, groupDescription, publicKey, privateKey, isPrivate } = req.body;
+    const { groupName, groupDescription, publicKey, privateKey, isPrivate, readOnly } = req.body;
     if (!groupName || !groupDescription) {
       return res.status(400).json({ message: 'Name and description required' });
     }
@@ -23,6 +24,7 @@ export async function createRoom(req, res) {
     const roomId = new mongoose.Types.ObjectId().toString();
     const now = new Date();
     const privateRoom = isPrivate === true || isPrivate === 'true';
+    const readOnlyRoom = readOnly === true || readOnly === 'true';
 
     const roomData = {
       _id: roomId,
@@ -35,6 +37,7 @@ export async function createRoom(req, res) {
       publicKey,
       privateKey,
       isPrivate: privateRoom,
+      readOnly: readOnlyRoom,
       createdAt: now,
       updatedAt: now,
     };
@@ -58,13 +61,14 @@ export async function createRoom(req, res) {
       }
     }
 
-    // A private group ships with its first invite key: 30 minutes, cache-only.
+    // A private group ships with its first invite key: 30 minutes, digest
+    // cached next to the room. Generation and hashing stay in the backend.
     let inviteKey = null;
     let inviteKeyExpiresAt = null;
     if (privateRoom) {
       try {
-        const issued = await roomCacheClient.generateInviteKey(roomId);
-        inviteKey = issued?.inviteKey ?? null;
+        const issued = await inviteKeyService.generate(roomId);
+        inviteKey = issued?.key ?? null;
         inviteKeyExpiresAt = issued?.expiresAt ?? null;
       } catch (err) {
         console.error('[createRoom] invite key generation failed:', err.message);
