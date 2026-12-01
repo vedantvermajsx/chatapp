@@ -1,37 +1,31 @@
 import { inviteCache } from './CacheService.js';
-import {
-  generateInviteKey,
-  hashInviteKey,
-  isValidInviteKeyFormat,
-  normalizeInviteKey,
-  safeEqual,
-} from '../utils/inviteKeyCrypto.js';
+import { isValidCachedKey, normalizeCachedKey, safeEqual } from '../utils/inviteKeyDigest.js';
 
-// Invite keys are deliberately never written to MongoDB. Only a one-way,
-// secret-keyed hash is kept here, and only for 30 minutes: even this service
-// cannot recover a key after it was handed to the admin.
-const TTL_SECONDS = Math.max(60, parseInt(process.env.INVITE_KEY_TTL_SECONDS, 10) || 30 * 60);
+/**
+ * Private-group invite-key storage.
+ *
+ * The backend generates the key and hashes it; this service only keeps the
+ * digest ("cachedKey") next to the room it unlocks. It can therefore answer two
+ * questions without ever seeing a secret:
+ *
+ *   - does this digest belong to this room?  (check)
+ *   - which room does this digest unlock?   (resolve)
+ *
+ * A cache dump exposes only HMAC digests, which cannot be reversed or
+ * brute-forced without INVITE_KEY_SECRET (backend-only).
+ */
 
 const roomIndexKey = (roomId) => `room:invite:${roomId}`;
-const keyEntryKey = (hash) => `room:invitek:${hash}`;
+const keyEntryKey = (cachedKey) => `room:invitekey:${cachedKey}`;
 
 class InviteKeyService {
   constructor() {
     this.sweeper = null;
   }
 
-  get ttlSeconds() {
-    return TTL_SECONDS;
-  }
-
-  get ttlMs() {
-    return TTL_SECONDS * 1000;
-  }
-
   /**
    * Reads already reject expired entries; this just reclaims the memory of keys
-   * nobody ever tried to use again. TTL is per entry, so a sweep is a no-op
-   * until at least one key has timed out.
+   * nobody ever tried to use again.
    */
   startSweeper() {
     if (this.sweeper) return;
@@ -41,27 +35,33 @@ class InviteKeyService {
       } catch (err) {
         console.error('[InviteKeyService] sweep failed:', err.message);
       }
-    }, Math.max(30_000, Math.floor(TTL_SECONDS / 4) * 1000));
+    }, 60_000);
     this.sweeper?.unref?.();
   }
 
   /**
-   * Mint a fresh key for a room, revoking any key the room still holds.
-   * The plaintext leaves this function exactly once (to the admin); only its
-   * hash is retained, so it can be verified but never re-read.
+   * Store the backend-produced digest for its remaining lifetime, replacing any
+   * key the room still holds. No generation or hashing happens here.
    */
-  async generate(roomId) {
-    const id = String(roomId);
-    await this.revoke(id);
+  store(roomId, { cachedKey, expiresAt } = {}) {
+    const id = roomId == null ? '' : String(roomId);
+    const key = normalizeCachedKey(cachedKey);
+    const expiry = Number(expiresAt);
 
-    const key = generateInviteKey();
-    const hash = hashInviteKey(key);
-    const expiresAt = Date.now() + this.ttlMs;
+    if (!id) throw new Error('roomId is required');
+    if (!isValidCachedKey(key)) throw new Error('cachedKey must be a valid invite-key digest');
+    if (!Number.isFinite(expiry) || expiry <= Date.now()) {
+      throw new Error('expiresAt must be a future timestamp');
+    }
 
-    inviteCache.set(keyEntryKey(hash), { roomId: id, hash, expiresAt }, TTL_SECONDS);
-    inviteCache.set(roomIndexKey(id), { hash, expiresAt }, TTL_SECONDS);
+    this.revoke(id);
 
-    return { key, expiresAt };
+    // Keep only the remaining TTL; the backend owns the overall lifetime.
+    const ttlSeconds = Math.max(1, Math.ceil((expiry - Date.now()) / 1000));
+    inviteCache.set(keyEntryKey(key), { roomId: id, cachedKey: key, expiresAt: expiry }, ttlSeconds);
+    inviteCache.set(roomIndexKey(id), { cachedKey: key, expiresAt: expiry }, ttlSeconds);
+
+    return { active: true, expiresAt: expiry };
   }
 
   /** Is there currently a live key for this room? */
@@ -72,46 +72,60 @@ class InviteKeyService {
 
     // The room index and the key entry share a TTL, but only one of them may
     // have been reclaimed — never report a key we can no longer serve.
-    const keyEntry = inviteCache.get(keyEntryKey(entry.hash));
+    const keyEntry = inviteCache.get(keyEntryKey(entry.cachedKey));
     if (!keyEntry || entry.expiresAt <= Date.now()) {
       inviteCache.delete(roomIndexKey(id));
-      inviteCache.delete(keyEntryKey(entry.hash));
+      inviteCache.delete(keyEntryKey(entry.cachedKey));
       return { active: false, expiresAt: null };
     }
     return { active: true, expiresAt: entry.expiresAt };
   }
 
-  /** Prove a presented key belongs to `roomId`. */
-  verify(roomId, rawKey) {
-    const resolved = this.resolve(rawKey);
-    if (!resolved) return false;
-    return resolved.roomId === String(roomId);
+  /** Does this digest match the live key for `roomId`? */
+  check(roomId, cachedKey) {
+    const id = String(roomId);
+    const key = normalizeCachedKey(cachedKey);
+    if (!isValidCachedKey(key)) return false;
+
+    const entry = inviteCache.get(roomIndexKey(id));
+    if (!entry) return false;
+
+    if (entry.expiresAt <= Date.now()) {
+      inviteCache.delete(roomIndexKey(id));
+      inviteCache.delete(keyEntryKey(entry.cachedKey));
+      return false;
+    }
+
+    const keyEntry = inviteCache.get(keyEntryKey(key));
+    if (!keyEntry || keyEntry.expiresAt <= Date.now()) return false;
+
+    // Constant-time comparison, and confirm the digest is bound to this room.
+    return safeEqual(entry.cachedKey, key) && keyEntry.roomId === id;
   }
 
-  /** Turn a presented key into the room it unlocks (null when unknown/expired). */
-  resolve(rawKey) {
-    const key = normalizeInviteKey(rawKey);
-    if (!isValidInviteKeyFormat(key)) return null;
+  /** Turn a presented digest into the room it unlocks (null when unknown/expired). */
+  resolve(cachedKey) {
+    const key = normalizeCachedKey(cachedKey);
+    if (!isValidCachedKey(key)) return null;
 
-    const hash = hashInviteKey(key);
-    const entry = inviteCache.get(keyEntryKey(hash));
+    const entry = inviteCache.get(keyEntryKey(key));
     if (!entry) return null;
 
     if (entry.expiresAt <= Date.now()) {
-      inviteCache.delete(keyEntryKey(hash));
+      inviteCache.delete(keyEntryKey(key));
       inviteCache.delete(roomIndexKey(entry.roomId));
       return null;
     }
 
-    if (!safeEqual(entry.hash, hash)) return null;
+    if (!safeEqual(entry.cachedKey, key)) return null;
 
     return { roomId: entry.roomId, expiresAt: entry.expiresAt };
   }
 
-  async revoke(roomId) {
+  revoke(roomId) {
     const id = String(roomId);
     const entry = inviteCache.get(roomIndexKey(id));
-    if (entry) inviteCache.delete(keyEntryKey(entry.hash));
+    if (entry) inviteCache.delete(keyEntryKey(entry.cachedKey));
     return inviteCache.delete(roomIndexKey(id));
   }
 }

@@ -28,6 +28,25 @@ export const env = {
     if (!secret) throw new Error('JWT_SECRET is required');
     return secret;
   },
+  /**
+   * Secret behind invite-key hashing. Lives in the backend only: the cache
+   * service stores hashes but cannot hash or reverse them, so a cache dump
+   * reveals nothing usable.
+   */
+  get inviteKeySecret() {
+    const secret = first('INVITE_KEY_SECRET');
+    if (secret) return secret;
+    if (process.env.NODE_ENV === 'production') {
+      throw new Error('INVITE_KEY_SECRET is required in production');
+    }
+    // Local/dev only. Deterministic so a dev restart doesn't invalidate the key
+    // the admin is looking at.
+    return 'dev-fallback-invite-key-secret-change-me';
+  },
+  get inviteKeyTtlSeconds() {
+    const parsed = parseInt(process.env.INVITE_KEY_TTL_SECONDS, 10);
+    return Number.isFinite(parsed) && parsed > 0 ? Math.max(60, parsed) : 30 * 60;
+  },
 };
 
 export function assertRequiredEnv(names) {

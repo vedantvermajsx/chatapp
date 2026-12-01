@@ -38,13 +38,14 @@ class RoomService {
     }
   }
 
-  async createRoom(groupName, groupDescription, publicKey, privateKey, isPrivate = false) {
+  async createRoom(groupName, groupDescription, publicKey, privateKey, isPrivate = false, readOnly = false) {
     const response = await api.post(`${this.basePath}/create`, {
       groupName,
       groupDescription,
       publicKey,
       privateKey,
       isPrivate,
+      readOnly,
     });
     return response.data;
   }

@@ -1,6 +1,6 @@
 import { useState, useRef, useMemo } from 'react';
 import { createPortal } from 'react-dom';
-import { X, Camera } from 'lucide-react';
+import { X, Camera, MessageSquareOff } from 'lucide-react';
 import LoaderMini from '../../common/Loader';
 import { toast } from 'sonner';
 import roomService from '../../../services/room.service';
@@ -17,6 +17,7 @@ const GroupSettingsModal = ({ room, onClose, onUpdateSuccess }) => {
   const [groupName, setGroupName] = useState(room.groupName || '');
   const [groupDescription, setGroupDescription] = useState(room.groupDescription || '');
   const [groupPic, setGroupPic] = useState(room.groupPic || '');
+  const [readOnly, setReadOnly] = useState(!!room.readOnly);
   const [isUploading, setIsUploading] = useState(false);
   const [isSaving, setIsSaving] = useState(false);
   const [cropFile, setCropFile] = useState(null);
@@ -26,9 +27,10 @@ const GroupSettingsModal = ({ room, onClose, onUpdateSuccess }) => {
     return (
       groupName.trim() !== (room.groupName || '').trim() ||
       groupDescription.trim() !== (room.groupDescription || '').trim() ||
-      groupPic.trim() !== (room.groupPic || '').trim()
+      groupPic.trim() !== (room.groupPic || '').trim() ||
+      readOnly !== !!room.readOnly
     );
-  }, [groupName, groupDescription, groupPic, room.groupName, room.groupDescription, room.groupPic]);
+  }, [groupName, groupDescription, groupPic, readOnly, room.groupName, room.groupDescription, room.groupPic, room.readOnly]);
 
   // Step 1: validate the picked file, then let the user crop / rotate it.
   const handleFileSelect = (e) => {
@@ -69,7 +71,7 @@ const GroupSettingsModal = ({ room, onClose, onUpdateSuccess }) => {
     e.preventDefault();
     setIsSaving(true);
     try {
-      const updatedData = { groupName: groupName.trim(), groupDescription: groupDescription.trim(), groupPic };
+      const updatedData = { groupName: groupName.trim(), groupDescription: groupDescription.trim(), groupPic, readOnly };
       const updatedRoom = await roomService.updateRoom(room._id, updatedData);
       toast.success('Group updated successfully');
       onUpdateSuccess(updatedRoom.room);
@@ -165,6 +167,45 @@ const GroupSettingsModal = ({ room, onClose, onUpdateSuccess }) => {
                 required
               />
             </div>
+
+            <button
+              type="button"
+              onClick={() => setReadOnly((v) => !v)}
+              aria-pressed={readOnly}
+              className="w-full flex items-center gap-3 px-4 py-3 rounded-xl transition-all text-left"
+              style={{
+                backgroundColor: theme.background,
+                boxShadow: isLight ? 'inset 0 0 0 1px rgba(0,0,0,0.06)' : 'inset 0 0 0 1px rgba(255,255,255,0.08)',
+              }}
+            >
+              <MessageSquareOff className="w-4 h-4 flex-shrink-0" strokeWidth={1.75} style={{ color: readOnly ? (theme.primary || theme.myMessageBubble) : theme.otherUsernameColor }} />
+              <span className="flex-1 min-w-0">
+                <span className="block text-sm font-bold" style={{ color: theme.otherUsernameColor }}>Read-only room</span>
+                <span className="block text-xs opacity-70" style={{ color: theme.otherUsernameColor }}>
+                  Members can read but only you can post
+                </span>
+              </span>
+              <span
+                className="relative inline-block flex-shrink-0 transition-colors duration-150"
+                style={{
+                  width: '32px',
+                  height: '18px',
+                  borderRadius: '999px',
+                  backgroundColor: readOnly ? (theme.primary || theme.myMessageBubble) : (isLight ? 'rgba(0,0,0,0.18)' : 'rgba(255,255,255,0.18)'),
+                }}
+              >
+                <span
+                  className="absolute top-1/2 -translate-y-1/2 transition-all duration-150"
+                  style={{
+                    left: readOnly ? '16px' : '2px',
+                    width: '14px',
+                    height: '14px',
+                    borderRadius: '50%',
+                    backgroundColor: readOnly ? theme.onPrimary : (isLight ? '#ffffff' : '#c7c9cc'),
+                  }}
+                />
+              </span>
+            </button>
 
             <BlockedUsersList
               label="Blocked from messaging"

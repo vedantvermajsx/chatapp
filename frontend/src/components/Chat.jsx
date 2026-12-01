@@ -15,6 +15,7 @@ import Tour from './chat/Tour/Tour';
 import { MINIGAME_COMMANDS, inviteText } from '../utils/minigames';
 import { sendMessageHandler } from '../handlers/message/sendMessage.handler.js';
 import { dbService } from '../services/indexedDB.service';
+import { canSendInRoom } from '../utils/roomPermissions';
 
 function Chat() {
   const { user, logout } = useAuth();
@@ -125,6 +126,10 @@ function Chat() {
   const sendInviteText = useCallback((text) => {
     const c = chessCtxRef.current;
     if (!c.user || !(c.currentRoom || c.currentPrivateChat)) return false;
+    if (c.currentRoom && !canSendInRoom(c.currentRoom, c.user)) {
+      toast.error('Only the room admin can post in this read-only room');
+      return false;
+    }
     sendMessageHandler(
       { preventDefault() { } },
       c.currentRoom,

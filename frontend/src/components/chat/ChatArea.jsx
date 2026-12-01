@@ -9,7 +9,8 @@ import { useTheme } from '../../contexts/ThemeContext';
 import { dbService } from '../../services/indexedDB.service.js';
 import messageService from '../../services/message.service.js';
 import { mergeNewer, persistable } from '../../utils/messageList.js';
-import { MessageSquare } from 'lucide-react';
+import { MessageSquare, MessageSquareOff } from 'lucide-react';
+import { canSendInRoom } from '../../utils/roomPermissions';
 
 const TOP_SCROLL_THRESHOLD = 1;
 
@@ -89,6 +90,7 @@ const ChatArea = memo(function ChatArea({
   const [isFetchingOlder, setIsFetchingOlder] = useState(false);
 
   const { theme, chatBackground, chatBackgroundSettings } = useTheme();
+  const canSend = canSendInRoom(currentRoom, user);
 
   useEffect(() => {
     if (!chatHeaderRef.current) return;
@@ -588,25 +590,36 @@ const ChatArea = memo(function ChatArea({
       </div>
 
       <div className="flex-shrink-0 z-10 pb-[env(safe-area-inset-bottom)]">
-        <ChatInput
-          ref={chatInputRef}
-          user={user}
-          inputMessage={inputMessage}
-          setInputMessage={setInputMessage}
-          taggedUserId={taggedUserId}
-          setTaggedUserId={setTaggedUserId}
-          selectedFile={selectedFile}
-          onFileSelect={onFileSelect}
-          onRemoveFile={onRemoveFile}
-          sendMessage={handleSendMessage}
-          disabled={(!currentRoom && !currentPrivateChat) || !!currentRoom?.isDeleted}
-          onStickerSend={sendSticker}
-          socket={socket}
-          currentRoom={currentRoom}
-          currentPrivateChat={currentPrivateChat}
-          replyingTo={replyingTo}
-          onCancelReply={() => setReplyingTo?.(null)}
-        />
+        {canSend ? (
+          <ChatInput
+            ref={chatInputRef}
+            user={user}
+            inputMessage={inputMessage}
+            setInputMessage={setInputMessage}
+            taggedUserId={taggedUserId}
+            setTaggedUserId={setTaggedUserId}
+            selectedFile={selectedFile}
+            onFileSelect={onFileSelect}
+            onRemoveFile={onRemoveFile}
+            sendMessage={handleSendMessage}
+            disabled={(!currentRoom && !currentPrivateChat) || !!currentRoom?.isDeleted}
+            onStickerSend={sendSticker}
+            socket={socket}
+            currentRoom={currentRoom}
+            currentPrivateChat={currentPrivateChat}
+            replyingTo={replyingTo}
+            onCancelReply={() => setReplyingTo?.(null)}
+          />
+        ) : (
+          <div
+            className="flex items-center justify-center gap-2 px-4 py-4 border-t"
+            style={{ borderColor: theme.isLight ? '#cbd5e0' : '#4a5568', color: theme.muted }}
+            role="status"
+          >
+            <MessageSquareOff className="w-3.5 h-3.5 flex-shrink-0" strokeWidth={1.75} aria-hidden="true" />
+            <span className="text-[13px] text-center">Read-only room — only the admin can post.</span>
+          </div>
+        )}
       </div>
 
       <MembersPanel

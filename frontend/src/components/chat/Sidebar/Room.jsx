@@ -1,5 +1,5 @@
 import { memo } from 'react';
-import { Lock } from 'lucide-react';
+import { LockKeyhole, MessageSquareOff } from 'lucide-react';
 import Avatar from '../../common/Avatar';
 import { useTheme } from '../../../contexts/ThemeContext';
 
@@ -13,7 +13,7 @@ const Room = memo(function Room({ room, currentRoom, handleJoinRoom, unread = 0 
             role="button"
             tabIndex={0}
             aria-current={isActive ? 'true' : undefined}
-            aria-label={`${room.groupName}${unread > 0 ? `, ${unread} unread` : ''}${room.isDeleted ? ', deleted' : ''}`}
+            aria-label={`${room.groupName}${room.isPrivate ? ', private' : ''}${room.readOnly ? ', read-only' : ''}${unread > 0 ? `, ${unread} unread` : ''}${room.isDeleted ? ', deleted' : ''}`}
             onClick={() => handleJoinRoom(room._id, room)}
             onKeyDown={(e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); handleJoinRoom(room._id, room); } }}
             className={`group relative mx-1 my-0.5 cursor-pointer transition-all`}
@@ -60,14 +60,25 @@ const Room = memo(function Room({ room, currentRoom, handleJoinRoom, unread = 0 
                                     : theme.muted,
                         }}
                     >
-                        {room.isPrivate && (
-                            <Lock
-                                className="w-3 h-3 flex-shrink-0"
-                                style={{ color: accent }}
-                                aria-label="Private group"
-                            />
-                        )}
                         <span className="truncate min-w-0">{room.groupName}</span>
+                        {(room.isPrivate || room.readOnly) && (
+                            <span className="flex items-center gap-1 flex-shrink-0" aria-hidden="true">
+                                {room.isPrivate && (
+                                    <LockKeyhole
+                                        className="w-3 h-3"
+                                        strokeWidth={1.75}
+                                        style={{ color: accent }}
+                                    />
+                                )}
+                                {room.readOnly && (
+                                    <MessageSquareOff
+                                        className="w-3 h-3"
+                                        strokeWidth={1.75}
+                                        style={{ color: theme.muted }}
+                                    />
+                                )}
+                            </span>
+                        )}
                     </h3>
                     <p
                         className="text-[13px] truncate leading-tight mt-0.5"

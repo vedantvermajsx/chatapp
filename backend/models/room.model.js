@@ -11,6 +11,9 @@ const roomSchema = new mongoose.Schema({
   // Private groups are hidden from Explore/search and can only be joined
   // with a short-lived invite key held in the cache service.
   isPrivate: { type: Boolean, default: false },
+  // Read-only rooms accept posts from the room admin (and global admins) only;
+  // all other members can read but cannot send. Independent of isPrivate.
+  readOnly: { type: Boolean, default: false },
   isDeleted: { type: Boolean, default: false }
 }, { timestamps: true });
 

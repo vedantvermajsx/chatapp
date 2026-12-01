@@ -15,9 +15,9 @@ import { addRoomMember } from '../controllers/room/addRoomMember.controller.js';
 import { removeRoomMember } from '../controllers/room/removeRoomMember.controller.js';
 import { markRoomDeleted } from '../controllers/room/markRoomDeleted.controller.js';
 import { getUserJoinedRooms } from '../controllers/room/getUserJoinedRooms.controller.js';
-import { generateInviteKey } from '../controllers/room/generateInviteKey.controller.js';
+import { storeInviteKey } from '../controllers/room/storeInviteKey.controller.js';
 import { getInviteKeyStatus } from '../controllers/room/getInviteKeyStatus.controller.js';
-import { verifyInviteKey } from '../controllers/room/verifyInviteKey.controller.js';
+import { checkInviteKey } from '../controllers/room/checkInviteKey.controller.js';
 import { resolveInviteKey } from '../controllers/room/resolveInviteKey.controller.js';
 import { requirePrivateRoom } from '../middleware/requirePrivateRoom.js';
 
@@ -26,12 +26,13 @@ const router = express.Router();
 router.post('/', addRoom);
 router.get('/', getAllRooms);
 
-// Private-group invite keys (30 min, cache-only). Registered before the
-// generic /:id routes so the literal `invite-key` segments win.
+// Private-group invite-key digests. The backend generates and hashes keys; this
+// service only stores the digest, compares it, and resolves it to a room.
+// Registered before the generic /:id routes so `invite-key` wins.
 router.post('/invite-key/resolve', resolveInviteKey);
-router.post('/:id/invite-key', requirePrivateRoom, generateInviteKey);
+router.put('/:id/invite-key', requirePrivateRoom, storeInviteKey);
 router.get('/:id/invite-key', requirePrivateRoom, getInviteKeyStatus);
-router.post('/:id/invite-key/verify', verifyInviteKey);
+router.post('/:id/invite-key/check', requirePrivateRoom, checkInviteKey);
 
 router.get('/:id/exists', checkExists);
 router.get('/:id/hasMember/:userId', hasMember);

@@ -564,9 +564,16 @@ Creates a new group room with E2EE keys.
     "groupName": "FullStack Developers",
     "groupDescription": "Room for Node.js and React developers",
     "publicKey": "room_public_key_pem",
-    "privateKey": "room_encrypted_key"
+    "privateKey": "room_encrypted_key",
+    "isPrivate": false,
+    "readOnly": false
   }
   ```
+
+  `isPrivate` hides the room from Explore and requires an invite key to join.
+  `readOnly` works for public or private rooms: only the room admin (or a global admin) can post; everyone else is a reader with no composer.
+  Both fields default to `false`.
+
 - **Responses**:
   - `201 Created`:
     ```json
@@ -580,6 +587,8 @@ Creates a new group room with E2EE keys.
         "groupPic": "https://res.cloudinary.com/...",
         "groupMembers": ["660c1d..."],
         "publicKey": "room_public_key_pem",
+        "isPrivate": false,
+        "readOnly": false,
         "createdAt": "2026-10-12T15:00:00.000Z"
       }
     }
@@ -657,18 +666,21 @@ Removes the user from the room and emits `userLeftRoom` socket event. Room admin
 #### 8. Update Room
 `PUT /api/rooms/:roomId`
 
-Update room name, description, or group image (Group Admin only).
+Update room name, description, group image, or the `readOnly` flag (Group Admin only).
+`isPrivate` cannot be changed after creation.
 
 - **Request Body**:
   ```json
   {
     "groupName": "Backend Engineers",
     "groupDescription": "System design & APIs",
-    "groupPic": "https://res.cloudinary.com/..."
+    "groupPic": "https://res.cloudinary.com/...",
+    "readOnly": true
   }
   ```
 - **Responses**:
   - `200 OK`: `{ "message": "Room updated successfully", "room": { ... } }`
+  - `400 Bad Request`: Attempted to change a protected field (e.g. `isPrivate`).
   - `403 Forbidden`: User is not the room admin.
 
 ---
@@ -726,6 +738,7 @@ Sends a message into a chat room. Messages are sanitized for XSS, persisted asyn
     }
     ```
   - `400 Bad Request`: `roomId` missing.
+  - `403 Forbidden`: Sender is banned/blocked, not a member, or (`reason: "read-only"`) is a reader in a read-only room. Room admins and global admins can still post. This applies to stickers, attachments and minigame invites too.
 
 ---
 
@@ -1018,7 +1031,7 @@ During handshake, `socketAuthMiddleware` validates the JWT token and binds the a
 | `newMessage` | `{ _id, roomId, userId, username, text, iv, wrappedKey, timestamp }` | Delivered to all active members of a room. |
 | `newPrivateMessage` | `{ _id, senderId, receiverId, content, iv, senderKeyWrapped, receiverKeyWrapped }` | Direct message delivered to sender & recipient. |
 | `newRoom` | `{ _id, groupName, groupDescription, groupPic }` | Emitted when a new public room is created. |
-| `roomUpdated` | `{ _id, groupName, groupDescription, groupPic }` | Emitted on room settings update. |
+| `roomUpdated` | `{ _id, groupName, groupDescription, groupPic, readOnly }` | Emitted on room settings update; clients hide/show the composer accordingly. |
 | `roomDeleted` | `{ roomId: "660c3f..." }` | Emitted when room is destroyed by admin. |
 | `userJoinedRoom` | `{ roomId, userId, username, avatar }` | Broadcast to room members when someone joins. |
 | `userLeftRoom` | `{ roomId, userId, username, avatar }` | Broadcast to room members when someone leaves. |
@@ -1133,6 +1146,11 @@ SERVICE_ID=backend
 KEY_ENCRYPTION_SECRET=your_32_byte_aes_secret_key
 LB_SECRET=your_load_balancer_secret
 
+# Private-group invite keys: generated and hashed by the backend only.
+# The cache service stores just the digest. Required in production.
+INVITE_KEY_SECRET=your_invite_key_hash_secret
+# INVITE_KEY_TTL_SECONDS=1800
+
 # Cloudinary
 CLOUDINARY_CLOUD_NAME=your_cloud_name
 CLOUDINARY_API_KEY=your_api_key
@@ -1161,11 +1179,6 @@ HMAC_SECRET=your_shared_hmac_secret
 SERVICE_ID=cacheservice
 ALLOWED_ORIGINS=http://localhost:5173
 MESSAGE_BROKER_URL=ws://localhost:4000
-
-# Private-group invite keys: hashed (one-way), cache-only.
-# Required in production — the cache service refuses to start without it.
-INVITE_KEY_SECRET=your_invite_key_hash_secret
-# INVITE_KEY_TTL_SECONDS=1800
 ```
 
 ### Queue Service (`queueService/.env`)

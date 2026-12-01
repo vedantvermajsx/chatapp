@@ -79,6 +79,7 @@ function RoomSidebar({
   const [activeTab, setActiveTab] = useState('Chats');
   const [showCreateForm, setShowCreateForm] = useState(false);
   const [isPrivateCreate, setIsPrivateCreate] = useState(false);
+  const [isReadOnlyCreate, setIsReadOnlyCreate] = useState(false);
   // The one and only key that unlocks a newly created private group.
   const {
     info: createdInviteInfo,
@@ -143,11 +144,12 @@ function RoomSidebar({
     if (e && e.preventDefault) e.preventDefault();
     try {
       const { publicKeyPem, privateKeyPem } = await generateRsaKeyPairPem();
-      const data = await roomService.createRoom(newRoomName, newRoomDesc, publicKeyPem, privateKeyPem, isPrivateCreate);
+      const data = await roomService.createRoom(newRoomName, newRoomDesc, publicKeyPem, privateKeyPem, isPrivateCreate, isReadOnlyCreate);
       const newRoom = data.room;
       setNewRoomName('');
       setNewRoomDesc('');
       setIsPrivateCreate(false);
+      setIsReadOnlyCreate(false);
       setShowCreateRoom(false);
       setShowCreateForm(false);
       if (isPrivateCreate && data.inviteKey) {
@@ -177,7 +179,7 @@ function RoomSidebar({
     } catch (error) {
       toast.error(error.response?.data?.message || 'Failed to create room');
     }
-  }, [newRoomName, newRoomDesc, isPrivateCreate, loadRooms, loadJoinedRooms, onRoomCreated, setNewRoomName, setNewRoomDesc, setShowCreateRoom, setJoinedRooms, setCurrentRoom, setCurrentPrivateChat, showCreatedInvite]);
+  }, [newRoomName, newRoomDesc, isPrivateCreate, isReadOnlyCreate, loadRooms, loadJoinedRooms, onRoomCreated, setNewRoomName, setNewRoomDesc, setShowCreateRoom, setJoinedRooms, setCurrentRoom, setCurrentPrivateChat, showCreatedInvite]);
 
   const handleInviteKeyJoined = useCallback((room) => {
     setActiveTab('Chats');
@@ -409,6 +411,8 @@ function RoomSidebar({
                 setNewRoomDesc={setNewRoomDesc}
                 isPrivate={isPrivateCreate}
                 setIsPrivate={setIsPrivateCreate}
+                readOnly={isReadOnlyCreate}
+                setReadOnly={setIsReadOnlyCreate}
                 createRoom={createRoom}
               />
             </div>
