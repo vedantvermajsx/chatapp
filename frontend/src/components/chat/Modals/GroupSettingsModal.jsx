@@ -9,6 +9,7 @@ import Avatar from '../../common/Avatar';
 import { useTheme } from '../../../contexts/ThemeContext';
 import BlockedUsersList from './BlockedUsersList';
 import ImageCropModal from './ImageCropModal';
+import InviteKeyPanel from '../InviteKey/InviteKeyPanel';
 
 const GroupSettingsModal = ({ room, onClose, onUpdateSuccess }) => {
   const { theme } = useTheme();
@@ -170,6 +171,8 @@ const GroupSettingsModal = ({ room, onClose, onUpdateSuccess }) => {
               load={() => roomService.getRoomBlockedUsers(room._id)}
               onUnblock={(id) => roomService.unblockRoomUser(room._id, id)}
             />
+
+            <InviteKeyPanel room={room} />
 
           </form>
         </div>

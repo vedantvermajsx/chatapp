@@ -53,8 +53,8 @@ export const useRooms = (search = '') =>
 export const useCreateRoom = () => {
   const qc = useQueryClient();
   return useMutation({
-    mutationFn: ({ groupName, groupDescription, publicKey, privateKey }) =>
-      roomService.createRoom(groupName, groupDescription, publicKey, privateKey),
+    mutationFn: ({ groupName, groupDescription, publicKey, privateKey, isPrivate = false }) =>
+      roomService.createRoom(groupName, groupDescription, publicKey, privateKey, isPrivate),
     onSuccess: () => qc.invalidateQueries({ queryKey: ['rooms'] }),
   });
 };

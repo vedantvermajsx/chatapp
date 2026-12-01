@@ -11,10 +11,13 @@ import MinigameList from './MinigameList';
 import UserSearchRow from './UserSearchRow';
 import Spinner from '../../common/Spinner';
 import CreateRoomForm from '../Modals/CreateRoomForm';
+import InviteKeyCard from '../InviteKey/InviteKeyCard';
+import JoinByInviteKeyForm from '../InviteKey/JoinByInviteKeyForm';
 import UserSettingsModal from '../Modals/UserSettingsModal';
 import { useAuth } from '../../../contexts/AuthContext';
 import { useTheme } from '../../../contexts/ThemeContext';
 import { useDeletePrivateChat } from '../../../hooks/useChat';
+import { useCreatedInviteKey } from '../../../hooks/useCreatedInviteKey';
 import { dbService } from '../../../services/indexedDB.service';
 import { useNeumorphism } from '../../../hooks/useNeumorphism';
 
@@ -75,6 +78,13 @@ function RoomSidebar({
   const [showThemePicker, setShowThemePicker] = useState(false);
   const [activeTab, setActiveTab] = useState('Chats');
   const [showCreateForm, setShowCreateForm] = useState(false);
+  const [isPrivateCreate, setIsPrivateCreate] = useState(false);
+  // The one and only key that unlocks a newly created private group.
+  const {
+    info: createdInviteInfo,
+    show: showCreatedInvite,
+    dismiss: dismissCreatedInvite,
+  } = useCreatedInviteKey();
   const deletePrivateChatMutation = useDeletePrivateChat();
   const { getNeumorphicProps } = useNeumorphism();
 
@@ -133,12 +143,21 @@ function RoomSidebar({
     if (e && e.preventDefault) e.preventDefault();
     try {
       const { publicKeyPem, privateKeyPem } = await generateRsaKeyPairPem();
-      const data = await roomService.createRoom(newRoomName, newRoomDesc, publicKeyPem, privateKeyPem);
+      const data = await roomService.createRoom(newRoomName, newRoomDesc, publicKeyPem, privateKeyPem, isPrivateCreate);
       const newRoom = data.room;
       setNewRoomName('');
       setNewRoomDesc('');
+      setIsPrivateCreate(false);
       setShowCreateRoom(false);
       setShowCreateForm(false);
+      if (isPrivateCreate && data.inviteKey) {
+        showCreatedInvite({
+          roomId: newRoom?._id,
+          groupName: newRoom?.groupName || newRoomName,
+          inviteKey: data.inviteKey,
+          expiresAt: data.inviteKeyExpiresAt,
+        });
+      }
       if (newRoom && setJoinedRooms) {
         setJoinedRooms(prev => {
           const list = Array.isArray(prev) ? prev : [];
@@ -158,7 +177,19 @@ function RoomSidebar({
     } catch (error) {
       toast.error(error.response?.data?.message || 'Failed to create room');
     }
-  }, [newRoomName, newRoomDesc, loadRooms, loadJoinedRooms, onRoomCreated, setNewRoomName, setNewRoomDesc, setShowCreateRoom, setJoinedRooms, setCurrentRoom, setCurrentPrivateChat]);
+  }, [newRoomName, newRoomDesc, isPrivateCreate, loadRooms, loadJoinedRooms, onRoomCreated, setNewRoomName, setNewRoomDesc, setShowCreateRoom, setJoinedRooms, setCurrentRoom, setCurrentPrivateChat, showCreatedInvite]);
+
+  const handleInviteKeyJoined = useCallback((room) => {
+    setActiveTab('Chats');
+    // The server has already added us and fanned out the socket events; this
+    // only wires up the client-side room switch.
+    if (onRoomCreated) onRoomCreated(room);
+    else if (setCurrentRoom) {
+      setCurrentPrivateChat?.(null);
+      setCurrentRoom(room);
+    }
+    onCloseSidebar && onCloseSidebar();
+  }, [onRoomCreated, setCurrentRoom, setCurrentPrivateChat, onCloseSidebar]);
 
   const handleJoinRoom = useCallback((roomId, roomObject) => {
     joinRoom(roomId, roomObject);
@@ -317,11 +348,25 @@ function RoomSidebar({
         </div>
       </div>
 
-      {activeTab === 'Chats' && user.role !== 'guest' && (
+      {activeTab === 'Chats' && (
         <div
           className="mx-2 my-1 flex-shrink-0"
           style={{ borderTop: `1px solid ${theme.isLight ? 'rgba(0,0,0,0.06)' : 'rgba(0,0,0,0.28)'}` }}
         >
+          {createdInviteInfo && (
+            <div className="mt-2">
+              <InviteKeyCard
+                groupName={createdInviteInfo.groupName}
+                inviteKey={createdInviteInfo.inviteKey}
+                expiresAt={createdInviteInfo.expiresAt}
+                onDismiss={dismissCreatedInvite}
+              />
+            </div>
+          )}
+
+          <JoinByInviteKeyForm onJoined={handleInviteKeyJoined} accent={accent} />
+
+          {user.role !== 'guest' && (<>
           <button
             onClick={() => setShowCreateForm(f => !f)}
             className="w-full mt-2 py-1.5 px-2 rounded-md flex items-center gap-2 transition-colors"
@@ -361,10 +406,13 @@ function RoomSidebar({
                 setNewRoomName={setNewRoomName}
                 newRoomDesc={newRoomDesc}
                 setNewRoomDesc={setNewRoomDesc}
+                isPrivate={isPrivateCreate}
+                setIsPrivate={setIsPrivateCreate}
                 createRoom={createRoom}
               />
             </div>
           )}
+          </>)}
         </div>
       )}
 

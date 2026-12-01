@@ -11,6 +11,7 @@ import { resolveReplyTo } from '../../utils/resolveReplyTo.js';
 import { isBlockedInRoom } from '../../utils/block/isBlockedInRoom.js';
 import { getActiveBan } from '../../utils/block/getActiveBan.js';
 import { getClientIp } from '../../utils/clientIp.js';
+import roomCacheClient from '../../database/roomCacheClient.js';
 
 export async function sendRoomMessage(req, res) {
   try {
@@ -20,8 +21,26 @@ export async function sendRoomMessage(req, res) {
       return res.status(400).json({ message: 'roomId required' });
     }
 
-
     const sender = req.user;
+
+    const room = await roomCacheClient.getRoomById(roomId);
+    if (!room) {
+      return res.status(404).json({ message: 'Room not found' });
+    }
+    if (room.isDeleted) {
+      return res.status(410).json({
+        message: 'This room has been deleted',
+        reason: 'room-deleted',
+      });
+    }
+
+    const isMember = await roomCacheClient.hasMember(roomId, String(sender._id));
+    if (!isMember) {
+      return res.status(403).json({
+        message: 'You are not a member of this room',
+        reason: 'not-member',
+      });
+    }
 
     const senderIp = getClientIp(req);
 

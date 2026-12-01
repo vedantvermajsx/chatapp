@@ -1,4 +1,5 @@
 import { memo } from 'react';
+import { Lock } from 'lucide-react';
 import Avatar from '../../common/Avatar';
 import { useTheme } from '../../../contexts/ThemeContext';
 
@@ -50,7 +51,7 @@ const Room = memo(function Room({ room, currentRoom, handleJoinRoom, unread = 0 
                 </div>
                 <div className="flex-1 min-w-0">
                     <h3
-                        className="font-semibold text-[15px] truncate leading-tight"
+                        className="flex items-center gap-1.5 font-semibold text-[15px] leading-tight"
                         style={{
                             color: isActive
                                 ? theme.otherMessageText
@@ -59,7 +60,14 @@ const Room = memo(function Room({ room, currentRoom, handleJoinRoom, unread = 0 
                                     : theme.muted,
                         }}
                     >
-                        {room.groupName}
+                        {room.isPrivate && (
+                            <Lock
+                                className="w-3 h-3 flex-shrink-0"
+                                style={{ color: accent }}
+                                aria-label="Private group"
+                            />
+                        )}
+                        <span className="truncate min-w-0">{room.groupName}</span>
                     </h3>
                     <p
                         className="text-[13px] truncate leading-tight mt-0.5"

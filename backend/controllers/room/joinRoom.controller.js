@@ -10,9 +10,23 @@ import userCacheClient from '../../database/userCacheClient.js';
 
 export async function joinRoom(req, res) {
   try {
-    const { roomId } = req.body;
+    let { roomId, inviteKey } = req.body;
     const userId = req.user._id;
     const username = req.user.username;
+    inviteKey = typeof inviteKey === 'string' ? inviteKey.trim() : '';
+
+    // Join-by-key: the invite key alone identifies the private group.
+    if (!roomId && inviteKey) {
+      const resolved = await roomCacheClient.resolveInviteKey(inviteKey);
+      if (!resolved?.roomId) {
+        return res.status(403).json({ message: 'Invalid or expired invite key', code: 'INVALID_INVITE_KEY' });
+      }
+      roomId = resolved.roomId;
+    }
+
+    if (!roomId) {
+      return res.status(400).json({ message: 'roomId or inviteKey is required' });
+    }
 
     const validCheck = await roomCacheClient.isValidRoomId(roomId);
     
@@ -23,6 +37,22 @@ export async function joinRoom(req, res) {
     const hasMember = await roomCacheClient.hasMember(roomId, userId);
     if (hasMember) {
       return res.json({ alreadyMember: true });
+    }
+
+    // Private groups are closed: no key, no entry — regardless of how the
+    // caller arrived at the roomId.
+    const roomMeta = await roomCacheClient.getRoomById(roomId);
+    if (roomMeta?.isPrivate) {
+      if (!inviteKey) {
+        return res.status(403).json({
+          message: 'This is a private group. Enter the invite key to join.',
+          code: 'PRIVATE_ROOM',
+        });
+      }
+      const validKey = await roomCacheClient.verifyInviteKey(roomId, inviteKey);
+      if (!validKey) {
+        return res.status(403).json({ message: 'Invalid or expired invite key', code: 'INVALID_INVITE_KEY' });
+      }
     }
 
     const roomData = await roomCacheClient.addRoomMember(roomId, userId, {

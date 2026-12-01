@@ -6,7 +6,7 @@ import unreadCacheClient from '../../database/unreadCacheClient.js';
 
 export async function createRoom(req, res) {
   try {
-    const { groupName, groupDescription, publicKey, privateKey } = req.body;
+    const { groupName, groupDescription, publicKey, privateKey, isPrivate } = req.body;
     if (!groupName || !groupDescription) {
       return res.status(400).json({ message: 'Name and description required' });
     }
@@ -22,6 +22,7 @@ export async function createRoom(req, res) {
     const groupAdmin = req.user._id;
     const roomId = new mongoose.Types.ObjectId().toString();
     const now = new Date();
+    const privateRoom = isPrivate === true || isPrivate === 'true';
 
     const roomData = {
       _id: roomId,
@@ -33,6 +34,7 @@ export async function createRoom(req, res) {
       groupMembers: [groupAdmin],
       publicKey,
       privateKey,
+      isPrivate: privateRoom,
       createdAt: now,
       updatedAt: now,
     };
@@ -56,7 +58,25 @@ export async function createRoom(req, res) {
       }
     }
 
-    res.status(201).json({ message: 'Room created successfully', room: roomData });
+    // A private group ships with its first invite key: 30 minutes, cache-only.
+    let inviteKey = null;
+    let inviteKeyExpiresAt = null;
+    if (privateRoom) {
+      try {
+        const issued = await roomCacheClient.generateInviteKey(roomId);
+        inviteKey = issued?.inviteKey ?? null;
+        inviteKeyExpiresAt = issued?.expiresAt ?? null;
+      } catch (err) {
+        console.error('[createRoom] invite key generation failed:', err.message);
+      }
+    }
+
+    res.status(201).json({
+      message: 'Room created successfully',
+      room: roomData,
+      inviteKey,
+      inviteKeyExpiresAt,
+    });
   } catch (err) {
     console.error('[createRoom] unexpected error:', err.message);
     res.status(500).json({ message: err.message });

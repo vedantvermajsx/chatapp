@@ -73,6 +73,16 @@ class RoomCacheService {
     room.groupMembers = [...new Set((room.groupMembers || []).map(String))];
     const old = this.roomsById.get(id);
 
+    // The privacy flag is the access-control bit for the group. It should only
+    // ever be written at creation, so a flip here means someone edited MongoDB
+    // directly. Surface it instead of absorbing the change silently.
+    if (old && Boolean(old.isPrivate) !== Boolean(room.isPrivate)) {
+      console.warn(
+        `[RoomCache] privacy flag for room ${id} ("${room.groupName}") changed in database: ` +
+        `${Boolean(old.isPrivate)} -> ${Boolean(room.isPrivate)}`
+      );
+    }
+
     if (old) {
       for (const uid of old.groupMembers || []) {
         if (!room.groupMembers.includes(uid)) {
@@ -212,6 +222,7 @@ class RoomCacheService {
         groupPic: room.groupPic,
         publicKey: room.publicKey ?? null,
         privateKey: room.privateKey ?? null,
+        isPrivate: !!room.isPrivate,
         createdAt: room.createdAt,
         updatedAt: room.updatedAt,
         isDeleted: room.isDeleted,
@@ -380,7 +391,8 @@ class RoomCacheService {
 
     const rooms = ids
       .map(id => this.roomsById.get(id))
-      .filter(room => room && !room.isDeleted);
+      // Private groups are only reachable through an invite key, never listed.
+      .filter(room => room && !room.isDeleted && !room.isPrivate);
 
     const total = rooms.length;
     const page = rooms.slice(skip, skip + limit).map(r => ({
@@ -391,6 +403,7 @@ class RoomCacheService {
       groupPic: r.groupPic,
       publicKey: r.publicKey ?? null,
       privateKey: r.privateKey ?? null,
+      isPrivate: false,
       createdAt: r.createdAt,
       updatedAt: r.updatedAt,
       memberCount: (r.groupMembers || []).length,
@@ -470,6 +483,7 @@ RoomCacheService.prototype.addUserRoom = async function (userId, roomId, roomDoc
     groupPic: roomDoc.groupPic,
     publicKey: roomDoc.publicKey ?? null,
     privateKey: roomDoc.privateKey ?? null,
+    isPrivate: !!roomDoc.isPrivate,
     createdAt: roomDoc.createdAt,
     updatedAt: roomDoc.updatedAt,
     isDeleted: roomDoc.isDeleted,

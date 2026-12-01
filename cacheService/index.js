@@ -16,6 +16,7 @@ import { connectDB } from './database/db.js';
 import { internalLimiter } from './middleware/rateLimiter.js';
 import { hmacAuth } from './middleware/hmacAuth.js';
 import roomCacheService from './services/RoomCacheService.js';
+import inviteKeyService from './services/InviteKeyService.js';
 import { connectToBroker } from './broker.js';
 import './services/MessageCacheService.js';
 
@@ -76,6 +77,7 @@ app.get('/stats', (req, res) => {
 connectDB()
   .then(async () => {
    await roomCacheService.initialize();
+   inviteKeyService.startSweeper();
    connectToBroker();
   
   const server = app.listen(PORT, () => {

@@ -1161,6 +1161,11 @@ HMAC_SECRET=your_shared_hmac_secret
 SERVICE_ID=cacheservice
 ALLOWED_ORIGINS=http://localhost:5173
 MESSAGE_BROKER_URL=ws://localhost:4000
+
+# Private-group invite keys: hashed (one-way), cache-only.
+# Required in production — the cache service refuses to start without it.
+INVITE_KEY_SECRET=your_invite_key_hash_secret
+# INVITE_KEY_TTL_SECONDS=1800
 ```
 
 ### Queue Service (`queueService/.env`)

@@ -8,6 +8,7 @@ const roomSchema = new mongoose.Schema({
   groupMembers: { type: Array, default: [] },
   publicKey: { type: String, required: true },
   privateKey: { type: String, required: true },
+  isPrivate: { type: Boolean, default: false },
   isDeleted: { type: Boolean, default: false }
 }, { timestamps: true });
 
