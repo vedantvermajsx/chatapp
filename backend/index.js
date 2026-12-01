@@ -22,7 +22,12 @@ import { getClientOrigins } from './utils/clientOrigins.js';
 import { assertRequiredEnv } from './utils/env.js';
 
 const GAME_PATH = /^\/(start-chess|start-minigame|games\/)/;
-const skipCorsForGames = (mw) => (req, res, next) => (GAME_PATH.test(req.path) ? next() : mw(req, res, next));
+const isSameOrigin = (req) => {
+  try {
+    return !!req.headers.origin && new URL(req.headers.origin).host === (req.get('x-forwarded-host') || req.get('host'));
+  } catch { return false; }
+};
+const skipCorsForGames = (mw) => (req, res, next) => (GAME_PATH.test(req.path) || isSameOrigin(req) ? next() : mw(req, res, next));
 
 dotenv.config();
 
@@ -80,6 +85,7 @@ const MAX_PORT_RETRIES = 5;
 let currentPort = Number(process.env.PORT) || 3001;
 let portRetries = 0;
 
+// Register before listen() so socket errors are never uncaught.
 server.on('error', (error) => {
   if (error.code === 'EADDRINUSE' && portRetries < MAX_PORT_RETRIES) {
     portRetries += 1;
