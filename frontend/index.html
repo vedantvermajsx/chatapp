@@ -8,8 +8,8 @@
 
     <!-- No inline scripts: all application code is bundled. 'unsafe-inline' is
          only allowed for styles because React sets inline style attributes. -->
-    <meta http-equiv="Content-Security-Policy"
-        content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https:; media-src 'self' data: blob: https:; font-src 'self' data: https://fonts.gstatic.com; connect-src 'self' ws: wss: https:; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; img-src 'self' data: blob: https:; media-src 'self' data: blob: https:; font-src 'self' data: https://fonts.gstatic.com; connect-src 'self' ws: wss: https:; frame-src 'self' https://gatherup-now-loadbalancer-service.onrender.com; object-src 'none'; base-uri 'self'; form-action 'self'">
+
 
     <title>ChatNow — Real-Time Chat for Everyone</title>
     <meta name="title" content="ChatNow — Real-Time Chat for Everyone">
