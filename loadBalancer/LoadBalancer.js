@@ -12,7 +12,12 @@ import ServerHealthManager from './ServerHealthManager.js';
 import LoadBalancerQueue from './LoadBalancerQueue.js';
 import { getClientIp, getClientOrigins } from './utils/clientInfo.js';
 const GAME_PATH = /^\/(start-chess|start-minigame|games\/)/;
-const skipCorsForGames = (mw) => (req, res, next) => (GAME_PATH.test(req.path) ? next() : mw(req, res, next));
+const isSameOrigin = (req) => {
+  try {
+    return !!req.headers.origin && new URL(req.headers.origin).host === (req.get('x-forwarded-host') || req.get('host'));
+  } catch { return false; }
+};
+const skipCorsForGames = (mw) => (req, res, next) => (GAME_PATH.test(req.path) || isSameOrigin(req) ? next() : mw(req, res, next));
 
 export { getClientOrigins };
 
