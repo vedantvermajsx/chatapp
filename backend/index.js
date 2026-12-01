@@ -38,8 +38,6 @@ const allowedOrigins = new Set(getClientOrigins());
 
 app.use(cors({
   origin: (origin, callback) => {
-    // Requests without an Origin header (curl, server-to-server, mobile) are
-    // not subject to browser CORS. Browser requests must match an allowed origin.
     if (!origin || allowedOrigins.has(origin)) {
       return callback(null, true);
     }
