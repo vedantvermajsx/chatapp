@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { Hash, AlignLeft, Sparkles, Lock } from 'lucide-react';
+import { Hash, AlignLeft, Lock } from 'lucide-react';
 import { useTheme } from '../../../contexts/ThemeContext';
 
 const CreateRoomForm = ({
@@ -98,13 +98,8 @@ const CreateRoomForm = ({
           className="w-3.5 h-3.5 flex-shrink-0"
           style={{ color: isPrivate ? accent : iconColor }}
         />
-        <span className="flex-1 min-w-0">
-          <span className="block text-[13.5px] font-semibold leading-tight" style={{ color: theme.otherMessageText }}>
-            Private group
-          </span>
-          <span className="block text-[11px] leading-tight mt-0.5" style={{ color: theme.otherMessageText, opacity: 0.62 }}>
-            Hidden from Explore. Members join with an 8-character key valid for 30 minutes.
-          </span>
+        <span className="flex-1 min-w-0 text-[13.5px] font-semibold leading-tight" style={{ color: theme.otherMessageText }}>
+          Private group
         </span>
         <span
           className="flex-shrink-0 relative inline-block transition-colors duration-150"
@@ -155,7 +150,6 @@ const CreateRoomForm = ({
           }
         }}
       >
-        <Sparkles className="w-3.5 h-3.5" />
         {isPrivate ? 'Create Private Room' : 'Create Room'}
       </button>
     </div>

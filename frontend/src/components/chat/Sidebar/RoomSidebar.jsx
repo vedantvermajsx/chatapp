@@ -337,13 +337,16 @@ function RoomSidebar({
         </div>
         <div style={{ display: activeTab === 'Explore' ? 'block' : 'none' }}>
           {isUserSearch ? renderUserSearch() : (
-            <GlobalRoomList
-              currentRoom={currentRoom}
-              handleJoinRoom={handleJoinRoom}
-              searchQuery={searchQuery}
-              socket={socket}
-              isActive={activeTab === 'Explore' && !isUserSearch}
-            />
+            <>
+              <JoinByInviteKeyForm onJoined={handleInviteKeyJoined} accent={accent} />
+              <GlobalRoomList
+                currentRoom={currentRoom}
+                handleJoinRoom={handleJoinRoom}
+                searchQuery={searchQuery}
+                socket={socket}
+                isActive={activeTab === 'Explore' && !isUserSearch}
+              />
+            </>
           )}
         </div>
       </div>
@@ -363,8 +366,6 @@ function RoomSidebar({
               />
             </div>
           )}
-
-          <JoinByInviteKeyForm onJoined={handleInviteKeyJoined} accent={accent} />
 
           {user.role !== 'guest' && (<>
           <button
