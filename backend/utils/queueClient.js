@@ -15,7 +15,9 @@ export function enqueueGuestRegistration(guestData) {
 
 export function enqueueRoomCreation({ room, creatorId }) {
   publish('room.created', { room, creatorId });
-  emitNewRoom(room);
+  // Private groups must never be announced globally — Explore re-fetches from
+  // the server, which already filters them out.
+  if (!room.isPrivate) emitNewRoom(room);
 }
 
 export function enqueueRoomUpdate(roomId, updates) {

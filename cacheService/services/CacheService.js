@@ -66,6 +66,20 @@ class CacheService {
     return n;
   }
 
+  /** Drop every entry whose TTL has elapsed. Returns how many were removed. */
+  sweepExpired() {
+    const now = Date.now();
+    let removed = 0;
+    for (const [key, item] of this.cache) {
+      if (item.expiry && now > item.expiry) {
+        this.cache.delete(key);
+        removed++;
+      }
+    }
+    this.stats.deletes += removed;
+    return removed;
+  }
+
   clear() {
     this.cache.clear();
     this.stats.clears++;
@@ -84,4 +98,7 @@ export const userCache = new CacheService(5000);
 export const messageCache = new CacheService(50000);
 export const roomCache = new CacheService(5000);
 export const readStateCache = new CacheService(20000);
+// Ephemeral private-group invite keys. Isolated from the room cache so a burst
+// of key writes can never evict room name/member entries.
+export const inviteCache = new CacheService(5000);
 export default userCache;

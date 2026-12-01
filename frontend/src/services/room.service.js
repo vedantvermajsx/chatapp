@@ -38,14 +38,42 @@ class RoomService {
     }
   }
 
-  async createRoom(groupName, groupDescription, publicKey, privateKey) {
-    const response = await api.post(`${this.basePath}/create`, { groupName, groupDescription, publicKey, privateKey });
+  async createRoom(groupName, groupDescription, publicKey, privateKey, isPrivate = false) {
+    const response = await api.post(`${this.basePath}/create`, {
+      groupName,
+      groupDescription,
+      publicKey,
+      privateKey,
+      isPrivate,
+    });
     return response.data;
   }
 
-  async joinRoom(roomId, req) {
-    const response = await api.post(`${this.basePath}/join`, { roomId,req });
+  async joinRoom(roomId, extra = {}) {
+    const response = await api.post(`${this.basePath}/join`, { roomId, ...extra });
     return response.data;
+  }
+
+  /** Join a private group using only its 8-character invite key. */
+  async joinByInviteKey(inviteKey) {
+    const response = await api.post(`${this.basePath}/join`, { roomId: null, inviteKey });
+    return response.data;
+  }
+
+  /** Admin only: mint a fresh 30-minute key (revokes the previous one). */
+  async generateInviteKey(roomId) {
+    const response = await api.post(`${this.basePath}/${roomId}/invite-key`, {});
+    return response.data;
+  }
+
+  /** Admin only: whether a key is currently live for this private group. */
+  async getInviteKeyStatus(roomId) {
+    try {
+      const response = await api.get(`${this.basePath}/${roomId}/invite-key`);
+      return response.data;
+    } catch {
+      return { active: false, expiresAt: null };
+    }
   }
 
   async leaveRoom(roomId) {

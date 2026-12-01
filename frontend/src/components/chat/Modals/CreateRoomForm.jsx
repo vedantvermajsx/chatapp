@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { Hash, AlignLeft, Sparkles } from 'lucide-react';
+import { Hash, AlignLeft, Sparkles, Lock } from 'lucide-react';
 import { useTheme } from '../../../contexts/ThemeContext';
 
 const CreateRoomForm = ({
@@ -7,6 +7,8 @@ const CreateRoomForm = ({
   setNewRoomName,
   newRoomDesc,
   setNewRoomDesc,
+  isPrivate,
+  setIsPrivate,
   createRoom
 }) => {
   const { theme } = useTheme();
@@ -78,6 +80,54 @@ const CreateRoomForm = ({
         />
       </div>
 
+      {/* Private group */}
+      <button
+        type="button"
+        onClick={() => setIsPrivate?.((v) => !v)}
+        aria-pressed={!!isPrivate}
+        className="w-full flex items-center gap-2.5 px-3 py-2.5 text-left transition-all duration-150"
+        style={{
+          backgroundColor: isPrivate
+            ? (isLight ? 'rgba(88,101,242,0.10)' : 'rgba(88,101,242,0.18)')
+            : (isLight ? 'rgba(0,0,0,0.04)' : 'rgba(255,255,255,0.05)'),
+          border: `1.5px solid ${isPrivate ? accent : (isLight ? 'rgba(0,0,0,0.10)' : 'rgba(255,255,255,0.08)')}`,
+          borderRadius: '10px',
+        }}
+      >
+        <Lock
+          className="w-3.5 h-3.5 flex-shrink-0"
+          style={{ color: isPrivate ? accent : iconColor }}
+        />
+        <span className="flex-1 min-w-0">
+          <span className="block text-[13.5px] font-semibold leading-tight" style={{ color: theme.otherMessageText }}>
+            Private group
+          </span>
+          <span className="block text-[11px] leading-tight mt-0.5" style={{ color: theme.otherMessageText, opacity: 0.62 }}>
+            Hidden from Explore. Members join with an 8-character key valid for 30 minutes.
+          </span>
+        </span>
+        <span
+          className="flex-shrink-0 relative inline-block transition-colors duration-150"
+          style={{
+            width: '32px',
+            height: '18px',
+            borderRadius: '999px',
+            backgroundColor: isPrivate ? accent : (isLight ? 'rgba(0,0,0,0.18)' : 'rgba(255,255,255,0.18)'),
+          }}
+        >
+          <span
+            className="absolute top-1/2 -translate-y-1/2 transition-all duration-150"
+            style={{
+              left: isPrivate ? '16px' : '2px',
+              width: '14px',
+              height: '14px',
+              borderRadius: '50%',
+              backgroundColor: isPrivate ? theme.onPrimary : (isLight ? '#ffffff' : '#c7c9cc'),
+            }}
+          />
+        </span>
+      </button>
+
       {/* Submit */}
       <button
         type="button"
@@ -106,7 +156,7 @@ const CreateRoomForm = ({
         }}
       >
         <Sparkles className="w-3.5 h-3.5" />
-        Create Room
+        {isPrivate ? 'Create Private Room' : 'Create Room'}
       </button>
     </div>
   );

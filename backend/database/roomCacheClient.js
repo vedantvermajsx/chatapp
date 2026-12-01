@@ -187,6 +187,53 @@ class RoomCacheClient {
       return null;
     }
   }
+
+  /**
+   * Mint a 30-minute private-group invite key. The plaintext is returned once;
+   * the cache service keeps only a one-way hash of it.
+   */
+  async generateInviteKey(roomId) {
+    try {
+      const response = await this.client.post(`/rooms/${roomId}/invite-key`, {});
+      return response.data;
+    } catch (err) {
+      console.error(`[RoomCacheClient] Error in generateInviteKey for room ${roomId}:`, err.message);
+      return null;
+    }
+  }
+
+  async getInviteKeyStatus(roomId) {
+    try {
+      const response = await this.client.get(`/rooms/${roomId}/invite-key`);
+      return response.data;
+    } catch (err) {
+      if (err.response?.status === 404) return { active: false, expiresAt: null };
+      console.error(`[RoomCacheClient] Error in getInviteKeyStatus for room ${roomId}:`, err.message);
+      return { active: false, expiresAt: null };
+    }
+  }
+
+  async verifyInviteKey(roomId, key) {
+    try {
+      const response = await this.client.post(`/rooms/${roomId}/invite-key/verify`, { key });
+      return !!response.data?.valid;
+    } catch (err) {
+      console.error(`[RoomCacheClient] Error in verifyInviteKey for room ${roomId}:`, err.message);
+      return false;
+    }
+  }
+
+  /** Resolve a presented invite key to the room it unlocks, or null. */
+  async resolveInviteKey(key) {
+    try {
+      const response = await this.client.post('/rooms/invite-key/resolve', { key });
+      return response.data?.roomId ? response.data : null;
+    } catch (err) {
+      if (err.response?.status === 404) return null;
+      console.error('[RoomCacheClient] Error in resolveInviteKey:', err.message);
+      return null;
+    }
+  }
 }
 
 export default new RoomCacheClient();

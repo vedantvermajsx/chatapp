@@ -2,7 +2,7 @@ import keyManager from './keyManager';
 import { blockDB, clearAllStores, hardResetDB } from './indexedDB/core.js';
 import pushService from './push.service';
 
-const LOCAL_KEYS_TO_REMOVE = ['token', 'user', 'ban', 'gatherup.downloads.v1', 'chatBackgroundImage'];
+const LOCAL_KEYS_TO_REMOVE = ['token', 'user', 'ban', 'gatherup.downloads.v1', 'chatBackgroundImage', 'chatnow.inviteKeys.v1'];
 
 const step = async (label, fn, failures) => {
   try {
