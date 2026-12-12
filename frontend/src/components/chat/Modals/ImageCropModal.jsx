@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
 import { X, RotateCcw, RotateCw, ZoomIn, ZoomOut, RefreshCw, Check } from 'lucide-react';
-import { toast } from 'sonner';
+import { toast } from '../../../lib/toast';
 import LoaderMini from '../../common/Loader';
 import { useTheme } from '../../../contexts/ThemeContext';
 
@@ -298,7 +298,7 @@ const ImageCropModal = ({ file, shape = 'round', title = 'Adjust picture', onCan
 
   return createPortal(
     <div className="fixed inset-0 z-[10000] flex items-center justify-center p-4">
-      <div className="absolute inset-0 bg-black/60" onClick={onCancel} />
+      <div className="absolute inset-0 glass-scrim" onClick={onCancel} />
 
       <div
         role="dialog"

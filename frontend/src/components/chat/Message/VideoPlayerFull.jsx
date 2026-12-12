@@ -16,7 +16,7 @@ import {
   RotateCw,
   Repeat,
 } from 'lucide-react';
-import { toast } from 'sonner';
+import { toast } from '../../../lib/toast';
 import { isSafeMediaUrl } from '../../../utils/mediaUrl.js';
 
 const QUALITY_OPTIONS = [

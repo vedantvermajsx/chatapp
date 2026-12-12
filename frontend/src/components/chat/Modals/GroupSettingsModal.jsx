@@ -2,7 +2,7 @@ import { useState, useRef, useMemo } from 'react';
 import { createPortal } from 'react-dom';
 import { X, Camera, MessageSquareOff } from 'lucide-react';
 import LoaderMini from '../../common/Loader';
-import { toast } from 'sonner';
+import { toast } from '../../../lib/toast';
 import roomService from '../../../services/room.service';
 import messageService from '../../../services/message.service';
 import Avatar from '../../common/Avatar';
@@ -86,7 +86,7 @@ const GroupSettingsModal = ({ room, onClose, onUpdateSuccess }) => {
   return createPortal(
     <div className="fixed inset-0 z-[9999] flex items-center justify-center p-4">
       <div
-        className="absolute inset-0 bg-black/50"
+        className="absolute inset-0 glass-scrim"
         onClick={onClose}
       />
 

@@ -7,7 +7,7 @@ import {
   useRef,
   useState,
 } from "react";
-import { toast } from "sonner";
+import { toast } from '../lib/toast';
 import { isSafeMediaUrl } from "../utils/mediaUrl.js";
 
 const DownloadsContext = createContext(null);

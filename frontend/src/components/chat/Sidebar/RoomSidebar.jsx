@@ -1,5 +1,5 @@
 import { Plus, ChevronDown, ChevronUp, Users as UsersIcon } from 'lucide-react';
-import { toast } from 'sonner';
+import { toast } from '../../../lib/toast';
 import { useCallback, useState, useEffect } from 'react';
 import roomService from '../../../services/room.service';
 import userService from '../../../services/user.service';
@@ -321,7 +321,6 @@ function RoomSidebar({
   const renderSidebarContent = (showMobileClose) => (
     <div
       className="flex flex-col h-full overflow-hidden"
-      style={{ backgroundColor: sidebarBg }}
     >
       <SidebarHeader
         showMobileClose={showMobileClose}
@@ -439,16 +438,14 @@ function RoomSidebar({
       { }
       <div
         data-tour="sidebar"
-        className={`${hasActiveChat ? 'hidden' : 'flex'} md:hidden flex-col w-full h-full flex-shrink-0`}
-        style={{ backgroundColor: theme.background }}
+        className={`${hasActiveChat ? 'hidden' : 'flex'} md:hidden flex-col w-full h-full flex-shrink-0 glass-sidebar`}
       >
         {renderSidebarContent(false)}
       </div>
 
       <div
         data-tour="sidebar"
-        className="hidden md:block w-72 lg:w-80 flex-shrink-0 border-r"
-        style={{ backgroundColor: theme.background, borderColor: border }}
+        className="hidden md:block w-72 lg:w-80 flex-shrink-0 glass-sidebar"
       >
         {renderSidebarContent(false)}
       </div>

@@ -1,4 +1,4 @@
-import { HashRouter, Routes, Route, useLocation, Navigate } from 'react-router-dom';
+import { HashRouter, Routes, Route, useLocation } from 'react-router-dom';
 import { Component, lazy, Suspense, useEffect } from 'react';
 import { Toaster } from 'sonner';
 import { AuthProvider, useAuth } from './contexts/AuthContext';
@@ -10,17 +10,13 @@ import NotFound from './components/common/NotFound';
 import BanBanner from './components/common/BanBanner';
 import PushBridge from './components/common/PushBridge';
 
+const Landing = lazy(() => import('./components/marketing/Landing'));
+const DownloadsPage = lazy(() => import('./components/marketing/DownloadsPage'));
 const Login = lazy(() => import('./components/auth/Login'));
 const Chat = lazy(() => import('./components/Chat'));
 const AdminDashboard = lazy(() => import('./components/admin/AdminDashboard'));
 const TermsAndConditions = lazy(() => import('./components/auth/TermsAndConditions'));
 const CookiePolicy = lazy(() => import('./components/auth/CookiePolicy'));
-
-function RootRedirect() {
-  const { user, loading } = useAuth();
-  if (loading) return null;
-  return user ? <Navigate to="/chat" replace /> : <Navigate to="/login" replace />;
-}
 
 function IdlePrefetch() {
   const { user } = useAuth();
@@ -73,7 +69,8 @@ function AnimatedRoutes() {
         <Route path="/cookie-policy" element={<CookiePolicy />} />
         <Route path="/chat" element={<ProtectedRoute><Chat /></ProtectedRoute>} />
         <Route path="/admin/*" element={<ProtectedRoute><AdminDashboard /></ProtectedRoute>} />
-        <Route path="/" element={<RootRedirect />} />
+        <Route path="/" element={<Landing />} />
+        <Route path="/downloads" element={<DownloadsPage />} />
         <Route path="*" element={<NotFound />} />
       </Routes>
     </div>
@@ -87,9 +84,9 @@ function App() {
         <DownloadsProvider>
           <HashRouter>
             <Toaster
-              position="top-right"
-              richColors
-              closeButton
+              position="top-center"
+              visibleToasts={3}
+              offset={12}
               duration={3000}
             />
             <IdlePrefetch />

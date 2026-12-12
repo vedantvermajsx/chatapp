@@ -54,9 +54,11 @@ export const ThemeProvider = ({ children }) => {
     r.setProperty('--g-bg', theme.background);
     r.setProperty('--g-fg', theme.otherMessageText);
     r.setProperty('--g-accent', theme.primary || theme.myMessageBubble);
-    r.setProperty('--g-line', theme.isLight ? 'rgba(0,0,0,0.09)' : 'rgba(255,255,255,0.09)');
+    r.setProperty('--g-line', theme.isLight ? 'rgba(0,0,0,0.08)' : 'rgba(255,255,255,0.09)');
     r.setProperty('--g-hi', theme.isLight ? 'rgba(255,255,255,0.55)' : 'rgba(255,255,255,0.08)');
     r.setProperty('--g-shadow', theme.isLight ? 'rgba(0,0,0,0.18)' : 'rgba(0,0,0,0.45)');
+    r.setProperty('--glass-rim', theme.isLight ? 'rgba(255,255,255,0.85)' : 'rgba(255,255,255,0.14)');
+    r.setProperty('--glass-rim-soft', theme.isLight ? 'rgba(0,0,0,0.03)' : 'rgba(255,255,255,0.05)');
     document.body.style.color = theme.isLight ? '#000000' : '#ffffff';
 
     let metaThemeColor = document.querySelector("meta[name='theme-color']");

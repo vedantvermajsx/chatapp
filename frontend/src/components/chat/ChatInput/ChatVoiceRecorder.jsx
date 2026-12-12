@@ -1,6 +1,6 @@
 import { useRef } from 'react';
 import { Mic, Square } from 'lucide-react';
-import { toast } from 'sonner';
+import { toast } from '../../../lib/toast';
 
 export default function ChatVoiceRecorder({ onAudioReady, theme, isRecording, setIsRecording }) {
   const mediaRecorderRef = useRef(null);

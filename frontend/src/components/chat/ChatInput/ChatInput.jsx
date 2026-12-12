@@ -1,6 +1,6 @@
 import { Send, Sticker, X } from 'lucide-react';
 import { useRef, useState, useEffect, useCallback, forwardRef, useImperativeHandle, memo } from 'react';
-import { toast } from 'sonner';
+import { toast } from '../../../lib/toast';
 import { useTheme } from '../../../contexts/ThemeContext';
 import { useNeumorphism } from '../../../hooks/useNeumorphism';
 import ChatMediaPreview from './ChatMediaPreview';
@@ -423,7 +423,7 @@ const ChatInput = memo(forwardRef(({
   }, [inputMessage]);
 
   return (
-    <div data-tour="chat-input" className="px-2 py-1.5 sm:px-3 sm:py-2 border-t relative" style={{ borderColor: theme.isLight ? '#cbd5e0' : '#4a5568' }}>
+    <div data-tour="chat-input" className="px-2 py-1.5 sm:px-3 sm:py-2 relative">
       {disabled && (
         <div className="absolute inset-0 z-20 cursor-not-allowed" style={{ backgroundColor: theme.background, opacity: 0.6 }} />
       )}
@@ -480,11 +480,7 @@ const ChatInput = memo(forwardRef(({
 
       <form onSubmit={(e) => { stopTyping(); sendMessage(e); }} className="flex items-center justify-center">
         <div
-          className="w-full flex items-center gap-2 rounded-[22px] border px-3 py-1 relative transition-colors"
-          style={{
-            backgroundColor: theme.background,
-            borderColor: theme.isLight ? '#dbdbdb' : '#363636',
-          }}
+          className="glass-input w-full flex items-center gap-2 rounded-[24px] px-3 py-1 relative transition-[box-shadow,border-color]"
         >
           <input
             ref={fileInputRef}

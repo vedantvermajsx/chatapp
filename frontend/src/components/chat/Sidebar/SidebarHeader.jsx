@@ -9,7 +9,7 @@ const SidebarHeader = ({ showMobileClose, onCloseSidebar, onSyncAll, syncingAll 
     <div
       className="px-4 py-3 flex items-center justify-between flex-shrink-0"
       style={{
-        borderBottom: `1px solid ${borderColor}`,
+        borderBottom: `1px solid var(--g-line)`,
         minHeight: '48px',
       }}
     >

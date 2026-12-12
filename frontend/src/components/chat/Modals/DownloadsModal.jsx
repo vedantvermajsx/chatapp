@@ -74,7 +74,7 @@ const DownloadsModal = ({ onClose }) => {
   return (
     <div className="fixed inset-0 z-[60] flex items-center justify-center w-full p-4">
       <style>{`.dl-btn:hover:not(:disabled){background:var(--dl-hover);color:var(--dl-hover-color)!important}.dl-row:hover{background:var(--dl-row)}`}</style>
-      <div className="absolute inset-0 bg-black/50" onClick={onClose} />
+      <div className="absolute inset-0 glass-scrim" onClick={onClose} />
       <div
         role="dialog"
         aria-modal="true"

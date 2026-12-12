@@ -22,16 +22,17 @@ const Room = memo(function Room({ room, currentRoom, handleJoinRoom, unread = 0 
             <div
                 className={`absolute left-0 top-1/2 -translate-y-1/2 w-1 rounded-r-full transition-all duration-150`}
                 style={{
-                    height: isActive ? '20px' : '0px',
+                    height: '0px',
                     backgroundColor: isActive ? theme.otherMessageText : 'transparent',
                 }}
             />
             <div
-                className={`flex items-center gap-2.5 px-2 py-1.5 rounded-md ml-1 transition-colors duration-100`}
+                className={`flex items-center gap-2.5 px-2.5 py-2 rounded-xl ml-1 transition-colors duration-150`}
                 style={{
                     backgroundColor: isActive
-                        ? (theme.isLight ? 'rgba(78,80,88,0.16)' : 'rgba(79,84,92,0.32)')
+                        ? 'color-mix(in srgb, var(--g-accent) 22%, transparent)'
                         : 'transparent',
+                    boxShadow: isActive ? 'inset 0 1px 0 var(--glass-rim)' : 'none',
                 }}
                 onMouseEnter={(e) => {
                     if (!isActive) {
@@ -42,7 +43,7 @@ const Room = memo(function Room({ room, currentRoom, handleJoinRoom, unread = 0 
                 }}
                 onMouseLeave={(e) => {
                     e.currentTarget.style.backgroundColor = isActive
-                        ? (theme.isLight ? 'rgba(78,80,88,0.16)' : 'rgba(79,84,92,0.32)')
+                        ? 'color-mix(in srgb, var(--g-accent) 22%, transparent)'
                         : 'transparent';
                 }}
             >

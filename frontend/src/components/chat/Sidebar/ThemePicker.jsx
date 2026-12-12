@@ -1,5 +1,5 @@
 import React, { useRef, useState } from 'react';
-import { toast } from 'sonner';
+import { toast } from '../../../lib/toast';
 import { X } from 'lucide-react';
 import { useTheme } from '../../../contexts/ThemeContext';
 import { THEMES } from '../../../contexts/THEMES';

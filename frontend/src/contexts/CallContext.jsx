@@ -1,7 +1,7 @@
 import { createContext, useContext, useState, useEffect, useRef, useCallback } from 'react';
 import { useWebRTC } from '../hooks/useWebRTC';
 import { useAuth } from './AuthContext';
-import { toast } from 'sonner';
+import { toast } from '../lib/toast';
 import { isProfanityBlocked, PROFANITY_BLOCK_MESSAGE } from '../utils/profanity.js';
 
 const RINGTONE_SRC = '/ringtone.mp3'; // receiver side

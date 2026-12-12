@@ -1,5 +1,5 @@
 import { useCallback, useState } from 'react';
-import { toast } from 'sonner';
+import { toast } from '../lib/toast';
 import roomService from '../services/room.service';
 
 const KEY_LENGTH = 8;

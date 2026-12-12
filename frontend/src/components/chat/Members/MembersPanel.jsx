@@ -1,5 +1,5 @@
 import { X, Users, Search } from 'lucide-react';
-import { toast } from 'sonner';
+import { toast } from '../../../lib/toast';
 import roomService from '../../../services/room.service';
 import LoaderMini from '../../common/Loader';
 import Member from './Member';

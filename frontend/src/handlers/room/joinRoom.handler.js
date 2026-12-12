@@ -1,5 +1,5 @@
 import roomService from '../../services/room.service.js';
-import { toast } from 'sonner';
+import { toast } from '../../lib/toast';
 
 export const joinRoomHandler = async (
   roomId,

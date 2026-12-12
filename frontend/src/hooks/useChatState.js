@@ -15,7 +15,7 @@ import {
 import { sendStickerHandler } from '../handlers/message/sendMessage.handler.js';
 import roomService from '../services/room.service';
 import userService from '../services/user.service';
-import { toast } from 'sonner';
+import { toast } from '../lib/toast';
 import { dbService } from '../services/indexedDB.service';
 import { revokeBlobUrls } from '../utils/blobUrlManager.js';
 import { revokePreviewUrl } from '../services/pendingMessageView.js';

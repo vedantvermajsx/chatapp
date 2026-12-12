@@ -1,5 +1,5 @@
 import api from './api.js';
-import { toast } from 'sonner';
+import { toast } from '../lib/toast';
 import axios from 'axios';
 import { _addQualities, getMediaMeta, getMaxFileSize, isGenericFile, isBlockedFile, getFileExtension } from '../utils/media.utils.js';
 

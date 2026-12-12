@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useState } from 'react';
-import { toast } from 'sonner';
+import { toast } from '../lib/toast';
 import roomService from '../services/room.service';
 import inviteKeyStore from '../services/inviteKeyStore';
 

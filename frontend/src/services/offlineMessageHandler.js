@@ -1,7 +1,7 @@
 import { dbService } from './indexedDB.service';
 import messageService from './message.service';
 import roomService from './room.service';
-import { toast } from 'sonner';
+import { toast } from '../lib/toast';
 import { registerUpload, releaseUpload, isUploadCancelled, cancelUpload } from './uploadCancel.js';
 import { catchUpNewerMessagesHandler } from '../handlers/chat.handlers';
 import { applyLastRead } from '../utils/applyLastRead.js';

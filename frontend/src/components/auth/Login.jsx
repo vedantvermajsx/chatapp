@@ -7,7 +7,6 @@ import RegisterForm from './RegisterForm';
 import { ArrowLeft } from 'lucide-react';
 import { Card, CardContent } from '../ui/card';
 import { cn } from '../../lib/utils';
-import AuroraBackground from '../react-bits/AuroraBackground';
 
 const COPY = {
   0: { heading: 'Welcome back', sub: 'Sign in to pick up your conversations.' },
@@ -23,12 +22,11 @@ const TABS = [
 function Login() {
   const [currForm, setCurrForm] = useState(0);
   const { heading, sub } = COPY[currForm];
-  
-  return (
-    <div className="relative h-full w-full flex flex-col items-center justify-center px-4 py-10 overflow-y-auto bg-base-100 auth-shell">
-      <AuroraBackground />
 
-      <div className="relative w-full max-w-[420px]" style={{ animation: 'panelIn 0.4s cubic-bezier(0.22,1,0.36,1) both' }}>
+  return (
+    <div className="relative h-full w-full flex flex-col items-center px-4 py-10 overflow-y-auto bg-base-100 auth-shell">
+
+      <div className="relative w-full max-w-[420px] my-auto" style={{ animation: 'panelIn 0.4s cubic-bezier(0.22,1,0.36,1) both' }}>
         {/* Logo */}
         <Link to="/" className="flex items-center gap-2.5 mb-8 justify-center w-fit mx-auto group">
           <div className="w-9 h-9 rounded-xl flex items-center justify-center overflow-hidden shadow-sm">
@@ -94,6 +92,7 @@ function Login() {
             </AnimatePresence>
           </CardContent>
         </Card>
+
 
         <p className="text-center text-[11.5px] text-muted-foreground/70 mt-5 font-sans">
           © {new Date().getFullYear()} GatherUp · All rights reserved.

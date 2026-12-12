@@ -1,5 +1,5 @@
 import axios from 'axios';
-import { toast } from 'sonner';
+import { toast, markSessionExpired, SESSION_TOAST_ID } from '../lib/toast';
 import { wipeLocalChatData } from './logoutCleanup';
 
 const apiClient = axios.create({
@@ -28,6 +28,8 @@ apiClient.interceptors.request.use(
   }
 );
 
+let expiryInFlight = false;
+
 apiClient.interceptors.response.use(
   (response) => {
     const msg = response.data?.message;
@@ -38,24 +40,34 @@ apiClient.interceptors.response.use(
     const isOffline = !navigator.onLine;
 
     if (error.response?.status === 498) {
+      error.authExpired = true;
       // A late 498 from a request made with an old token must not log out a fresh session.
       const sent = error.config?.headers?.Authorization;
       const current = localStorage.getItem('token');
       if (!current || (sent && sent !== `Bearer ${current}`)) {
         return Promise.reject(error);
       }
-      window.dispatchEvent(new Event('auth:expired'));
-      // Finish the wipe before redirecting so a quick re-login can't race the DB deletion.
-      await wipeLocalChatData().catch(console.error);
-      toast.error('Session expired or invalid. Please log in again.');
-      
-      if (window.location.hash !== '#/login') {
-        window.location.hash = '#/login';
+      // Many requests fail together when a token dies; only the first one runs the teardown
+      // and shows the notice. The rest just reject quietly.
+      if (expiryInFlight) return Promise.reject(error);
+      expiryInFlight = true;
+      markSessionExpired();
+      try {
+        window.dispatchEvent(new Event('auth:expired'));
+        // Finish the wipe before redirecting so a quick re-login can't race the DB deletion.
+        await wipeLocalChatData().catch(console.error);
+        toast.dismiss();
+        toast.info('Your session has expired. Please sign in again.', { id: SESSION_TOAST_ID });
+        if (window.location.hash !== '#/login') {
+          window.location.hash = '#/login';
+        }
+      } finally {
+        expiryInFlight = false;
       }
       return Promise.reject(error);
     }
 
-    if (!isOffline) {
+    if (!isOffline && !error.authExpired) {
       const msg =
         error.response?.data?.message ||
         error.message ||

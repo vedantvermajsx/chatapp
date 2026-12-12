@@ -1,7 +1,7 @@
 import { useState, useRef, useEffect } from 'react';
 import { X, Camera } from 'lucide-react';
 import LoaderMini from '../../common/Loader';
-import { toast } from 'sonner';
+import { toast } from '../../../lib/toast';
 import userService from '../../../services/user.service';
 import messageService from '../../../services/message.service';
 import Avatar from '../../common/Avatar';
@@ -158,7 +158,7 @@ const UserSettingsModal = ({ user, onClose, onUpdateSuccess }) => {
 
   return (
     <div className="fixed inset-0 z-[60] flex items-center justify-center p-4">
-      <div className="absolute inset-0 bg-black/50" onClick={onClose} />
+      <div className="absolute inset-0 glass-scrim" onClick={onClose} />
       <div role="dialog" aria-modal="true" className="glass-strong pop-in relative rounded-2xl w-full max-w-md overflow-hidden flex flex-col max-h-[90vh]">
         <div className="p-6 border-b flex items-center justify-between" style={{ borderColor: isLight ? '#cbd5e0' : '#4a5568' }}>
           <h2 className="text-xl font-bold" style={{ color: theme.otherMessageText }}>{isGuest ? 'Notifications' : 'Profile Settings'}</h2>

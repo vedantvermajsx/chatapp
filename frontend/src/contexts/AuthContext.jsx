@@ -6,6 +6,7 @@ import { wipeLocalChatData } from '../services/logoutCleanup';
 import { resetOfflineHandler } from '../services/offlineMessageHandler';
 import keyManager from '../services/keyManager';
 import { generateRsaKeyPairPem } from '../utils/crypto';
+import { clearSessionExpired } from '../lib/toast';
 
 const AuthContext = createContext();
 
@@ -61,6 +62,7 @@ export const AuthProvider = ({ children }) => {
   }, []);
 
   const login = useCallback(async (username, password) => {
+    clearSessionExpired();
     try {
       const res = assertAuthResponse(await authService.login({ username, password }));
       allowDB();
@@ -80,6 +82,7 @@ export const AuthProvider = ({ children }) => {
   }, []);
 
   const register = useCallback(async (username, email, gender, password) => {
+    clearSessionExpired();
     try {
       const res = assertAuthResponse(await authService.register({ username, email, gender, password }));
       allowDB();
@@ -96,6 +99,7 @@ export const AuthProvider = ({ children }) => {
   }, []);
 
   const guestLogin = useCallback(async (username, gender) => {
+    clearSessionExpired();
     try {
       const { publicKeyPem, privateKeyPem } = await generateRsaKeyPairPem();
       const res = assertAuthResponse(

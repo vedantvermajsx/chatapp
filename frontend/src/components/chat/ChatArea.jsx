@@ -579,9 +579,11 @@ const ChatArea = memo(function ChatArea({
             }}
             className="pop-in absolute bottom-4 left-1/2 -translate-x-1/2 z-20 flex items-center gap-2 px-4 py-2 rounded-full text-sm font-medium transition-transform active:scale-95"
             style={{
-              backgroundColor: theme.primary || '#6366f1',
+              backgroundColor: `color-mix(in srgb, ${theme.primary || '#6366f1'} 86%, transparent)`,
               color: theme.onPrimary,
-              boxShadow: '0 4px 16px rgba(0,0,0,0.18)',
+              WebkitBackdropFilter: 'blur(14px) saturate(180%)',
+              backdropFilter: 'blur(14px) saturate(180%)',
+              boxShadow: 'inset 0 1px 0 rgba(255,255,255,0.22)',
             }}
           >
             <span>↓ {newMsgCount > 99 ? '99+' : newMsgCount} new message{newMsgCount === 1 ? '' : 's'}</span>
@@ -612,8 +614,8 @@ const ChatArea = memo(function ChatArea({
           />
         ) : (
           <div
-            className="flex items-center justify-center gap-2 px-4 py-4 border-t"
-            style={{ borderColor: theme.isLight ? '#cbd5e0' : '#4a5568', color: theme.muted }}
+            className="glass flex items-center justify-center gap-2 px-4 py-4"
+            style={{ color: theme.muted }}
             role="status"
           >
             <MessageSquareOff className="w-3.5 h-3.5 flex-shrink-0" strokeWidth={1.75} aria-hidden="true" />

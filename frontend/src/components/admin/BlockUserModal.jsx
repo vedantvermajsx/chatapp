@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { X, Loader2, Clock } from 'lucide-react';
-import { toast } from 'sonner';
+import { toast } from '../../lib/toast';
 import { useTheme } from '../../contexts/ThemeContext';
 import adminService from '../../services/admin.service';
 import BAN_PRESETS from '../../utils/banPresets';

@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useState } from 'react';
 import { Loader2, ShieldBan, ShieldOff } from 'lucide-react';
-import { toast } from 'sonner';
+import { toast } from '../../lib/toast';
 import { useTheme } from '../../contexts/ThemeContext';
 import adminService from '../../services/admin.service';
 

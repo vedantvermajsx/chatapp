@@ -33,7 +33,7 @@ const SecurityPolicyModal = ({ onClose }) => {
 
   return (
     <div className="fixed inset-0 z-[60] flex items-center justify-center w-full ">
-      <div className="absolute inset-0 bg-black/50" onClick={onClose} />
+      <div className="absolute inset-0 glass-scrim" onClick={onClose} />
       <div
         role="dialog"
         aria-modal="true"

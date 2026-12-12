@@ -165,7 +165,7 @@ const AudioPlayer = memo(function AudioPlayer({ src, isOwn, theme }) {
                 className="flex-shrink-0 flex items-center justify-center rounded-full w-8 h-8 transition-transform active:scale-90"
                 style={{
                     background: accentColor,
-                    boxShadow: `0 2px 8px ${accentColor}55`,
+                    boxShadow: "none",
                 }}
                 aria-label={isPlaying ? 'Pause' : 'Play'}
             >

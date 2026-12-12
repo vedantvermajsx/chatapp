@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import { Flag, X, Loader2 } from 'lucide-react';
-import { toast } from 'sonner';
+import { toast } from '../../../lib/toast';
 import { useTheme } from '../../../contexts/ThemeContext';
 import reportService from '../../../services/report.service';
 
@@ -60,16 +60,14 @@ export default function ReportMessageModal({ message, roomId = null, onClose }) 
 
   return (
     <div
-      className="fixed inset-0 z-50 flex items-center justify-center p-4"
-      style={{ backgroundColor: 'rgba(0,0,0,0.6)' }}
+      className="fixed inset-0 z-50 flex items-center justify-center p-4 glass-scrim"
       onClick={onClose}
       role="dialog"
       aria-modal="true"
       aria-label="Report message"
     >
       <div
-        className="w-full max-w-sm rounded-2xl p-5 flex flex-col gap-4 max-h-[85vh] overflow-y-auto"
-        style={{ backgroundColor: theme.otherMessageBubble }}
+        className="glass-strong w-full max-w-sm rounded-2xl p-5 flex flex-col gap-4 max-h-[85vh] overflow-y-auto"
         onClick={(e) => e.stopPropagation()}
       >
         <div className="flex items-center justify-between">

@@ -1,6 +1,6 @@
 import { memo, useRef, useState, useCallback } from 'react';
 import { Reply, CornerUpRight, Copy, Check, Flag } from 'lucide-react';
-import { toast } from 'sonner';
+import { toast } from '../../../lib/toast';
 import LoaderMini from '../../common/Loader';
 import Avatar from '../../common/Avatar';
 import { useTheme } from '../../../contexts/ThemeContext';
@@ -111,7 +111,7 @@ const Message = memo(function Message({ msg, isOwn, senderAvatar = null, gender 
         )}
 
         <div
-          className={hasBubble ? `rounded-2xl min-w-0 max-w-full ${hasMedia ? 'p-1' : 'px-3 py-2'}` : 'min-w-0 max-w-full'}
+          className={hasBubble ? `bubble-gloss rounded-[18px] min-w-0 max-w-full ${hasMedia ? 'p-1' : 'px-3 py-2'}` : 'min-w-0 max-w-full'}
           onTouchStart={startPress}
           onTouchMove={cancelPress}
           onTouchEnd={cancelPress}
@@ -119,8 +119,8 @@ const Message = memo(function Message({ msg, isOwn, senderAvatar = null, gender 
           style={hasBubble ? {
             backgroundColor: bubbleBg,
             color: bubbleText,
-            borderBottomRightRadius: isOwn ? 6 : undefined,
-            borderBottomLeftRadius: !isOwn ? 6 : undefined,
+            borderBottomRightRadius: isOwn ? 5 : undefined,
+            borderBottomLeftRadius: !isOwn ? 5 : undefined,
             border: isTagged ? '1px solid #faa61a' : undefined,
           } : undefined}
         >

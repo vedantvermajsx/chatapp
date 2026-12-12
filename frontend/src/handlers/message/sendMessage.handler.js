@@ -4,7 +4,7 @@ import { updatePrivateChatOptimistically } from '../private/updatePrivateChatOpt
 import { dbService } from '../../services/indexedDB.service.js';
 import { capNewest, withCap } from '../../utils/messageList.js';
 import { createBlobUrl, revokeBlobUrls } from '../../utils/blobUrlManager.js';
-import { toast } from 'sonner';
+import { toast } from '../../lib/toast';
 import { isGenericFile } from '../../utils/media.utils.js';
 import { maskProfanity, addProfanityCount, isProfanityBlocked, getProfanityCount, PROFANITY_LIMIT, PROFANITY_BLOCK_MESSAGE } from '../../utils/profanity.js';
 
