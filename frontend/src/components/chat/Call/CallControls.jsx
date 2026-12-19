@@ -18,7 +18,7 @@ const ControlButton = ({ label, onClick, tone = 'neutral', disabled = false, pre
       title={label}
       aria-label={label}
       aria-pressed={pressed}
-      className={`w-12 h-12 sm:w-14 sm:h-14 rounded-full flex items-center justify-center transition-[color,background-color,border-color,opacity,transform] duration-150 active:scale-95 focus:outline-none focus-visible:ring-2 focus-visible:ring-white/70
+      className={`w-12 h-12 sm:w-14 sm:h-14 rounded-full flex items-center justify-center transition-[color,background-color,border-color,opacity,transform] duration-150 active:scale-[0.98] focus:outline-none focus-visible:ring-2 focus-visible:ring-white/70
         ${disabled ? 'bg-white/5 text-white/30 cursor-not-allowed' : TONES[tone]}`}
     >
       {children}
@@ -106,7 +106,7 @@ const CallControls = ({ isVideo }) => {
             onClick={endCall}
             title="End call"
             aria-label="End call"
-            className="w-12 h-12 sm:w-14 sm:h-14 rounded-full bg-red-500 hover:bg-red-600 active:bg-red-700 active:scale-95 flex items-center justify-center text-white shadow-lg shadow-red-500/30 transition-[color,background-color,border-color,opacity,transform] duration-150 focus:outline-none focus-visible:ring-2 focus-visible:ring-white/70"
+            className="w-12 h-12 sm:w-14 sm:h-14 rounded-full bg-red-500 hover:bg-red-600 active:bg-red-700 active:scale-[0.98] flex items-center justify-center text-white shadow-lg shadow-red-500/30 transition-[color,background-color,border-color,opacity,transform] duration-150 focus:outline-none focus-visible:ring-2 focus-visible:ring-white/70"
           >
             <PhoneOff className={icon} />
           </button>

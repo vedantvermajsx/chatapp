@@ -2,6 +2,20 @@ import { createContext, useContext, useState, useEffect, useMemo, useCallback } 
 import { THEMES } from './THEMES';
 import { getChatBackground, setChatBackground, clearChatBackground, getChatBackgroundSettings, setChatBackgroundSettings } from '../utils/chatBackground';
 
+
+// WCAG contrast helpers: pick black or white, whichever reads better on a fill
+const channel = (v) => (v <= 0.03928 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4);
+const luminance = (hex) => {
+  let h = String(hex || '#000000').replace('#', '');
+  if (h.length === 3) h = [...h].map((c) => c + c).join('');
+  const [r, g, b] = [0, 2, 4].map((i) => channel(parseInt(h.slice(i, i + 2), 16) / 255));
+  return 0.2126 * r + 0.7152 * g + 0.0722 * b;
+};
+export const readableOn = (hex) => {
+  const L = luminance(hex);
+  return (L + 0.05) / 0.05 >= 1.05 / (L + 0.05) ? '#000000' : '#ffffff';
+};
+
 const ThemeContext = createContext();
 
 export const ThemeProvider = ({ children }) => {
@@ -53,7 +67,9 @@ export const ThemeProvider = ({ children }) => {
     const r = document.documentElement.style;
     r.setProperty('--g-bg', theme.background);
     r.setProperty('--g-fg', theme.otherMessageText);
-    r.setProperty('--g-accent', theme.primary || theme.myMessageBubble);
+    const accent = theme.primary || theme.myMessageBubble;
+    r.setProperty('--g-accent', accent);
+    r.setProperty('--g-accent-fg', readableOn(accent));
     r.setProperty('--g-line', theme.isLight ? 'rgba(0,0,0,0.08)' : 'rgba(255,255,255,0.09)');
     r.setProperty('--g-hi', theme.isLight ? 'rgba(255,255,255,0.55)' : 'rgba(255,255,255,0.08)');
     r.setProperty('--g-shadow', theme.isLight ? 'rgba(0,0,0,0.18)' : 'rgba(0,0,0,0.45)');
@@ -67,9 +83,14 @@ export const ThemeProvider = ({ children }) => {
     }
   }, [theme]);
 
+  const themed = useMemo(
+    () => ({ ...theme, onPrimary: readableOn(theme.primary || theme.myMessageBubble) }),
+    [theme]
+  );
+
   const value = useMemo(
-    () => ({ theme, setTheme, THEMES, chatBackground, setChatBackgroundImage, clearChatBackgroundImage, chatBackgroundSettings, updateChatBackgroundSettings }),
-    [theme, chatBackground, setChatBackgroundImage, clearChatBackgroundImage, chatBackgroundSettings, updateChatBackgroundSettings]
+    () => ({ theme: themed, setTheme, THEMES, chatBackground, setChatBackgroundImage, clearChatBackgroundImage, chatBackgroundSettings, updateChatBackgroundSettings }),
+    [themed, chatBackground, setChatBackgroundImage, clearChatBackgroundImage, chatBackgroundSettings, updateChatBackgroundSettings]
   );
 
   return (

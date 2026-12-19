@@ -75,7 +75,7 @@ const TourTooltip = ({ step, index, total, style, cardRef, onNext, onBack, onSki
             <button
               type="button"
               onClick={onNext}
-              className="text-[13px] font-medium px-3.5 py-1.5 rounded-lg transition-[filter] hover:brightness-110"
+              className="text-[13px] font-medium px-3.5 py-1.5 rounded-lg transition-[filter] hover:opacity-90"
               style={{ color: theme.onPrimary, backgroundColor: accent }}
             >
               {isLast ? 'Done' : 'Next'}

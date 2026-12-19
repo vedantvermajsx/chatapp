@@ -58,7 +58,7 @@ const IncomingCallScreen = () => {
               <button
                 onClick={rejectCall}
                 aria-label="Decline call"
-                className="w-[4.5rem] h-[4.5rem] rounded-full bg-[#e5484d] hover:bg-[#d93d42] active:scale-[0.98] flex items-center justify-center text-white transition-[color,background-color,border-color,opacity,transform] duration-150"
+                className="w-[4.5rem] h-[4.5rem] rounded-full bg-[#dc2626] hover:bg-[#c42222] active:scale-[0.98] flex items-center justify-center text-white transition-[color,background-color,border-color,opacity,transform] duration-150"
               >
                 <PhoneOff className="w-6 h-6" />
               </button>
@@ -69,7 +69,7 @@ const IncomingCallScreen = () => {
               <button
                 onClick={acceptCall}
                 aria-label="Accept call"
-                className="w-[4.5rem] h-[4.5rem] rounded-full bg-[#16a34a] hover:bg-[#15913f] active:scale-[0.98] flex items-center justify-center text-white transition-[color,background-color,border-color,opacity,transform] duration-150"
+                className="w-[4.5rem] h-[4.5rem] rounded-full bg-[#15803d] hover:bg-[#136f35] active:scale-[0.98] flex items-center justify-center text-white transition-[color,background-color,border-color,opacity,transform] duration-150"
               >
                 {incomingCall.isVideo ? <Video className="w-6 h-6" /> : <Phone className="w-6 h-6" />}
               </button>

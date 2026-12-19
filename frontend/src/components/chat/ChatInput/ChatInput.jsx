@@ -640,7 +640,7 @@ const ChatInput = memo(forwardRef(({
               type="submit"
               onMouseDown={(e) => e.preventDefault()}
               onTouchStart={(e) => e.preventDefault()}
-              className="pop-in flex items-center justify-center rounded-full transition-[transform,filter] duration-150 active:scale-90 hover:brightness-110 disabled:opacity-50 disabled:cursor-not-allowed flex-shrink-0 w-9 h-9"
+              className="pop-in flex items-center justify-center rounded-full transition-[transform,filter] duration-150 active:scale-90 hover:opacity-90 disabled:opacity-50 disabled:cursor-not-allowed flex-shrink-0 w-9 h-9"
               style={{ backgroundColor: theme.primary || theme.myMessageBubble || '#0095f6' }}
               disabled={disabled}
               aria-label="Send message"

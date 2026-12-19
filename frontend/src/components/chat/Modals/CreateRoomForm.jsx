@@ -185,18 +185,11 @@ const CreateRoomForm = ({
         }}
         onMouseEnter={(e) => {
           if (newRoomName.trim()) {
-            e.currentTarget.style.filter = 'brightness(1.12)';
-            e.currentTarget.style.transform = 'translateY(-1px)';
+            e.currentTarget.style.opacity = '0.92';
           }
         }}
         onMouseLeave={(e) => {
-          e.currentTarget.style.filter = '';
-          e.currentTarget.style.transform = '';
-        }}
-        onMouseDown={(e) => {
-          if (newRoomName.trim()) {
-            e.currentTarget.style.transform = 'translateY(0px)';
-          }
+          e.currentTarget.style.opacity = '';
         }}
       >
         {isPrivate ? 'Create Private Room' : 'Create Room'}

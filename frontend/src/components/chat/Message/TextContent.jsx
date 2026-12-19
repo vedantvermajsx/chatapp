@@ -1,3 +1,4 @@
+import { readableOn } from '../../../contexts/ThemeContext';
 import { parseInvite, MINIGAMES } from '../../../utils/minigames';
 
 const CHESS_INVITE = /^Join the chess game with code: (\d{4})$/;
@@ -30,7 +31,7 @@ function TextContent({ text, textColor, bubbleBg, accent, isOwn = false }) {
             type="button"
             onClick={() => window.dispatchEvent(new CustomEvent('open-chess', { detail: { code } }))}
             className="mt-2 px-3 py-1.5 rounded-lg text-sm font-medium"
-            style={{ backgroundColor: accent || textColor, color: accent ? '#fff' : bubbleBg }}
+            style={{ backgroundColor: accent || textColor, color: accent ? readableOn(accent) : bubbleBg }}
           >
             Join game
           </button>
@@ -53,7 +54,7 @@ function TextContent({ text, textColor, bubbleBg, accent, isOwn = false }) {
             type="button"
             onClick={() => window.dispatchEvent(new CustomEvent('open-minigame', { detail: { game, code } }))}
             className="mt-2 px-3 py-1.5 rounded-lg text-sm font-medium"
-            style={{ backgroundColor: accent || textColor, color: accent ? '#fff' : bubbleBg }}
+            style={{ backgroundColor: accent || textColor, color: accent ? readableOn(accent) : bubbleBg }}
           >
             Join game
           </button>

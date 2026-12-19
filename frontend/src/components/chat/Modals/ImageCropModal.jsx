@@ -292,7 +292,7 @@ const ImageCropModal = ({ file, shape = 'round', title = 'Adjust picture', onCan
 
   const neumorph = isLight ? '0 1px 2px rgba(0,0,0,0.08)' : '0 1px 2px rgba(0,0,0,0.35)'; // flat, subtle
   const iconButton =
-    'flex h-10 w-10 items-center justify-center rounded-full transition-[color,background-color,border-color,opacity,transform] hover:brightness-110 active:scale-95 disabled:opacity-50';
+    'flex h-10 w-10 items-center justify-center rounded-full transition-[color,background-color,border-color,opacity,transform] hover:opacity-90 active:scale-[0.98] disabled:opacity-50';
   const iconButtonStyle = { backgroundColor: theme.background, boxShadow: neumorph, color: theme.otherUsernameColor };
   const labelStyle = { color: theme.otherUsernameColor };
 

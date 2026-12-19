@@ -37,7 +37,7 @@ export default function AttachMenu({ theme, disabled, onPick }) {
         onClick={() => setOpen((v) => !v)}
         onMouseDown={(e) => e.preventDefault()}
         onTouchStart={(e) => e.preventDefault()}
-        className="flex items-center justify-center rounded-full transition-transform duration-200 cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed active:scale-95"
+        className="flex items-center justify-center rounded-full transition-transform duration-200 cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed active:scale-[0.98]"
         aria-haspopup="menu"
         aria-expanded={open}
         aria-label="Attach"

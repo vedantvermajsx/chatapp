@@ -577,7 +577,7 @@ const ChatArea = memo(function ChatArea({
                 setNewMsgCount(0);
               }
             }}
-            className="pop-in absolute bottom-4 left-1/2 -translate-x-1/2 z-20 flex items-center gap-2 px-4 py-2 rounded-full text-sm font-medium transition-transform active:scale-95"
+            className="pop-in absolute bottom-4 left-1/2 -translate-x-1/2 z-20 flex items-center gap-2 px-4 py-2 rounded-full text-sm font-medium transition-transform active:scale-[0.98]"
             style={{
               backgroundColor: `color-mix(in srgb, ${theme.primary || '#6366f1'} 86%, transparent)`,
               color: theme.onPrimary,

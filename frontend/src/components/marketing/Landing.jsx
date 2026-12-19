@@ -61,7 +61,7 @@ function ChatPreview() {
                 <div className="truncate text-[12px] font-medium">{r.n}</div>
                 <div className="mk-muted truncate text-[11px]">{r.m}</div>
               </div>
-              {r.t && <span className="rounded-full px-1.5 text-[10px] font-medium" style={{ background: 'var(--g-accent)', color: '#fff' }}>{r.t}</span>}
+              {r.t && <span className="rounded-full px-1.5 text-[10px] font-medium" style={{ background: 'var(--g-accent)', color: 'var(--g-accent-fg)' }}>{r.t}</span>}
             </div>
           ))}
         </div>
@@ -69,7 +69,7 @@ function ChatPreview() {
           <div className="bubble-gloss max-w-[78%] rounded-[18px] rounded-bl-[5px] px-3 py-2 text-[12px]" style={{ background: 'color-mix(in srgb, var(--g-fg) 10%, var(--g-bg))' }}>
             Mockups are up, thoughts?
           </div>
-          <div className="bubble-gloss ml-auto max-w-[78%] rounded-[18px] rounded-br-[5px] px-3 py-2 text-[12px] text-white" style={{ background: 'var(--g-accent)' }}>
+          <div className="bubble-gloss ml-auto max-w-[78%] rounded-[18px] rounded-br-[5px] px-3 py-2 text-[12px]" style={{ background: 'var(--g-accent)', color: 'var(--g-accent-fg)' }}>
             Looks good, shipping it today
           </div>
           <div className="glass-input mt-1 flex items-center rounded-full px-3 py-2 text-[12px]">

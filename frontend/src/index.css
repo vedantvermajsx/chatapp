@@ -445,10 +445,15 @@ body {
   /* Small controls */
   .glass-lite {
     --glass-blur: 14px;
+    color: var(--g-fg);
     background-color: color-mix(in srgb, var(--g-fg) 7%, var(--g-bg));
     box-shadow:
       inset 0 1px 0 var(--glass-rim),
       inset 0 0 0 1px var(--glass-rim-soft);
+  }
+
+  .glass-lite:hover {
+    background-color: color-mix(in srgb, var(--g-fg) 11%, var(--g-bg));
   }
 
   /* Chat list column */
@@ -597,15 +602,15 @@ input::-webkit-credentials-auto-fill-button {
   display: none !important;
 }
 
-/* ── Auth pages: dark neon-edge theme (login / register / guest) ──────── */
+/* ── Auth pages: dark theme (login / register / guest) ──────── */
 @media (prefers-color-scheme: dark) {
   .auth-shell {
     --background: 220 8% 13%;
     --foreground: 210 20% 95%;
     --card: 220 7% 16%;
     --card-foreground: 210 20% 95%;
-    --primary: 187 85% 55%;
-    --primary-foreground: 200 50% 8%;
+    --primary: 153 48% 53%;
+    --primary-foreground: 140 40% 7%;
     --secondary: 220 6% 30%;
     --secondary-foreground: 210 20% 95%;
     --muted: 220 6% 24%;
@@ -614,7 +619,7 @@ input::-webkit-credentials-auto-fill-button {
     --accent-foreground: 210 20% 95%;
     --border: 220 6% 26%;
     --input: 220 6% 30%;
-    --ring: 187 85% 55%;
+    --ring: 153 48% 53%;
     background: hsl(var(--background));
     color: hsl(var(--foreground));
   }
@@ -649,7 +654,7 @@ input::-webkit-credentials-auto-fill-button {
 
   .auth-shell input:not([type="checkbox"]):focus {
     background-color: hsl(220 6% 33%);
-    border-color: rgba(34, 211, 238, 0.6);
+    border-color: rgba(76, 195, 138, 0.6);
     box-shadow: none;
   }
 
@@ -662,21 +667,27 @@ input::-webkit-credentials-auto-fill-button {
   .auth-shell button[type="submit"],
   .auth-shell .bg-primary {
     border-radius: 999px;
-    background: #22d3ee;
-    color: #0b2530;
-    box-shadow: 0 4px 14px -6px rgba(34, 211, 238, 0.45);
+    background: #4cc38a;
+    color: #0b1a10;
+    box-shadow: none;
+    transition: background-color 0.15s var(--ease-out);
   }
 
   .auth-shell .border.border-border.bg-card {
     /* outline (guest) button */
     border-radius: 999px;
-    border-color: rgba(34, 211, 238, 0.45);
+    border-color: rgba(76, 195, 138, 0.45);
     background: transparent;
-    color: #22d3ee;
+    color: #4cc38a;
   }
 
   .auth-shell .border.border-border.bg-card:hover {
-    background: rgba(34, 211, 238, 0.08);
+    background: rgba(76, 195, 138, 0.1);
+  }
+
+  .auth-shell button[type="submit"]:hover:not(:disabled),
+  .auth-shell .bg-primary:hover:not(:disabled) {
+    background: #43b57f;
   }
 
   /* Tabs */
@@ -698,7 +709,10 @@ input::-webkit-credentials-auto-fill-button {
   /* Links / accents in pink, status colours readable on dark */
   .auth-shell a:not([class*="bg-"]),
   .auth-shell .text-primary {
-    color: #f472b6;
+    color: #4cc38a;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+    text-decoration-color: rgba(76, 195, 138, 0.4);
   }
 
   .auth-shell .text-red-500,
@@ -758,13 +772,12 @@ input::-webkit-credentials-auto-fill-button {
   font-weight: 600;
   line-height: 1.2;
   transition:
-    transform 0.15s ease,
-    filter 0.15s ease,
-    background-color 0.15s ease;
+    transform 0.15s var(--ease-out),
+    background-color 0.15s var(--ease-out);
 }
 
 .mk-btn:active {
-  transform: scale(0.98);
+  transform: scale(0.99);
 }
 
 .mk-btn-lg {
@@ -774,15 +787,16 @@ input::-webkit-credentials-auto-fill-button {
 
 .mk-btn-primary {
   background: var(--g-accent);
-  color: #fff;
+  color: var(--g-accent-fg, #fff);
   box-shadow: none;
 }
 
 .mk-btn-primary:hover {
-  filter: brightness(1.08);
+  background: color-mix(in srgb, var(--g-accent) 90%, var(--g-fg));
 }
 
 .mk-btn-glass {
+  color: var(--g-fg);
   background: color-mix(in srgb, var(--g-fg) 7%, var(--g-bg));
   box-shadow:
     inset 0 1px 0 var(--glass-rim),
@@ -790,7 +804,7 @@ input::-webkit-credentials-auto-fill-button {
 }
 
 .mk-btn-glass:hover {
-  background: color-mix(in srgb, var(--g-fg) 13%, transparent);
+  background: color-mix(in srgb, var(--g-fg) 11%, var(--g-bg));
 }
 
 .mk-icon-btn {
