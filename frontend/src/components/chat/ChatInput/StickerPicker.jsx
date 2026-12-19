@@ -228,7 +228,7 @@ const StickerPicker = memo(({ onStickerSelect, pickerRef, onClose }) => {
       }}
     >
       <div className="flex items-center justify-between px-3 py-2 border-b sm:hidden" style={{ borderColor: border }}>
-        <span className="text-xs font-semibold" style={{ color: theme.otherMessageText }}>
+        <span className="text-xs font-medium" style={{ color: theme.otherMessageText }}>
           {isRecent ? 'Recent' : activeTab === 'gifs' ? 'GIFs' : 'Stickers'}
         </span>
         <button type="button" onClick={onClose} className="p-1 rounded-full">
@@ -239,7 +239,7 @@ const StickerPicker = memo(({ onStickerSelect, pickerRef, onClose }) => {
 
       { }
       <div className="px-3 pb-1 flex-shrink-0 flex items-center justify-between">
-        <span className="text-[10px] font-semibold uppercase tracking-wide" style={{ color: subText }}>
+        <span className="text-[10px] font-medium" style={{ color: subText }}>
           {isRecent
             ? `Recent · ${recents.length}/${MAX_RECENT}`
             : mode === 'trending' ? 'Trending' : `Results for "${searchQuery}"`}
@@ -249,7 +249,7 @@ const StickerPicker = memo(({ onStickerSelect, pickerRef, onClose }) => {
             type="button"
             onMouseDown={(e) => e.preventDefault()}
             onClick={handleClearRecent}
-            className="text-[10px] font-semibold hover:opacity-70 transition"
+            className="text-[10px] font-medium hover:opacity-70 transition"
             style={{ color: subText }}
           >
             Clear
@@ -316,7 +316,7 @@ const StickerPicker = memo(({ onStickerSelect, pickerRef, onClose }) => {
             type="button"
             onMouseDown={(e) => e.preventDefault()}
             onClick={() => setActiveTab(tab.id)}
-            className="flex-1 py-2.5 text-xs font-semibold transition-colors"
+            className="flex-1 py-2.5 text-xs font-medium transition-[color,background-color,border-color,opacity,transform]"
             style={{
               color: activeTab === tab.id ? accent : subText,
               borderBottom: activeTab === tab.id ? `2px solid ${accent}` : '2px solid transparent',

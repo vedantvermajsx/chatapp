@@ -74,7 +74,7 @@ export const ImageZoomModal = ({
         ref={closeRef}
         onClick={onClose}
         aria-label="Close media preview"
-        className="absolute top-3 right-3 z-10 rounded-full bg-black/50 p-1.5 text-white/90 backdrop-blur-sm transition-colors hover:bg-black/70 hover:text-white"
+        className="absolute top-3 right-3 z-10 rounded-full bg-black/50 p-1.5 text-white/90 transition-[color,background-color,border-color,opacity,transform] hover:bg-black/70 hover:text-white"
       >
         <X className="h-5 w-5" />
       </button>
@@ -86,14 +86,14 @@ export const ImageZoomModal = ({
           src={displayUrl}
           qualities={media?.qualities}
           autoFocus
-          wrapperClassName="max-h-[85vh] max-w-[90vw] shadow-2xl"
+          wrapperClassName="max-h-[85vh] max-w-[90vw] shadow-lg"
           className="max-h-[85vh] max-w-[90vw]"
         />
       ) : (
         <img
           src={displayUrl}
           alt="Zoomed"
-          className="max-h-[92vh] max-w-[98vw] rounded-xl object-contain shadow-2xl"
+          className="max-h-[92vh] max-w-[98vw] rounded-xl object-contain shadow-lg"
         />
       )}
 
@@ -103,7 +103,7 @@ export const ImageZoomModal = ({
             <button
               key={label}
               onClick={() => handleDownload(url, label.toLowerCase())}
-              className="flex items-center gap-1.5 rounded-full bg-black/55 px-3 py-1.5 text-xs font-medium text-white/90 backdrop-blur-sm transition-colors hover:bg-black/75 hover:text-white"
+              className="flex items-center gap-1.5 rounded-full bg-black/55 px-3 py-1.5 text-xs font-medium text-white/90 transition-[color,background-color,border-color,opacity,transform] hover:bg-black/75 hover:text-white"
             >
               <Download className="h-3.5 w-3.5" />
               {label}
@@ -112,7 +112,7 @@ export const ImageZoomModal = ({
         ) : (
           <button
             onClick={() => handleDownload(imageUrl, "original")}
-            className="flex items-center gap-1.5 rounded-full bg-black/55 px-3 py-1.5 text-xs font-medium text-white/90 backdrop-blur-sm transition-colors hover:bg-black/75 hover:text-white"
+            className="flex items-center gap-1.5 rounded-full bg-black/55 px-3 py-1.5 text-xs font-medium text-white/90 transition-[color,background-color,border-color,opacity,transform] hover:bg-black/75 hover:text-white"
           >
             <Download className="h-3.5 w-3.5" />
             Download

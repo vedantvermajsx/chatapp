@@ -33,7 +33,7 @@ export default function UserDetailModal({ userId, onClose, onBlock }) {
         onClick={(e) => e.stopPropagation()}
       >
         <div className="flex items-center justify-between">
-          <h3 className="text-base font-semibold" style={{ color: theme.otherMessageText }}>User details</h3>
+          <h3 className="text-base font-medium" style={{ color: theme.otherMessageText }}>User details</h3>
           <button onClick={onClose} className="p-1 rounded-full" style={{ color: theme.muted }}>
             <X className="w-5 h-5" />
           </button>
@@ -48,7 +48,7 @@ export default function UserDetailModal({ userId, onClose, onBlock }) {
             <div className="flex items-center gap-3">
               <Avatar url={u.avatar} name={u.username} gender={u.gender} size={12} isOnline={u.isOnline} />
               <div className="min-w-0">
-                <p className="font-semibold truncate" style={{ color: theme.otherMessageText }}>{u.username}</p>
+                <p className="font-medium truncate" style={{ color: theme.otherMessageText }}>{u.username}</p>
                 <p className="text-xs truncate" style={{ color: theme.muted }}>
                   {s.type === 'guest' ? 'Guest session' : u.email}
                 </p>
@@ -68,7 +68,7 @@ export default function UserDetailModal({ userId, onClose, onBlock }) {
               ].map(([label, value]) => (
                 <div key={label} className="rounded-xl p-3" style={{ backgroundColor: theme.background }}>
                   <p className="text-[11px]" style={{ color: theme.muted }}>{label}</p>
-                  <p className="text-sm font-semibold truncate" style={{ color: theme.otherMessageText }}>{value}</p>
+                  <p className="text-sm font-medium truncate" style={{ color: theme.otherMessageText }}>{value}</p>
                 </div>
               ))}
             </div>

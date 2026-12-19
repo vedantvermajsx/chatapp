@@ -67,7 +67,7 @@ export default function ReportsPanel({ accent }) {
               style={{ backgroundColor: theme.background }}
             >
               <div className="flex items-center justify-between gap-2">
-                <span className="flex items-center gap-1.5 text-sm font-semibold min-w-0" style={{ color: theme.otherMessageText }}>
+                <span className="flex items-center gap-1.5 text-sm font-medium min-w-0" style={{ color: theme.otherMessageText }}>
                   <User className="w-3.5 h-3.5 flex-shrink-0" style={{ color: theme.muted }} />
                   <span className="truncate">{r.reportedUsername || r.reportedUserId}</span>
                 </span>

@@ -146,8 +146,8 @@ function RegisterForm({ setCurrForm }) {
               required
               className={cn(
                 'appearance-none flex h-11 w-full rounded-xl border border-input bg-secondary/50 pl-3.5 pr-9 py-2.5 text-[14px] font-sans text-foreground',
-                'transition-all duration-150 outline-none ring-0',
-                'focus:bg-background focus:border-foreground/30 focus:shadow-[0_0_0_3px_rgba(0,0,0,0.07)]',
+                'transition-[color,background-color,border-color,opacity,transform] duration-150 outline-none ring-0',
+                'focus:bg-background focus:border-foreground/30 focus-visible:ring-1 focus-visible:ring-foreground/20',
                 'disabled:cursor-not-allowed disabled:opacity-50'
               )}
             >
@@ -182,7 +182,7 @@ function RegisterForm({ setCurrForm }) {
               onClick={() => setShowPassword((v) => !v)}
               tabIndex={-1}
               aria-label={showPassword ? 'Hide password' : 'Show password'}
-              className="absolute right-0 top-0 h-full px-3.5 flex items-center text-muted-foreground hover:text-foreground transition-colors"
+              className="absolute right-0 top-0 h-full px-3.5 flex items-center text-muted-foreground hover:text-foreground transition-[color,background-color,border-color,opacity,transform]"
             >
               {showPassword ? (
                 <EyeOff className="w-[15px] h-[15px]" />
@@ -212,7 +212,7 @@ function RegisterForm({ setCurrForm }) {
               to="/terms"
               target="_blank"
               rel="noopener noreferrer"
-              className="font-semibold text-foreground hover:underline underline-offset-2"
+              className="font-medium text-foreground hover:underline underline-offset-2"
             >
               Terms and Conditions
             </Link>
@@ -226,7 +226,7 @@ function RegisterForm({ setCurrForm }) {
 
       <div className="relative flex items-center gap-3 my-5">
         <div className="flex-1 h-px bg-border" />
-        <span className="text-[11px] text-muted-foreground uppercase tracking-widest font-sans select-none">or</span>
+        <span className="text-[11px] text-muted-foreground font-sans select-none">or</span>
         <div className="flex-1 h-px bg-border" />
       </div>
 

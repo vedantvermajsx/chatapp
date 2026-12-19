@@ -45,7 +45,7 @@ export default function ModerateReportModal({ report, onClose, onDone }) {
         onClick={(e) => e.stopPropagation()}
       >
         <div className="flex items-center justify-between">
-          <h3 className="text-base font-semibold" style={{ color: theme.otherMessageText }}>Moderate report</h3>
+          <h3 className="text-base font-medium" style={{ color: theme.otherMessageText }}>Moderate report</h3>
           <button onClick={onClose} className="p-1 rounded-full" style={{ color: theme.muted }}>
             <X className="w-5 h-5" />
           </button>
@@ -54,19 +54,19 @@ export default function ModerateReportModal({ report, onClose, onDone }) {
         <div className="grid grid-cols-2 gap-3">
           <div className="rounded-xl p-3" style={{ backgroundColor: theme.background }}>
             <p className="text-[11px]" style={{ color: theme.muted }}>Reported user</p>
-            <p className="text-sm font-semibold truncate" style={{ color: theme.otherMessageText }}>{report.reportedUsername || report.reportedUserId}</p>
+            <p className="text-sm font-medium truncate" style={{ color: theme.otherMessageText }}>{report.reportedUsername || report.reportedUserId}</p>
           </div>
           <div className="rounded-xl p-3" style={{ backgroundColor: theme.background }}>
             <p className="text-[11px]" style={{ color: theme.muted }}>Reported by</p>
-            <p className="text-sm font-semibold truncate" style={{ color: theme.otherMessageText }}>{report.reporterUsername || report.reporterId}</p>
+            <p className="text-sm font-medium truncate" style={{ color: theme.otherMessageText }}>{report.reporterUsername || report.reporterId}</p>
           </div>
           <div className="rounded-xl p-3" style={{ backgroundColor: theme.background }}>
             <p className="text-[11px]" style={{ color: theme.muted }}>Reason</p>
-            <p className="text-sm font-semibold capitalize" style={{ color: theme.otherMessageText }}>{report.reason}</p>
+            <p className="text-sm font-medium capitalize" style={{ color: theme.otherMessageText }}>{report.reason}</p>
           </div>
           <div className="rounded-xl p-3" style={{ backgroundColor: theme.background }}>
             <p className="text-[11px]" style={{ color: theme.muted }}>Reported</p>
-            <p className="text-sm font-semibold" style={{ color: theme.otherMessageText }}>{timeAgo(report.createdAt)}</p>
+            <p className="text-sm font-medium" style={{ color: theme.otherMessageText }}>{timeAgo(report.createdAt)}</p>
           </div>
         </div>
 
@@ -91,7 +91,7 @@ export default function ModerateReportModal({ report, onClose, onDone }) {
         ) : (
           <>
             <div className="flex flex-col gap-2">
-              <p className="text-[11px] font-semibold uppercase tracking-wide" style={{ color: theme.muted }}>Block duration (disables messaging + calls)</p>
+              <p className="text-[11px] font-medium" style={{ color: theme.muted }}>Block duration (disables messaging + calls)</p>
               <div className="flex flex-wrap gap-2">
                 {BAN_PRESETS.map((p) => (
                   <button

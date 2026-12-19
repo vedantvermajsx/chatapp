@@ -105,7 +105,7 @@ const Message = memo(function Message({ msg, isOwn, senderAvatar = null, gender 
 
       <div className={`flex flex-col min-w-0 ${hasMedia ? 'max-w-[96%] md:max-w-[78%]' : 'max-w-[80%] md:max-w-[65%]'} ${isOwn ? 'items-end' : 'items-start'}`}>
         {showName && (
-          <span className="font-semibold text-[12px] truncate max-w-full mb-0.5 px-1" style={{ color: theme.otherUsernameColor }}>
+          <span className="font-medium text-[12px] truncate max-w-full mb-0.5 px-1" style={{ color: theme.otherUsernameColor }}>
             {msg?.username?.length > 20 ? `${msg.username.substring(0, 20)}…` : msg?.username}
           </span>
         )}
@@ -133,7 +133,7 @@ const Message = memo(function Message({ msg, isOwn, senderAvatar = null, gender 
               aria-label={`Replying to ${replyTo.username || 'unknown user'}. Jump to message`}
             >
               <CornerUpRight className="w-3.5 h-3.5 flex-shrink-0" style={{ color: muted }} aria-hidden="true" />
-              <span className="font-semibold flex-shrink-0">@{replyTo.username || 'Unknown'}</span>
+              <span className="font-medium flex-shrink-0">@{replyTo.username || 'Unknown'}</span>
               <span className="truncate" style={{ color: muted }}>{replyMediaLabel || replyTo.text || 'Message'}</span>
             </button>
           )}

@@ -20,7 +20,7 @@ const SidebarHeader = ({ showMobileClose, onCloseSidebar, onSyncAll, syncingAll 
           <img src="/icon.png" alt="GatherUp" className="w-7 h-7 object-contain bg-transparent" />
         </div>
         <span
-          className="text-[16px] font-semibold tracking-tight truncate leading-tight"
+          className="text-[16px] font-medium tracking-tight truncate leading-tight"
           style={{ color: theme.isLight ? '#060607' : '#f2f3f5' }}
         >
           GatherUp
@@ -34,7 +34,7 @@ const SidebarHeader = ({ showMobileClose, onCloseSidebar, onSyncAll, syncingAll 
           disabled={syncingAll}
           title="Sync all chats"
           aria-label="Sync all chats"
-          className="p-1.5 rounded-md transition-colors flex items-center justify-center disabled:opacity-60"
+          className="p-1.5 rounded-md transition-[color,background-color,border-color,opacity,transform] flex items-center justify-center disabled:opacity-60"
           style={{ color: theme.isLight ? '#4e5058' : '#b5bac1' }}
           onMouseEnter={(e) => {
             e.currentTarget.style.backgroundColor = theme.isLight
@@ -52,7 +52,7 @@ const SidebarHeader = ({ showMobileClose, onCloseSidebar, onSyncAll, syncingAll 
       {showMobileClose && (
         <button
           onClick={onCloseSidebar}
-          className="p-1.5 rounded-md transition-colors flex-shrink-0 flex items-center justify-center"
+          className="p-1.5 rounded-md transition-[color,background-color,border-color,opacity,transform] flex-shrink-0 flex items-center justify-center"
           style={{ color: theme.isLight ? '#4e5058' : '#b5bac1' }}
           onMouseEnter={(e) => {
             e.currentTarget.style.backgroundColor = theme.isLight

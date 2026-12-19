@@ -73,7 +73,7 @@ export default function ReportMessageModal({ message, roomId = null, onClose }) 
         <div className="flex items-center justify-between">
           <div className="flex items-center gap-2">
             <Flag className="w-4 h-4" style={{ color: '#ef4444' }} />
-            <h3 className="text-base font-semibold" style={{ color: theme.otherMessageText }}>Report message</h3>
+            <h3 className="text-base font-medium" style={{ color: theme.otherMessageText }}>Report message</h3>
           </div>
           <button ref={closeRef} onClick={onClose} aria-label="Close report dialog" className="p-1 rounded-full" style={{ color: theme.muted }}>
             <X className="w-5 h-5" />

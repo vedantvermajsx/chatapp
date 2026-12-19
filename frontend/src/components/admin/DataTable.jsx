@@ -8,7 +8,7 @@ import { timeAgo } from '../../utils/timeAgo';
 export default function DataTable({ kind, rows, onRowClick, onBlockClick }) {
   const { theme } = useTheme();
   const cell = { padding: '8px 10px', fontSize: 13, color: theme.otherMessageText, whiteSpace: 'nowrap' };
-  const head = { padding: '8px 10px', fontSize: 11, fontWeight: 600, color: theme.muted, textAlign: 'left', textTransform: 'uppercase', letterSpacing: 0.4 };
+  const head = { padding: '8px 10px', fontSize: 11, fontWeight: 600, color: theme.muted, textAlign: 'left', letterSpacing: 0 };
 
   if (!rows?.length) {
     return <p className="py-8 text-center text-sm" style={{ color: theme.muted }}>No results</p>;
@@ -83,7 +83,7 @@ export default function DataTable({ kind, rows, onRowClick, onBlockClick }) {
                     {kind === 'users' && (
                       <td style={cell}>
                         {r.role === 'admin'
-                          ? <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[11px] font-semibold" style={{ backgroundColor: 'rgba(234,179,8,0.15)', color: '#eab308' }}><Crown className="w-3 h-3" />Admin</span>
+                          ? <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[11px] font-medium" style={{ backgroundColor: 'rgba(234,179,8,0.15)', color: '#eab308' }}><Crown className="w-3 h-3" />Admin</span>
                           : <span style={{ color: theme.muted }}>user</span>}
                       </td>
                     )}

@@ -218,7 +218,7 @@ const AudioPlayer = memo(function AudioPlayer({ src, isOwn, theme }) {
             </div>
 
             <div
-                className="flex-shrink-0 text-[10px] font-mono font-semibold tabular-nums -ml-1"
+                className="flex-shrink-0 text-[10px] font-mono font-medium tabular-nums -ml-1"
                 style={{ color: timeColor, minWidth: 36, textAlign: 'right' }}
             >
                 <span ref={timeDisplayRef}>{formatTime(duration)}</span>

@@ -84,7 +84,7 @@ function LoginForm({ setCurrForm }) {
               onClick={() => setShowPassword((v) => !v)}
               tabIndex={-1}
               aria-label={showPassword ? 'Hide password' : 'Show password'}
-              className="absolute right-0 top-0 h-full px-3.5 flex items-center text-muted-foreground hover:text-foreground transition-colors"
+              className="absolute right-0 top-0 h-full px-3.5 flex items-center text-muted-foreground hover:text-foreground transition-[color,background-color,border-color,opacity,transform]"
             >
               {showPassword ? (
                 <EyeOff className="w-[15px] h-[15px]" />
@@ -102,7 +102,7 @@ function LoginForm({ setCurrForm }) {
 
       <div className="relative flex items-center gap-3 my-5">
         <div className="flex-1 h-px bg-border" />
-        <span className="text-[11px] text-muted-foreground uppercase tracking-widest font-sans select-none">or</span>
+        <span className="text-[11px] text-muted-foreground font-sans select-none">or</span>
         <div className="flex-1 h-px bg-border" />
       </div>
 

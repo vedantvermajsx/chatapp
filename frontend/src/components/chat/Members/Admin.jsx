@@ -28,7 +28,7 @@ function Admin({
 
             <div className="flex-1 min-w-0">
                 <p
-                    className="font-semibold truncate"
+                    className="font-medium truncate"
                     style={{ color: theme.otherMessageText }}
                 >
                     {admin.username}
@@ -46,7 +46,7 @@ function Admin({
             {admin.id !== currentUserId && (
                 <button
                     onClick={() => onStartPrivateChat({ ...admin, id: admin.id || admin._id })}
-                    className="p-2 rounded-full transition-all"
+                    className="p-2 rounded-full transition-[color,background-color,border-color,opacity,transform]"
                     style={{
                         backgroundColor: theme.isLight ? 'rgba(22, 163, 74, 0.15)' : 'rgba(96, 165, 250, 0.15)'
                     }}

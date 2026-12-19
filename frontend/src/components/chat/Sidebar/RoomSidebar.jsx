@@ -217,7 +217,7 @@ function RoomSidebar({
             type="button"
             onMouseDown={(e) => e.preventDefault()}
             onClick={() => setActiveTab(tab)}
-            className="relative flex-1 py-1.5 px-2 rounded-md text-[15px] font-semibold transition-colors leading-tight"
+            className="relative flex-1 py-1.5 px-2 rounded-md text-[15px] font-medium transition-[color,background-color,border-color,opacity,transform] leading-tight"
             style={{
               color: isActive
                 ? (theme.isLight ? '#060607' : '#f2f3f5')
@@ -243,7 +243,7 @@ function RoomSidebar({
               {tab}
               {badge > 0 && (
                 <span
-                  className="flex-shrink-0 min-w-[18px] h-[18px] px-1.5 rounded-full flex items-center justify-center text-[11px] font-bold"
+                  className="flex-shrink-0 min-w-[18px] h-[18px] px-1.5 rounded-full flex items-center justify-center text-[11px] font-medium"
                   style={{ backgroundColor: '#f23f43', color: '#ffffff' }}
                 >
                   {badge > 99 ? '99+' : badge}
@@ -295,7 +295,7 @@ function RoomSidebar({
 
   const renderUserSearch = () => (
     <div>
-      <div className="flex items-center gap-2 font-bold text-xs md:text-sm mb-3 px-2" style={{ color: theme.otherUsernameColor }}>
+      <div className="flex items-center gap-2 font-medium text-xs md:text-sm mb-3 px-2" style={{ color: theme.otherUsernameColor }}>
         <UsersIcon className="w-3 h-3 md:w-4 md:h-4" /> People
       </div>
       <div className="space-y-2 md:space-y-3">
@@ -371,7 +371,7 @@ function RoomSidebar({
           {user.role !== 'guest' && (<>
           <button
             onClick={() => setShowCreateForm(f => !f)}
-            className="w-full mt-2 py-1.5 px-2 rounded-md flex items-center gap-2 transition-colors"
+            className="w-full mt-2 py-1.5 px-2 rounded-md flex items-center gap-2 transition-[color,background-color,border-color,opacity,transform]"
             style={{
               backgroundColor: 'transparent',
               color: theme.isLight ? '#4e5058' : '#949ba4',
@@ -393,7 +393,7 @@ function RoomSidebar({
             >
               <Plus className="w-3 h-3" style={{ color: theme.onPrimary || '#ffffff' }} strokeWidth={2.5} />
             </div>
-            <span className="text-[15px] font-semibold leading-tight">
+            <span className="text-[15px] font-medium leading-tight">
               Create Room
             </span>
             {showCreateForm

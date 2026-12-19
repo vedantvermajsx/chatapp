@@ -16,7 +16,7 @@ function Platform({ icon: Icon, name, blurb, action, steps, delay = 0 }) {
   return (
     <motion.section {...fade} transition={{ ...fade.transition, delay }} className="mk-card flex flex-col" aria-label={name}>
       <div className="mk-icon mb-4"><Icon className="h-5 w-5" /></div>
-      <h2 className="text-[17px] font-semibold">{name}</h2>
+      <h2 className="text-[17px] font-medium">{name}</h2>
       <p className="mk-muted mt-1 text-[14px] leading-relaxed">{blurb}</p>
       <div className="mt-5">{action}</div>
       {steps && (
@@ -41,8 +41,8 @@ export default function DownloadsPage() {
     <MarketingShell>
       <div className="mx-auto max-w-6xl px-4 pb-20 pt-12 sm:px-6 sm:pt-16">
         <motion.div {...fade} className="mx-auto mb-12 max-w-2xl text-center">
-          <p className="mb-2 text-[12px] font-semibold uppercase tracking-[0.14em]" style={{ color: 'var(--g-accent)' }}>Downloads</p>
-          <h1 className="font-display text-[34px] font-bold leading-tight tracking-tight sm:text-[44px]">Get {APP_NAME} everywhere</h1>
+          <p className="mb-2 text-[12px] font-medium" style={{ color: 'var(--g-accent)' }}>Downloads</p>
+          <h1 className="font-display text-[34px] font-medium leading-tight tracking-tight sm:text-[44px]">Get {APP_NAME} everywhere</h1>
           <p className="mk-muted mt-3 text-[16px]">Use it in your browser, or install it for notifications and a native feel.</p>
         </motion.div>
 

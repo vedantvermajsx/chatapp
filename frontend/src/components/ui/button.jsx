@@ -5,7 +5,7 @@ import { cn } from '../../lib/utils';
 import Loader from '../common/Loader';
 
 const buttonVariants = cva(
-  "relative inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-xl text-[14px] font-semibold font-sans outline-none disabled:pointer-events-none disabled:opacity-50 aria-[busy=true]:disabled:opacity-100 transition-[transform,filter,background-color,box-shadow] duration-200 ease-[cubic-bezier(0.16,1,0.3,1)] active:duration-100 active:ease-[cubic-bezier(0.4,0,1,1)] active:scale-[0.96] focus-visible:ring-4 focus-visible:ring-primary/15",
+  "relative inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-xl text-[14px] font-medium font-sans outline-none disabled:pointer-events-none disabled:opacity-50 aria-[busy=true]:disabled:opacity-100 transition-[transform,filter,background-color,box-shadow] duration-200 ease-[cubic-bezier(0.16,1,0.3,1)] active:duration-100 active:ease-[cubic-bezier(0.4,0,1,1)] active:scale-[0.96] focus-visible:ring-4 focus-visible:ring-primary/15",
   {
     variants: {
       variant: {

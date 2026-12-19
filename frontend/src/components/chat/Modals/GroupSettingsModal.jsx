@@ -92,8 +92,8 @@ const GroupSettingsModal = ({ room, onClose, onUpdateSuccess }) => {
 
       <div role="dialog" aria-modal="true" className="glass-strong pop-in relative rounded-2xl w-full max-w-md overflow-hidden flex flex-col max-h-[90vh]">
         <div className="p-6 border-b flex items-center justify-between" style={{ borderColor: isLight ? '#cbd5e0' : '#4a5568' }}>
-          <h2 className="text-xl font-bold" style={{ color: theme.otherMessageText }}>Group Settings</h2>
-          <button onClick={onClose} className="p-2 rounded-full transition-all" style={{
+          <h2 className="text-xl font-medium" style={{ color: theme.otherMessageText }}>Group Settings</h2>
+          <button onClick={onClose} className="p-2 rounded-full transition-[color,background-color,border-color,opacity,transform]" style={{
             backgroundColor: theme.background,
             boxShadow: isLight ? '0 1px 2px rgba(0,0,0,0.06)' : '0 1px 2px rgba(0,0,0,0.28)'
           }}>
@@ -112,7 +112,7 @@ const GroupSettingsModal = ({ room, onClose, onUpdateSuccess }) => {
                   type="button"
                   onClick={() => fileInputRef.current?.click()}
                   disabled={isUploading}
-                  className="absolute bottom-0 right-0 p-2 rounded-full transition-all border"
+                  className="absolute bottom-0 right-0 p-2 rounded-full transition-[color,background-color,border-color,opacity,transform] border"
                   style={{
                     backgroundColor: theme.background,
                     boxShadow: isLight ? '0 1px 2px rgba(0,0,0,0.06)' : '0 1px 2px rgba(0,0,0,0.28)',
@@ -136,12 +136,12 @@ const GroupSettingsModal = ({ room, onClose, onUpdateSuccess }) => {
             </div>
 
             <div>
-              <label className="block text-sm font-bold mb-2" style={{ color: theme.otherUsernameColor }}>Group Name</label>
+              <label className="block text-sm font-medium mb-2" style={{ color: theme.otherUsernameColor }}>Group Name</label>
               <input
                 type="text"
                 value={groupName}
                 onChange={(e) => setGroupName(e.target.value)}
-                className="w-full px-4 py-3 border-none rounded-xl transition-all"
+                className="w-full px-4 py-3 border-none rounded-xl transition-[color,background-color,border-color,opacity,transform]"
                 style={{
                   backgroundColor: theme.background,
                   color: theme.otherMessageText,
@@ -152,12 +152,12 @@ const GroupSettingsModal = ({ room, onClose, onUpdateSuccess }) => {
             </div>
 
             <div>
-              <label className="block text-sm font-bold mb-2" style={{ color: theme.otherUsernameColor }}>Description</label>
+              <label className="block text-sm font-medium mb-2" style={{ color: theme.otherUsernameColor }}>Description</label>
               <textarea
                 value={groupDescription}
                 onChange={(e) => setGroupDescription(e.target.value)}
                 rows={3}
-                className="w-full px-4 py-3 border-none rounded-xl transition-all resize-none"
+                className="w-full px-4 py-3 border-none rounded-xl transition-[color,background-color,border-color,opacity,transform] resize-none"
                 style={{
                   backgroundColor: theme.background,
                   color: theme.otherMessageText,
@@ -172,7 +172,7 @@ const GroupSettingsModal = ({ room, onClose, onUpdateSuccess }) => {
               type="button"
               onClick={() => setReadOnly((v) => !v)}
               aria-pressed={readOnly}
-              className="w-full flex items-center gap-3 px-4 py-3 rounded-xl transition-all text-left"
+              className="w-full flex items-center gap-3 px-4 py-3 rounded-xl transition-[color,background-color,border-color,opacity,transform] text-left"
               style={{
                 backgroundColor: theme.background,
                 boxShadow: isLight ? 'inset 0 0 0 1px rgba(0,0,0,0.06)' : 'inset 0 0 0 1px rgba(255,255,255,0.08)',
@@ -180,13 +180,13 @@ const GroupSettingsModal = ({ room, onClose, onUpdateSuccess }) => {
             >
               <MessageSquareOff className="w-4 h-4 flex-shrink-0" strokeWidth={1.75} style={{ color: readOnly ? (theme.primary || theme.myMessageBubble) : theme.otherUsernameColor }} />
               <span className="flex-1 min-w-0">
-                <span className="block text-sm font-bold" style={{ color: theme.otherUsernameColor }}>Read-only room</span>
+                <span className="block text-sm font-medium" style={{ color: theme.otherUsernameColor }}>Read-only room</span>
                 <span className="block text-xs opacity-70" style={{ color: theme.otherUsernameColor }}>
                   Members can read but only you can post
                 </span>
               </span>
               <span
-                className="relative inline-block flex-shrink-0 transition-colors duration-150"
+                className="relative inline-block flex-shrink-0 transition-[color,background-color,border-color,opacity,transform] duration-150"
                 style={{
                   width: '32px',
                   height: '18px',
@@ -195,7 +195,7 @@ const GroupSettingsModal = ({ room, onClose, onUpdateSuccess }) => {
                 }}
               >
                 <span
-                  className="absolute top-1/2 -translate-y-1/2 transition-all duration-150"
+                  className="absolute top-1/2 -translate-y-1/2 transition-[color,background-color,border-color,opacity,transform] duration-150"
                   style={{
                     left: readOnly ? '16px' : '2px',
                     width: '14px',
@@ -223,7 +223,7 @@ const GroupSettingsModal = ({ room, onClose, onUpdateSuccess }) => {
             type="submit"
             form="group-form"
             disabled={isSaving || isUploading || !hasChanges}
-            className="w-full py-4 font-bold rounded-2xl transition-all flex justify-center items-center gap-2 disabled:opacity-50 disabled:cursor-not-allowed"
+            className="w-full py-4 font-medium rounded-2xl transition-[color,background-color,border-color,opacity,transform] flex justify-center items-center gap-2 disabled:opacity-50 disabled:cursor-not-allowed"
             style={{
               backgroundColor: theme.background,
               color: theme.primary || theme.myMessageBubble,

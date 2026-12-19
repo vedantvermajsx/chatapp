@@ -125,7 +125,7 @@ const MinimizedView = ({
         touchAction: 'none', userSelect: 'none',
         transformOrigin: 'top left',
       }}
-      className="bg-gray-950 rounded-2xl shadow-2xl overflow-hidden flex flex-col border border-white/10 hover:border-white/20 transition-[border-color] cursor-grab active:cursor-grabbing"
+      className="bg-gray-950 rounded-2xl shadow-lg overflow-hidden flex flex-col border border-white/10 hover:border-white/20 transition-[border-color] cursor-grab active:cursor-grabbing"
     >
       <div className="absolute top-2 right-2 z-30 p-1 bg-black/50 rounded-full text-white/70 pointer-events-none">
         <Maximize2 className="w-4 h-4" />
@@ -160,7 +160,7 @@ const MinimizedView = ({
             aria-label={isMuted ? 'Unmute' : 'Mute'}
             title={isMuted ? 'Unmute' : 'Mute'}
             onPointerDown={(e) => e.stopPropagation()}
-            className={`w-8 h-8 rounded-full flex items-center justify-center transition-colors ${
+            className={`w-8 h-8 rounded-full flex items-center justify-center transition-[color,background-color,border-color,opacity,transform] ${
               isMuted ? 'bg-red-500/20 text-red-400 hover:bg-red-500/35' : 'bg-white/10 text-white hover:bg-white/20'
             }`}
           >
@@ -171,7 +171,7 @@ const MinimizedView = ({
             aria-label="End call"
             title="End call"
             onPointerDown={(e) => e.stopPropagation()}
-            className="w-8 h-8 rounded-full bg-red-500 hover:bg-red-600 flex items-center justify-center text-white transition-colors"
+            className="w-8 h-8 rounded-full bg-red-500 hover:bg-red-600 flex items-center justify-center text-white transition-[color,background-color,border-color,opacity,transform]"
           >
             <PhoneOff className="w-4 h-4" />
           </button>

@@ -16,7 +16,7 @@ export default function AdminNav() {
           key={id}
           to={path}
           end={end}
-          className="flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-sm font-medium transition-colors"
+          className="flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-sm font-medium transition-[color,background-color,border-color,opacity,transform]"
           style={({ isActive }) => ({
             backgroundColor: isActive ? accent : 'transparent',
             color: isActive ? theme.onPrimary : theme.otherMessageText,

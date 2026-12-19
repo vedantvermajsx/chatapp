@@ -13,17 +13,15 @@ const IncomingCallScreen = () => {
   const caller = incomingCall.callerData;
   const isLight = !!theme?.isLight;
 
-  const primaryText = isLight ? '#16151f' : '#f5f3ff';
-  const secondaryText = isLight ? '#52525b' : '#c4b5fd';
-  const cardBg = isLight
-    ? 'linear-gradient(180deg, #ffffff 0%, #f1f5f9 100%)'
-    : 'linear-gradient(180deg, #221f33 0%, #14121f 100%)';
-  const borderColor = isLight ? 'rgba(99,102,241,0.15)' : 'rgba(168,85,247,0.20)';
+  const primaryText = isLight ? '#171717' : '#ededed';
+  const secondaryText = isLight ? '#52525b' : '#a1a1a6';
+  const cardBg = isLight ? '#ffffff' : '#19191b';
+  const borderColor = isLight ? 'rgba(23,23,23,0.08)' : 'rgba(237,237,237,0.08)';
 
   return (
     <div className="fixed inset-0 z-[100] flex items-end sm:items-center justify-center bg-black/90">
       <div
-        className="relative w-full sm:max-w-sm mx-auto rounded-t-3xl sm:rounded-3xl shadow-2xl overflow-hidden border"
+        className="relative w-full sm:max-w-sm mx-auto rounded-t-3xl sm:rounded-3xl shadow-lg overflow-hidden border"
         style={{ background: cardBg, borderColor }}
       >
 
@@ -43,15 +41,15 @@ const IncomingCallScreen = () => {
                 className="w-full h-full object-cover"
               />
             </div>
-            <span className="absolute inset-0 rounded-full border-2 border-purple-400 opacity-50 animate-ping" />
+            <span className="absolute inset-0 rounded-full border-2 border-white/20" />
           </div>
 
-          <h2 className="text-2xl font-bold mb-1.5 tracking-tight" style={{ color: primaryText }}>
+          <h2 className="text-2xl font-medium mb-1.5 tracking-tight" style={{ color: primaryText }}>
             {caller?.username}
           </h2>
           <div className="flex items-center justify-center gap-1.5 mb-9">
-            <p className="text-sm font-semibold" style={{ color: secondaryText }}>
-              Incoming {incomingCall.isVideo ? 'Video' : 'Audio'} Call
+            <p className="text-sm font-medium" style={{ color: secondaryText }}>
+              Incoming {incomingCall.isVideo ? 'video' : 'voice'} call
             </p>
           </div>
 
@@ -60,31 +58,26 @@ const IncomingCallScreen = () => {
               <button
                 onClick={rejectCall}
                 aria-label="Decline call"
-                className="w-[4.5rem] h-[4.5rem] rounded-full bg-gradient-to-br from-red-500 to-rose-600 hover:from-red-600 hover:to-rose-700 active:scale-95 flex items-center justify-center text-white shadow-lg shadow-red-500/30 transition-all duration-150"
+                className="w-[4.5rem] h-[4.5rem] rounded-full bg-[#e5484d] hover:bg-[#d93d42] active:scale-[0.98] flex items-center justify-center text-white transition-[color,background-color,border-color,opacity,transform] duration-150"
               >
                 <PhoneOff className="w-6 h-6" />
               </button>
-              <span className="text-xs font-semibold" style={{ color: secondaryText }}>Decline</span>
+              <span className="text-xs font-medium" style={{ color: secondaryText }}>Decline</span>
             </div>
 
             <div className="flex flex-col items-center gap-2.5">
               <button
                 onClick={acceptCall}
                 aria-label="Accept call"
-                className="w-[4.5rem] h-[4.5rem] rounded-full bg-gradient-to-br from-emerald-500 to-green-600 hover:from-emerald-500 hover:to-green-700 active:scale-95 flex items-center justify-center text-white shadow-lg shadow-emerald-500/30 transition-all duration-150 animate-pulse-slow"
+                className="w-[4.5rem] h-[4.5rem] rounded-full bg-[#16a34a] hover:bg-[#15913f] active:scale-[0.98] flex items-center justify-center text-white transition-[color,background-color,border-color,opacity,transform] duration-150"
               >
                 {incomingCall.isVideo ? <Video className="w-6 h-6" /> : <Phone className="w-6 h-6" />}
               </button>
-              <span className="text-xs font-semibold" style={{ color: secondaryText }}>Accept</span>
+              <span className="text-xs font-medium" style={{ color: secondaryText }}>Accept</span>
             </div>
           </div>
         </div>
       </div>
-
-      <style>{`
-        @keyframes pulse-slow { 0% { box-shadow: 0 0 0 0 rgba(16,185,129,0.5); } 100% { box-shadow: 0 0 0 8px rgba(16,185,129,0); }}
-        .animate-pulse-slow { animation: pulse-slow 1.8s forwards infinite; }
-      `}</style>
     </div>
   );
 };

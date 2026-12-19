@@ -18,7 +18,7 @@ export default function PageLoader() {
             className="absolute inset-0 m-auto w-6 h-6 object-contain opacity-90"
           />
         </div>
-        <p className="text-white/40 text-[12.5px] font-medium tracking-wide" style={{ fontFamily: "'DM Sans', sans-serif" }}>
+        <p className="text-white/40 text-[12.5px] font-medium" style={{ fontFamily: "'DM Sans', sans-serif" }}>
           Loading GatherUp…
         </p>
       </div>

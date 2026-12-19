@@ -534,7 +534,7 @@ const ChatArea = memo(function ChatArea({
             <MessageSquare className="h-6 w-6 opacity-60" strokeWidth={1.75} />
           </div>
           <div className="relative space-y-1">
-            <p className="text-[15px] font-semibold opacity-80">No conversation selected</p>
+            <p className="text-[15px] font-medium opacity-80">No conversation selected</p>
             <p className="text-[13px] opacity-50">Pick a room or a person from the sidebar to start chatting.</p>
           </div>
         </div>

@@ -173,7 +173,7 @@ function VideoPlayer({
           />
         ) : (
           <div
-            className={`rounded-full bg-black/50 p-3.5 backdrop-blur-sm transition-opacity duration-200 ${showIcon ? 'opacity-100' : 'opacity-0'
+            className={`rounded-full bg-black/50 p-3.5 transition-opacity duration-200 ${showIcon ? 'opacity-100' : 'opacity-0'
               }`}
             aria-hidden="true"
           >

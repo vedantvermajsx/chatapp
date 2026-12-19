@@ -11,14 +11,14 @@ import { ANDROID_APP } from '../../utils/appLinks';
 function DownloadAppSection() {
   return (
     <section aria-label="Download mobile app" className="mt-4">
-      <Card className="overflow-hidden border-border/60 bg-card/85 backdrop-blur-md">
+      <Card className="overflow-hidden border-border/60 bg-card/85">
         <CardContent className="p-4 sm:p-5 flex flex-col gap-3.5">
           <div className="flex items-center gap-3">
             <div className="w-10 h-10 rounded-xl bg-secondary flex items-center justify-center shrink-0">
               <Smartphone className="w-5 h-5 text-foreground" />
             </div>
             <div className="min-w-0 flex-1">
-              <h2 className="text-[14px] font-bold text-foreground font-display leading-tight">
+              <h2 className="text-[14px] font-medium text-foreground font-display leading-tight">
                 GatherUp for Android
               </h2>
               <p className="text-[12px] text-muted-foreground font-sans mt-0.5">
@@ -37,7 +37,7 @@ function DownloadAppSection() {
               Download Android App
             </a>
           </Button>
-          <Link to="/downloads" className="text-center text-[12px] text-muted-foreground hover:text-foreground transition-colors">
+          <Link to="/downloads" className="text-center text-[12px] text-muted-foreground hover:text-foreground transition-[color,background-color,border-color,opacity,transform]">
             More ways to get GatherUp
           </Link>
         </CardContent>

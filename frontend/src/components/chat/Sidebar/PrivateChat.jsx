@@ -16,18 +16,18 @@ const PrivateChat = memo(function PrivateChat({
 
   return (
     <div
-      className="group relative mx-1 my-0.5 cursor-pointer transition-all"
+      className="group relative mx-1 my-0.5 cursor-pointer transition-[color,background-color,border-color,opacity,transform]"
       onClick={() => handleStartPrivateChat({ ...chat.otherUser, id: chatId })}
     >
       <div
-        className={`absolute left-0 top-1/2 -translate-y-1/2 w-1 rounded-r-full transition-all duration-150`}
+        className={`absolute left-0 top-1/2 -translate-y-1/2 w-1 rounded-r-full transition-[color,background-color,border-color,opacity,transform] duration-150`}
         style={{
           height: isActive ? '20px' : '0px',
           backgroundColor: isActive ? theme.otherMessageText : 'transparent',
         }}
       />
       <div
-        className={`flex items-center gap-2.5 px-2 py-1.5 rounded-md ml-1 transition-colors duration-100`}
+        className={`flex items-center gap-2.5 px-2 py-1.5 rounded-md ml-1 transition-[color,background-color,border-color,opacity,transform] duration-100`}
         style={{
           backgroundColor: isActive
             ? (theme.isLight ? 'rgba(78,80,88,0.16)' : 'rgba(79,84,92,0.32)')
@@ -60,7 +60,7 @@ const PrivateChat = memo(function PrivateChat({
         </div>
         <div className="flex-1 min-w-0">
           <h3
-            className="font-semibold text-[15px] truncate leading-tight"
+            className="font-medium text-[15px] truncate leading-tight"
             style={{
               color: isActive
                 ? theme.otherMessageText
@@ -99,7 +99,7 @@ const PrivateChat = memo(function PrivateChat({
         </div>
         {unread > 0 && (
           <span
-            className="flex-shrink-0 ml-1 min-w-[18px] h-[18px] px-1.5 rounded-full flex items-center justify-center text-[11px] font-bold leading-none"
+            className="flex-shrink-0 ml-1 min-w-[18px] h-[18px] px-1.5 rounded-full flex items-center justify-center text-[11px] font-medium leading-none"
             style={{ backgroundColor: '#d92d31', color: '#ffffff' }}
           >
             {unread > 99 ? '99+' : unread}

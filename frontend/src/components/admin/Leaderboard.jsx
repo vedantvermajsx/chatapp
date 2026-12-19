@@ -11,10 +11,10 @@ export default function Leaderboard({ rows, emptyLabel }) {
     <div className="flex flex-col gap-2">
       {rows.map((r, i) => (
         <div key={r.roomId || i} className="flex items-center gap-3">
-          <span className="w-4 text-xs font-bold" style={{ color: theme.muted }}>{i + 1}</span>
+          <span className="w-4 text-xs font-medium" style={{ color: theme.muted }}>{i + 1}</span>
           <Avatar url={r.groupPic} name={r.groupName} size={7} />
           <span className="flex-1 truncate text-sm" style={{ color: theme.otherMessageText }}>{r.groupName}</span>
-          <span className="text-xs font-semibold" style={{ color: theme.otherUsernameColor }}>{formatNumber(r.count)}</span>
+          <span className="text-xs font-medium" style={{ color: theme.otherUsernameColor }}>{formatNumber(r.count)}</span>
         </div>
       ))}
     </div>

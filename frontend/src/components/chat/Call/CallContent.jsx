@@ -47,13 +47,13 @@ const CallContent = ({
           className={
             isMinimized
               ? 'w-16 h-16 rounded-full object-cover shadow-lg'
-              : `w-28 h-28 rounded-full object-cover shadow-2xl ring-4 ring-white/10 ${isConnecting ? 'animate-pulse' : ''}`
+              : `w-28 h-28 rounded-full object-cover shadow-lg ring-4 ring-white/10 ${isConnecting ? 'animate-pulse' : ''}`
           }
         />
 
         {!isMinimized && (
           <div>
-            <p className="text-white text-2xl font-semibold tracking-tight">{target?.username}</p>
+            <p className="text-white text-2xl font-medium tracking-tight">{target?.username}</p>
             <p className="text-white/55 text-sm mt-1.5 tabular-nums">
               {isConnecting
                 ? 'Calling…'
@@ -71,7 +71,7 @@ const CallContent = ({
         className={
           isMinimized
             ? 'absolute bottom-2 right-2 w-14 h-20 rounded-lg overflow-hidden shadow-lg border border-white/20 z-20'
-            : 'absolute bottom-40 sm:bottom-44 right-4 w-24 h-36 sm:w-36 sm:h-52 rounded-2xl overflow-hidden shadow-2xl ring-2 ring-white/20 z-20'
+            : 'absolute bottom-40 sm:bottom-44 right-4 w-24 h-36 sm:w-36 sm:h-52 rounded-2xl overflow-hidden shadow-lg ring-2 ring-white/20 z-20'
         }
       >
         <video ref={localVideoRef} autoPlay playsInline muted className="w-full h-full object-cover" />
@@ -80,13 +80,13 @@ const CallContent = ({
     )}
 
     {!isMinimized && isScreenSharing && (
-      <div className="absolute top-4 right-4 z-30 flex items-center gap-2 bg-white/40 text-black px-4 py-1.5 rounded-full shadow-2xl text-xs font-semibold">
+      <div className="absolute top-4 right-4 z-30 flex items-center gap-2 bg-white/40 text-black px-4 py-1.5 rounded-full shadow-lg text-xs font-medium">
         You're sharing your screen
       </div>
     )}
 
     {!isMinimized && isLost && (
-      <div className="absolute top-16 left-1/2 -translate-x-1/2 z-30 whitespace-nowrap flex items-center gap-2 bg-red-600 text-white px-5 py-2 rounded-full shadow-2xl text-xs font-semibold tracking-wide uppercase animate-pulse">
+      <div className="absolute top-16 left-1/2 -translate-x-1/2 z-30 whitespace-nowrap flex items-center gap-2 bg-red-600 text-white px-5 py-2 rounded-full shadow-lg text-xs font-medium animate-pulse">
         <WifiOff className="w-3.5 h-3.5" />
         Connection Lost
       </div>

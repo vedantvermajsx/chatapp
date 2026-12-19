@@ -18,13 +18,13 @@ const UserSearchRow = ({ user, onStartPrivateChat }) => {
   return (
     <>
       <div
-        className="p-3 rounded-2xl cursor-pointer transition-all flex items-center gap-3 md:gap-4"
+        className="p-3 rounded-2xl cursor-pointer transition-[color,background-color,border-color,opacity,transform] flex items-center gap-3 md:gap-4"
         onClick={() => setShowProfile(true)}
         {...getNeumorphicProps(1, 2, 2, 1, false, true)}
       >
         <Avatar url={user.avatar} name={user.username} size={10} mdSize={10} />
         <div className="flex-1 min-w-0">
-          <h3 className="font-bold text-xs md:text-sm truncate" style={{ color: theme.otherMessageText }}>
+          <h3 className="font-medium text-xs md:text-sm truncate" style={{ color: theme.otherMessageText }}>
             {user.username}
           </h3>
           {!!user.bio && (
@@ -35,7 +35,7 @@ const UserSearchRow = ({ user, onStartPrivateChat }) => {
         </div>
         <button
           onClick={handleStartChat}
-          className="flex-shrink-0 px-3.5 py-1.5 rounded-full text-[11px] font-bold"
+          className="flex-shrink-0 px-3.5 py-1.5 rounded-full text-[11px] font-medium"
           style={{ backgroundColor: accent, color: theme.onPrimary || '#ffffff' }}
         >
           Chat

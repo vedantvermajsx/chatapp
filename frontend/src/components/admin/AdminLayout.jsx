@@ -15,7 +15,7 @@ export default function AdminLayout() {
     return (
       <div className="h-dvh flex flex-col items-center justify-center gap-4 px-6 text-center" style={{ backgroundColor: theme.background }}>
         <Crown className="w-10 h-10" style={{ color: theme.muted }} />
-        <h2 className="text-lg font-semibold" style={{ color: theme.otherMessageText }}>Admin access required</h2>
+        <h2 className="text-lg font-medium" style={{ color: theme.otherMessageText }}>Admin access required</h2>
         <p className="text-sm max-w-sm" style={{ color: theme.muted }}>
           Your account does not have admin permissions. Ask an administrator to grant you access.
         </p>
@@ -42,7 +42,7 @@ export default function AdminLayout() {
           >
             <ArrowLeft className="w-5 h-5" />
           </button>
-          <h1 className="text-xl font-bold" style={{ color: theme.otherMessageText }}>Admin</h1>
+          <h1 className="text-xl font-medium" style={{ color: theme.otherMessageText }}>Admin</h1>
         </header>
 
         <AdminNav />

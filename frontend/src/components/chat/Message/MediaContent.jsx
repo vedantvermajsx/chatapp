@@ -90,7 +90,7 @@ function MediaContent({ msg, isOwn, theme }) {
       <>
         <div className="relative flex-shrink-0 w-10 h-10 rounded-lg flex items-center justify-center" style={{ backgroundColor: 'rgba(128,128,128,0.25)' }}>
           <FileText className="w-5 h-5" style={{ color: fg }} aria-hidden="true" />
-          {ext && <span className="absolute -bottom-1 -right-1 text-[8px] font-bold px-1 rounded bg-black/70 text-white">{ext}</span>}
+          {ext && <span className="absolute -bottom-1 -right-1 text-[8px] font-medium px-1 rounded bg-black/70 text-white">{ext}</span>}
         </div>
         <div className="min-w-0 flex-1">
           <p className="text-sm font-medium truncate" style={{ color: fg }}>{name}</p>
@@ -124,7 +124,7 @@ function MediaContent({ msg, isOwn, theme }) {
           <div className="flex items-center gap-3 p-2 rounded-xl" style={{ backgroundColor: 'rgba(128,128,128,0.15)' }}>{card}</div>
         )}
         {media?.url && !mediaUrl && !isPending && (
-          <p className="text-xs italic opacity-70">File from an untrusted source was blocked.</p>
+          <p className="text-xs opacity-70">File from an untrusted source was blocked.</p>
         )}
       </div>
     );
@@ -187,7 +187,7 @@ function MediaContent({ msg, isOwn, theme }) {
       )}
 
       {media?.url && !mediaUrl && (
-        <p className="text-xs italic opacity-70">Media from an untrusted source was blocked.</p>
+        <p className="text-xs opacity-70">Media from an untrusted source was blocked.</p>
       )}
     </div>
   );

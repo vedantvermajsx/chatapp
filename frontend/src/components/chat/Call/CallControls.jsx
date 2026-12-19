@@ -18,7 +18,7 @@ const ControlButton = ({ label, onClick, tone = 'neutral', disabled = false, pre
       title={label}
       aria-label={label}
       aria-pressed={pressed}
-      className={`w-12 h-12 sm:w-14 sm:h-14 rounded-full flex items-center justify-center backdrop-blur-sm transition-all duration-150 active:scale-95 focus:outline-none focus-visible:ring-2 focus-visible:ring-white/70
+      className={`w-12 h-12 sm:w-14 sm:h-14 rounded-full flex items-center justify-center transition-[color,background-color,border-color,opacity,transform] duration-150 active:scale-95 focus:outline-none focus-visible:ring-2 focus-visible:ring-white/70
         ${disabled ? 'bg-white/5 text-white/30 cursor-not-allowed' : TONES[tone]}`}
     >
       {children}
@@ -51,7 +51,7 @@ const CallControls = ({ isVideo }) => {
       className="absolute bottom-0 inset-x-0 z-30 bg-gradient-to-t from-black/90 via-black/60 to-transparent pt-10"
       style={{ paddingBottom: 'max(1rem, env(safe-area-inset-bottom))' }}
     >
-      <div className="mx-auto w-fit max-w-[calc(100%-1rem)] flex items-start justify-center flex-wrap gap-x-3 gap-y-3 sm:gap-x-5 px-4 py-3 rounded-3xl bg-gray-900/80 backdrop-blur-md border border-white/10 shadow-2xl">
+      <div className="mx-auto w-fit max-w-[calc(100%-1rem)] flex items-start justify-center flex-wrap gap-x-3 gap-y-3 sm:gap-x-5 px-4 py-3 rounded-3xl bg-gray-900/80 border border-white/10 shadow-lg">
         {canSwitchSpeaker && (
           <ControlButton
             label={isSpeakerOn ? 'Speaker' : 'Earpiece'}
@@ -106,7 +106,7 @@ const CallControls = ({ isVideo }) => {
             onClick={endCall}
             title="End call"
             aria-label="End call"
-            className="w-12 h-12 sm:w-14 sm:h-14 rounded-full bg-red-500 hover:bg-red-600 active:bg-red-700 active:scale-95 flex items-center justify-center text-white shadow-lg shadow-red-500/30 transition-all duration-150 focus:outline-none focus-visible:ring-2 focus-visible:ring-white/70"
+            className="w-12 h-12 sm:w-14 sm:h-14 rounded-full bg-red-500 hover:bg-red-600 active:bg-red-700 active:scale-95 flex items-center justify-center text-white shadow-lg shadow-red-500/30 transition-[color,background-color,border-color,opacity,transform] duration-150 focus:outline-none focus-visible:ring-2 focus-visible:ring-white/70"
           >
             <PhoneOff className={icon} />
           </button>

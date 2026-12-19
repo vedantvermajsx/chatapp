@@ -443,7 +443,7 @@ const ChatInput = memo(forwardRef(({
           }}
         >
           <div className="flex-1 min-w-0">
-            <p className="text-xs font-bold truncate" style={{ color: theme.primary || theme.myMessageBubble || '#16a34a' }}>
+            <p className="text-xs font-medium truncate" style={{ color: theme.primary || theme.myMessageBubble || '#16a34a' }}>
               Replying to {replyingTo.username || 'message'}
             </p>
             <p className="text-xs truncate" style={{ color: theme.otherMessageText }}>
@@ -499,7 +499,7 @@ const ChatInput = memo(forwardRef(({
             onClick={handleToggleStickerPicker}
             onMouseDown={(e) => e.preventDefault()}
             onTouchStart={(e) => e.preventDefault()}
-            className="flex items-center justify-center rounded-full transition-all flex-shrink-0"
+            className="flex items-center justify-center rounded-full transition-[color,background-color,border-color,opacity,transform] flex-shrink-0"
             style={{ boxShadow: 'none' }}
             title="Open sticker picker"
           >
@@ -511,11 +511,11 @@ const ChatInput = memo(forwardRef(({
               <div className="absolute inset-0 flex items-center gap-3 px-2 rounded-[22px] z-10" style={{ backgroundColor: theme.background }}>
                 <div className="flex-shrink-0 flex items-center justify-center">
                   <span className="relative flex h-3 w-3">
-                    <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-red-400 opacity-75"></span>
+                    <span className=" absolute inline-flex h-full w-full rounded-full bg-red-400 opacity-75"></span>
                     <span className="relative inline-flex rounded-full h-3 w-3 bg-red-500"></span>
                   </span>
                 </div>
-                <span className="font-mono text-sm sm:text-base tabular-nums font-semibold" style={{ color: theme.otherMessageText }}>
+                <span className="font-mono text-sm sm:text-base tabular-nums font-medium" style={{ color: theme.otherMessageText }}>
                   {formatTime(recordingTime)}
                 </span>
                 <span className="text-sm ml-2 animate-pulse" style={{ color: theme.otherUsernameColor }}>

@@ -18,7 +18,7 @@ const StickerMessage = memo(function StickerMessage({ msg, isOwn, senderAvatar =
 
       <div className={`flex flex-col ${isOwn ? 'items-end' : 'items-start'}`}>
         {!isOwn && !isPrivateChat && !grouped && (
-          <span className="font-semibold text-[12px] mb-0.5 px-1" style={{ color: theme.otherUsernameColor }}>{msg?.username}</span>
+          <span className="font-medium text-[12px] mb-0.5 px-1" style={{ color: theme.otherUsernameColor }}>{msg?.username}</span>
         )}
         <div className="relative">
           <img

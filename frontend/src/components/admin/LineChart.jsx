@@ -107,7 +107,7 @@ export default function LineChart({ data = [], color, secondaryColor }) {
               className="absolute top-0 pointer-events-none rounded-lg px-2 py-1 text-[11px] font-medium shadow-lg whitespace-nowrap"
               style={{ left: tooltipLeft, transform: 'translateX(-50%)', backgroundColor: theme.otherMessageBubble, color: theme.otherMessageText }}
             >
-              <span className="font-semibold">{formatNumber(active.count)}</span>
+              <span className="font-medium">{formatNumber(active.count)}</span>
               <span style={{ color: theme.muted }}> · {formatShortDate(active.date)}</span>
             </div>
           </>

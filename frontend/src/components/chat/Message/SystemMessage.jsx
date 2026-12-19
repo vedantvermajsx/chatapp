@@ -22,7 +22,7 @@ const SystemMessage = ({ msg, isPrivateChat = false }) => {
     return (
         <div className="flex flex-col items-center my-4">
             <span
-                className="text-[12px] px-3 py-1.5 rounded-full font-medium flex items-center gap-2 transition-colors"
+                className="text-[12px] px-3 py-1.5 rounded-full font-medium flex items-center gap-2 transition-[color,background-color,border-color,opacity,transform]"
                 style={{
                     backgroundColor: theme.isLight ? 'rgba(0,0,0,0.04)' : 'rgba(255,255,255,0.04)',
                     color: theme.isLight ? '#4e5058' : '#949ba4',

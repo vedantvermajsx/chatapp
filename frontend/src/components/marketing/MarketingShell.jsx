@@ -36,7 +36,7 @@ export default function MarketingShell({ children }) {
         <nav className="mx-auto flex h-14 max-w-6xl items-center justify-between px-4 sm:px-6" aria-label="Main">
           <Link to="/" className="flex items-center gap-2.5">
             <img src="/icon.png" alt="" className="h-8 w-8 rounded-lg object-contain" />
-            <span className="font-display text-[16px] font-bold tracking-tight">{APP_NAME}</span>
+            <span className="font-display text-[16px] font-medium tracking-tight">{APP_NAME}</span>
           </Link>
 
           <div className="hidden items-center gap-1 md:flex">

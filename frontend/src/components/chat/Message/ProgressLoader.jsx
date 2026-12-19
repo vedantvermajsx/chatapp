@@ -16,12 +16,12 @@ function ProgressLoader({ progress, onCancel }) {
                         strokeLinecap="round"
                         strokeDasharray={2 * Math.PI * 46}
                         strokeDashoffset={(2 * Math.PI * 46) * (1 - progress / 100)}
-                        className="transition-all duration-150"
+                        className="transition-[color,background-color,border-color,opacity,transform] duration-150"
                     />
                 </svg>
 
                 <div className="absolute inset-0 flex items-center justify-center">
-                    <span className="text-xs font-bold text-white">{Math.round(progress)}%</span>
+                    <span className="text-xs font-medium text-white">{Math.round(progress)}%</span>
                 </div>
             </div>
 

@@ -61,7 +61,7 @@ const InviteKeyCard = ({ groupName, inviteKey, expiresAt, onDismiss }) => {
 
       <div className="flex items-center gap-1.5 pr-5" style={{ color: accent }}>
         <KeyRound className="w-3 h-3" />
-        <span className="text-[11px] font-bold uppercase tracking-wide">
+        <span className="text-[11px] font-medium">
           {expired ? 'Invite key expired' : 'Private group invite key'}
         </span>
       </div>
@@ -72,7 +72,7 @@ const InviteKeyCard = ({ groupName, inviteKey, expiresAt, onDismiss }) => {
 
       <div className="flex items-center gap-1.5 mt-2">
         <code
-          className="flex-1 min-w-0 text-center font-bold py-1.5 rounded-md truncate"
+          className="flex-1 min-w-0 text-center font-medium py-1.5 rounded-md truncate"
           style={{
             backgroundColor: theme.isLight ? 'rgba(255,255,255,0.75)' : 'rgba(0,0,0,0.30)',
             color: theme.otherMessageText,
@@ -87,7 +87,7 @@ const InviteKeyCard = ({ groupName, inviteKey, expiresAt, onDismiss }) => {
           type="button"
           onClick={copy}
           title="Copy invite key"
-          className="flex-shrink-0 p-2 rounded-md transition-colors"
+          className="flex-shrink-0 p-2 rounded-md transition-[color,background-color,border-color,opacity,transform]"
           style={{
             backgroundColor: copied ? '#23a559' : accent,
             color: '#ffffff',

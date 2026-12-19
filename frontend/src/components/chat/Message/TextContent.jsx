@@ -23,13 +23,13 @@ function TextContent({ text, textColor, bubbleBg, accent, isOwn = false }) {
     return (
       <div>
         <p className="text-[15px] leading-[1.4]" style={{ color: textColor }}>
-          ♞ Join the chess game with code: <span className="font-bold tracking-widest">{code}</span>
+          Join the chess game with code: <span className="font-medium">{code}</span>
         </p>
         {!isOwn && (
           <button
             type="button"
             onClick={() => window.dispatchEvent(new CustomEvent('open-chess', { detail: { code } }))}
-            className="mt-2 px-3 py-1.5 rounded-lg text-sm font-semibold"
+            className="mt-2 px-3 py-1.5 rounded-lg text-sm font-medium"
             style={{ backgroundColor: accent || textColor, color: accent ? '#fff' : bubbleBg }}
           >
             Join game
@@ -46,13 +46,13 @@ function TextContent({ text, textColor, bubbleBg, accent, isOwn = false }) {
     return (
       <div>
         <p className="text-[15px] leading-[1.4]" style={{ color: textColor }}>
-          <GameIcon className="inline-block w-4 h-4 mr-1 align-text-bottom" style={{ color: accent || textColor }} /> Join the {MINIGAMES[game].label} game with code: <span className="font-bold tracking-widest">{code}</span>
+          <GameIcon className="inline-block w-4 h-4 mr-1 align-text-bottom" style={{ color: accent || textColor }} /> Join the {MINIGAMES[game].label} game with code: <span className="font-medium">{code}</span>
         </p>
         {!isOwn && (
           <button
             type="button"
             onClick={() => window.dispatchEvent(new CustomEvent('open-minigame', { detail: { game, code } }))}
-            className="mt-2 px-3 py-1.5 rounded-lg text-sm font-semibold"
+            className="mt-2 px-3 py-1.5 rounded-lg text-sm font-medium"
             style={{ backgroundColor: accent || textColor, color: accent ? '#fff' : bubbleBg }}
           >
             Join game

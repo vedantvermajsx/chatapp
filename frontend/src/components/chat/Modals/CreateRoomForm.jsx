@@ -46,7 +46,7 @@ const CreateRoomForm = ({
       {/* Room Name */}
       <div className="relative">
         <Hash
-          className="absolute left-2.5 top-1/2 -translate-y-1/2 w-3.5 h-3.5 pointer-events-none transition-colors duration-150"
+          className="absolute left-2.5 top-1/2 -translate-y-1/2 w-3.5 h-3.5 pointer-events-none transition-[color,background-color,border-color,opacity,transform] duration-150"
           style={{ color: nameFocused ? iconFocused : iconColor }}
         />
         <input
@@ -66,7 +66,7 @@ const CreateRoomForm = ({
       {/* Description */}
       <div className="relative">
         <AlignLeft
-          className="absolute left-2.5 top-1/2 -translate-y-1/2 w-3.5 h-3.5 pointer-events-none transition-colors duration-150"
+          className="absolute left-2.5 top-1/2 -translate-y-1/2 w-3.5 h-3.5 pointer-events-none transition-[color,background-color,border-color,opacity,transform] duration-150"
           style={{ color: descFocused ? iconFocused : iconColor }}
         />
         <input
@@ -87,7 +87,7 @@ const CreateRoomForm = ({
         type="button"
         onClick={() => setIsPrivate?.((v) => !v)}
         aria-pressed={!!isPrivate}
-        className="w-full flex items-center gap-2.5 px-3 py-2.5 text-left transition-all duration-150"
+        className="w-full flex items-center gap-2.5 px-3 py-2.5 text-left transition-[color,background-color,border-color,opacity,transform] duration-150"
         style={{
           backgroundColor: isPrivate
             ? (isLight ? 'rgba(88,101,242,0.10)' : 'rgba(88,101,242,0.18)')
@@ -101,11 +101,11 @@ const CreateRoomForm = ({
           strokeWidth={1.75}
           style={{ color: isPrivate ? accent : iconColor }}
         />
-        <span className="flex-1 min-w-0 text-[13.5px] font-semibold leading-tight" style={{ color: theme.otherMessageText }}>
+        <span className="flex-1 min-w-0 text-[13.5px] font-medium leading-tight" style={{ color: theme.otherMessageText }}>
           Private group
         </span>
         <span
-          className="flex-shrink-0 relative inline-block transition-colors duration-150"
+          className="flex-shrink-0 relative inline-block transition-[color,background-color,border-color,opacity,transform] duration-150"
           style={{
             width: '32px',
             height: '18px',
@@ -114,7 +114,7 @@ const CreateRoomForm = ({
           }}
         >
           <span
-            className="absolute top-1/2 -translate-y-1/2 transition-all duration-150"
+            className="absolute top-1/2 -translate-y-1/2 transition-[color,background-color,border-color,opacity,transform] duration-150"
             style={{
               left: isPrivate ? '16px' : '2px',
               width: '14px',
@@ -132,7 +132,7 @@ const CreateRoomForm = ({
         onClick={() => setReadOnly?.((v) => !v)}
         aria-pressed={!!readOnly}
         aria-label="Read-only group"
-        className="w-full flex items-center gap-2.5 px-3 py-2.5 text-left transition-all duration-150"
+        className="w-full flex items-center gap-2.5 px-3 py-2.5 text-left transition-[color,background-color,border-color,opacity,transform] duration-150"
         style={{
           backgroundColor: readOnly
             ? (isLight ? 'rgba(88,101,242,0.10)' : 'rgba(88,101,242,0.18)')
@@ -146,12 +146,12 @@ const CreateRoomForm = ({
           strokeWidth={1.75}
           style={{ color: readOnly ? accent : iconColor }}
         />
-        <span className="flex-1 min-w-0 text-[13.5px] font-semibold leading-tight" style={{ color: theme.otherMessageText }}>
+        <span className="flex-1 min-w-0 text-[13.5px] font-medium leading-tight" style={{ color: theme.otherMessageText }}>
           Read-only group
           <span className="block text-[11px] font-normal opacity-70">Only you can send messages</span>
         </span>
         <span
-          className="flex-shrink-0 relative inline-block transition-colors duration-150"
+          className="flex-shrink-0 relative inline-block transition-[color,background-color,border-color,opacity,transform] duration-150"
           style={{
             width: '32px',
             height: '18px',
@@ -160,7 +160,7 @@ const CreateRoomForm = ({
           }}
         >
           <span
-            className="absolute top-1/2 -translate-y-1/2 transition-all duration-150"
+            className="absolute top-1/2 -translate-y-1/2 transition-[color,background-color,border-color,opacity,transform] duration-150"
             style={{
               left: readOnly ? '16px' : '2px',
               width: '14px',
@@ -177,7 +177,7 @@ const CreateRoomForm = ({
         type="button"
         onClick={createRoom}
         disabled={!newRoomName.trim()}
-        className="w-full flex items-center justify-center gap-2 py-2 rounded-[10px] text-[13.5px] font-semibold transition-all duration-150 disabled:opacity-40 disabled:cursor-not-allowed"
+        className="w-full flex items-center justify-center gap-2 py-2 rounded-[10px] text-[13.5px] font-medium transition-[color,background-color,border-color,opacity,transform] duration-150 disabled:opacity-40 disabled:cursor-not-allowed"
         style={{
           backgroundColor: accent,
           color: theme.onPrimary,

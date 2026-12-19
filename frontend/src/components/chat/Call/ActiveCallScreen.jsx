@@ -106,7 +106,7 @@ const ActiveCallScreen = () => {
     <div className="fixed inset-0 z-[100] bg-gray-950 flex flex-col">
       <button
         onClick={toggleMinimize}
-        className="absolute left-4 z-30 p-2.5 bg-black/50 hover:bg-black/70 active:scale-95 backdrop-blur-sm border border-white/10 text-white rounded-full transition-all focus:outline-none focus-visible:ring-2 focus-visible:ring-white/70"
+        className="absolute left-4 z-30 p-2.5 bg-black/50 hover:bg-black/70 active:scale-95 border border-white/10 text-white rounded-full transition-[color,background-color,border-color,opacity,transform] focus:outline-none focus-visible:ring-2 focus-visible:ring-white/70"
         style={{ top: 'max(1rem, env(safe-area-inset-top))' }}
         title="Minimize call"
         aria-label="Minimize call"

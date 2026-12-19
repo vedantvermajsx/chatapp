@@ -40,7 +40,7 @@ const ThemePicker = ({ show, onClose }) => {
       boxShadow: getShadow(theme.isLight, false, 1, 0)
     }}>
       <div className="flex justify-between items-center mb-3">
-        <h3 className="text-sm font-bold" style={{ color: theme.otherMessageText }}>Select Theme</h3>
+        <h3 className="text-sm font-medium" style={{ color: theme.otherMessageText }}>Select Theme</h3>
         <button
           type="button"
           onClick={onClose}
@@ -60,19 +60,19 @@ const ThemePicker = ({ show, onClose }) => {
           }}
         />
         <div className="flex-1 min-w-0">
-          <p className="text-xs font-bold" style={{ color: theme.otherMessageText }}>Chat background</p>
+          <p className="text-xs font-medium" style={{ color: theme.otherMessageText }}>Chat background</p>
           <div className="flex gap-3 mt-1">
             <button
               type="button"
               disabled={busy}
               onClick={() => fileRef.current?.click()}
-              className="text-xs font-semibold disabled:opacity-50"
+              className="text-xs font-medium disabled:opacity-50"
               style={{ color: theme.primary || theme.myMessageBubble }}
             >
               {busy ? 'Saving...' : chatBackground ? 'Change' : 'Add image'}
             </button>
             {chatBackground && (
-              <button type="button" onClick={clearChatBackgroundImage} className="text-xs font-semibold text-red-500">
+              <button type="button" onClick={clearChatBackgroundImage} className="text-xs font-medium text-red-500">
                 Remove
               </button>
             )}
@@ -84,7 +84,7 @@ const ThemePicker = ({ show, onClose }) => {
         <div className="mb-4 flex flex-col gap-2.5">
           {BG_CONTROLS.map(({ key, label, min, max, step, suffix }) => (
             <label key={key} className="flex flex-col gap-1">
-              <span className="flex justify-between text-[11px] font-semibold" style={{ color: theme.otherMessageText }}>
+              <span className="flex justify-between text-[11px] font-medium" style={{ color: theme.otherMessageText }}>
                 <span>{label}</span>
                 <span style={{ color: theme.muted }}>{chatBackgroundSettings[key]}{suffix}</span>
               </span>
@@ -103,7 +103,7 @@ const ThemePicker = ({ show, onClose }) => {
           <button
             type="button"
             onClick={() => updateChatBackgroundSettings(DEFAULT_CHAT_BG_SETTINGS)}
-            className="self-start text-xs font-semibold transition-opacity hover:opacity-70"
+            className="self-start text-xs font-medium transition-opacity hover:opacity-70"
             style={{ color: theme.primary || theme.myMessageBubble }}
           >
             Reset
@@ -118,7 +118,7 @@ const ThemePicker = ({ show, onClose }) => {
               setTheme(t);
               onClose();
             }}
-            className="p-3 rounded-xl flex flex-col items-center gap-2 transition-all"
+            className="p-3 rounded-xl flex flex-col items-center gap-2 transition-[color,background-color,border-color,opacity,transform]"
             {...getNeumorphicProps(1, 1, 1, 1, theme.id === t.id, true)}
           >
             <div className="flex gap-1">

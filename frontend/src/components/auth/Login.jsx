@@ -9,9 +9,9 @@ import { Card, CardContent } from '../ui/card';
 import { cn } from '../../lib/utils';
 
 const COPY = {
-  0: { heading: 'Welcome back', sub: 'Sign in to pick up your conversations.' },
-  1: { heading: 'Join as a guest', sub: 'Jump in instantly — no account needed.' },
-  2: { heading: 'Create an account', sub: 'Set up your GatherUp account in seconds.' },
+  0: { heading: 'Sign in', sub: 'Pick up your conversations' },
+  1: { heading: 'Join as a guest', sub: 'No account needed' },
+  2: { heading: 'Create an account', sub: 'Set up your GatherUp account' },
 };
 
 const TABS = [
@@ -32,7 +32,7 @@ function Login() {
           <div className="w-9 h-9 rounded-xl flex items-center justify-center overflow-hidden shadow-sm">
             <img src="/icon.png" alt="GatherUp" className="w-9 h-9 object-contain" />
           </div>
-          <span className="text-foreground font-bold text-[15px] font-display tracking-tight">
+          <span className="text-foreground font-medium text-[15px] font-display tracking-tight">
             GatherUp
           </span>
         </Link>
@@ -42,7 +42,7 @@ function Login() {
             {currForm === 1 ? (
               <button
                 onClick={() => setCurrForm(0)}
-                className="flex items-center gap-1.5 text-[13px] text-muted-foreground hover:text-foreground transition-colors mb-6 font-sans"
+                className="flex items-center gap-1.5 text-[13px] text-muted-foreground hover:text-foreground transition-[color,background-color,border-color,opacity,transform] mb-6 font-sans"
               >
                 <ArrowLeft className="w-3.5 h-3.5" />
                 Back to sign in
@@ -55,7 +55,7 @@ function Login() {
                     type="button"
                     onClick={() => setCurrForm(tab.value)}
                     className={cn(
-                      'auth-tab relative z-10 py-2 text-[13px] font-semibold font-sans rounded-[10px] transition-colors duration-200',
+                      'auth-tab relative z-10 py-2 text-[13px] font-medium font-sans rounded-[10px] transition-[color,background-color,border-color,opacity,transform] duration-200',
                       currForm === tab.value ? 'text-foreground' : 'text-muted-foreground hover:text-foreground/70'
                     )}
                   >
@@ -80,7 +80,7 @@ function Login() {
                 exit={{ opacity: 0, y: -6 }}
                 transition={{ duration: 0.18, ease: [0.22, 1, 0.36, 1] }}
               >
-                <h1 className="text-[1.4rem] font-bold text-foreground tracking-tight mb-1 font-display">
+                <h1 className="text-[1.4rem] font-medium text-foreground tracking-tight mb-1 font-display">
                   {heading}
                 </h1>
                 <p className="text-[13px] text-muted-foreground mb-6 font-sans">{sub}</p>

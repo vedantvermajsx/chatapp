@@ -23,7 +23,7 @@ export default function NotFound() {
       <div className="relative z-10 flex flex-col items-center text-center max-w-md">
         <div className="flex items-center gap-2.5 mb-10">
           <img src="/icon.png" alt="GatherUp" className="w-9 h-9 object-contain" />
-          <span className="font-bold text-[15px]" style={{ fontFamily: F_HEADING }}>GatherUp</span>
+          <span className="font-medium text-[15px]" style={{ fontFamily: F_HEADING }}>GatherUp</span>
         </div>
 
         <div
@@ -33,13 +33,13 @@ export default function NotFound() {
         </div>
 
         <p
-          className="text-[13px] font-semibold uppercase tracking-[0.2em] text-white/40 mb-3"
+          className="text-[13px] font-medium text-white/40 mb-3"
           style={{ fontFamily: F_BODY }}
         >
           Error 404
         </p>
         <h1
-          className="text-[2.5rem] font-bold tracking-tight leading-tight mb-3"
+          className="text-[2.5rem] font-medium tracking-tight leading-tight mb-3"
           style={{ fontFamily: F_HEADING }}
         >
           This page wandered off
@@ -53,7 +53,7 @@ export default function NotFound() {
 
         <Link
           to={homeHref}
-          className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-white text-[#0b0c0e] text-[13.5px] font-semibold hover:bg-white/90 active:scale-[0.97] transition-all duration-150"
+          className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-white text-[#0b0c0e] text-[13.5px] font-medium hover:bg-white/90 active:scale-[0.97] transition-[color,background-color,border-color,opacity,transform] duration-150"
           style={{ fontFamily: F_BODY }}
         >
           <ArrowLeft size={14} />

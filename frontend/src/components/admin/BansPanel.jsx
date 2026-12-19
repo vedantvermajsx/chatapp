@@ -52,7 +52,7 @@ export default function BansPanel() {
           <div className="flex items-center gap-2 min-w-0">
             <ShieldBan className="w-4 h-4 flex-shrink-0" style={{ color: '#f59e0b' }} />
             <div className="min-w-0">
-              <p className="text-sm font-semibold truncate" style={{ color: theme.otherMessageText }}>{b.username || b.userId}</p>
+              <p className="text-sm font-medium truncate" style={{ color: theme.otherMessageText }}>{b.username || b.userId}</p>
               <p className="text-[11px]" style={{ color: theme.muted }}>
                 {b.expiresAt ? `Blocked until ${new Date(b.expiresAt).toLocaleString()}` : 'Blocked'}
               </p>

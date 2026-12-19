@@ -53,17 +53,17 @@ const UserSettingsModal = ({ user, onClose, onUpdateSuccess }) => {
       type="button"
       onClick={onClick}
       disabled={isBusy}
-      className="w-full flex items-center justify-between gap-3 px-4 py-3 rounded-xl transition-all disabled:opacity-60"
+      className="w-full flex items-center justify-between gap-3 px-4 py-3 rounded-xl transition-[color,background-color,border-color,opacity,transform] disabled:opacity-60"
       style={toggleStyle}
     >
       <span className="text-left">
-        <span className="block text-sm font-semibold" style={{ color: theme.otherMessageText }}>{label}</span>
+        <span className="block text-sm font-medium" style={{ color: theme.otherMessageText }}>{label}</span>
         <span className="block text-xs opacity-70" style={{ color: theme.otherUsernameColor }}>{hint}</span>
       </span>
       {isBusy ? (
         <LoaderMini className="w-5 h-5 animate-spin" />
       ) : (
-        <span className={`relative inline-flex h-6 w-11 shrink-0 items-center rounded-full transition-colors ${on ? 'bg-green-500' : 'bg-gray-400'}`}>
+        <span className={`relative inline-flex h-6 w-11 shrink-0 items-center rounded-full transition-[color,background-color,border-color,opacity,transform] ${on ? 'bg-green-500' : 'bg-gray-400'}`}>
           <span className={`inline-block h-5 w-5 transform rounded-full bg-white transition-transform ${on ? 'translate-x-5' : 'translate-x-0.5'}`} />
         </span>
       )}
@@ -161,8 +161,8 @@ const UserSettingsModal = ({ user, onClose, onUpdateSuccess }) => {
       <div className="absolute inset-0 glass-scrim" onClick={onClose} />
       <div role="dialog" aria-modal="true" className="glass-strong pop-in relative rounded-2xl w-full max-w-md overflow-hidden flex flex-col max-h-[90vh]">
         <div className="p-6 border-b flex items-center justify-between" style={{ borderColor: isLight ? '#cbd5e0' : '#4a5568' }}>
-          <h2 className="text-xl font-bold" style={{ color: theme.otherMessageText }}>{isGuest ? 'Notifications' : 'Profile Settings'}</h2>
-          <button onClick={onClose} className="p-2 rounded-full transition-all" style={{
+          <h2 className="text-xl font-medium" style={{ color: theme.otherMessageText }}>{isGuest ? 'Notifications' : 'Profile Settings'}</h2>
+          <button onClick={onClose} className="p-2 rounded-full transition-[color,background-color,border-color,opacity,transform]" style={{
             backgroundColor: theme.background,
             boxShadow: isLight ? '0 1px 2px rgba(0,0,0,0.06)' : '0 1px 2px rgba(0,0,0,0.28)'
           }}>
@@ -183,7 +183,7 @@ const UserSettingsModal = ({ user, onClose, onUpdateSuccess }) => {
                       type="button"
                       onClick={() => fileInputRef.current?.click()}
                       disabled={isUploading}
-                      className="absolute bottom-0 right-0 p-2 rounded-full transition-all border"
+                      className="absolute bottom-0 right-0 p-2 rounded-full transition-[color,background-color,border-color,opacity,transform] border"
                       style={{
                         backgroundColor: theme.background,
                         boxShadow: isLight ? '0 1px 2px rgba(0,0,0,0.06)' : '0 1px 2px rgba(0,0,0,0.28)',
@@ -207,12 +207,12 @@ const UserSettingsModal = ({ user, onClose, onUpdateSuccess }) => {
                 </div>
 
                 <div>
-                  <label className="block text-sm font-bold mb-2" style={{ color: theme.otherUsernameColor }}>Username</label>
+                  <label className="block text-sm font-medium mb-2" style={{ color: theme.otherUsernameColor }}>Username</label>
                   <input
                     type="text"
                     value={username}
                     onChange={(e) => setUsername(e.target.value)}
-                    className="w-full px-4 py-3 border-none rounded-xl  transition-all"
+                    className="w-full px-4 py-3 border-none rounded-xl  transition-[color,background-color,border-color,opacity,transform]"
                     style={{
                       backgroundColor: theme.background,
                       color: theme.otherMessageText,
@@ -220,19 +220,19 @@ const UserSettingsModal = ({ user, onClose, onUpdateSuccess }) => {
                     }}
                     required
                   />
-                  {usernameStatus === 'checking' && <p className="text-sm text-blue-500 mt-2 flex items-center font-semibold"><LoaderMini className="w-4 h-4 mr-1 animate-spin" /> Checking availability...</p>}
-                  {usernameStatus === 'available' && <p className="text-sm text-green-500 mt-2 font-semibold">✓ Username is available</p>}
-                  {usernameStatus === 'taken' && <p className="text-sm text-red-500 mt-2 font-semibold">✗ Username is already taken</p>}
-                  {usernameStatus === 'invalid' && <p className="text-sm text-red-500 mt-2 font-semibold">Username must be at least 2 characters</p>}
+                  {usernameStatus === 'checking' && <p className="text-sm text-blue-500 mt-2 flex items-center font-medium"><LoaderMini className="w-4 h-4 mr-1 animate-spin" /> Checking availability...</p>}
+                  {usernameStatus === 'available' && <p className="text-sm text-green-500 mt-2 font-medium">Username is available</p>}
+                  {usernameStatus === 'taken' && <p className="text-sm text-red-500 mt-2 font-medium">Username is already taken</p>}
+                  {usernameStatus === 'invalid' && <p className="text-sm text-red-500 mt-2 font-medium">Username must be at least 2 characters</p>}
                 </div>
 
                 <div>
-                  <label className="block text-sm font-bold mb-2" style={{ color: theme.otherUsernameColor }}>Bio</label>
+                  <label className="block text-sm font-medium mb-2" style={{ color: theme.otherUsernameColor }}>Bio</label>
                   <textarea
                     value={bio}
                     onChange={(e) => setBio(e.target.value)}
                     rows={3}
-                    className="w-full px-4 py-3 border-none rounded-xl transition-all resize-none"
+                    className="w-full px-4 py-3 border-none rounded-xl transition-[color,background-color,border-color,opacity,transform] resize-none"
                     style={{
                       backgroundColor: theme.background,
                       color: theme.otherMessageText,
@@ -262,7 +262,7 @@ const UserSettingsModal = ({ user, onClose, onUpdateSuccess }) => {
               type="submit"
               form="profile-form"
               disabled={isSaving || isUploading || !hasChanges}
-              className="w-full py-4 font-bold rounded-2xl transition-all flex justify-center items-center gap-2 disabled:opacity-50 disabled:cursor-not-allowed"
+              className="w-full py-4 font-medium rounded-2xl transition-[color,background-color,border-color,opacity,transform] flex justify-center items-center gap-2 disabled:opacity-50 disabled:cursor-not-allowed"
               style={{
                 backgroundColor: theme.background,
                 color: theme.primary || theme.myMessageBubble,

@@ -30,7 +30,7 @@ const BlockedUsersList = ({ label = 'Blocked users', load, onUnblock }) => {
 
   return (
     <div>
-      <label className="block text-sm font-bold mb-2" style={{ color: theme.otherUsernameColor }}>{label}</label>
+      <label className="block text-sm font-medium mb-2" style={{ color: theme.otherUsernameColor }}>{label}</label>
       {list === null ? (
         <p className="text-xs opacity-70" style={{ color: theme.otherUsernameColor }}>Loading...</p>
       ) : list.length === 0 ? (
@@ -39,12 +39,12 @@ const BlockedUsersList = ({ label = 'Blocked users', load, onUnblock }) => {
         <ul className="space-y-2 max-h-40 overflow-y-auto custom-scrollbar">
           {list.map((b) => (
             <li key={b.userId} className="flex items-center justify-between gap-3 px-4 py-2 rounded-xl" style={{ backgroundColor: theme.background }}>
-              <span className="text-sm font-semibold truncate" style={{ color: theme.otherMessageText }}>{b.username}</span>
+              <span className="text-sm font-medium truncate" style={{ color: theme.otherMessageText }}>{b.username}</span>
               <button
                 type="button"
                 disabled={busyId === b.userId}
                 onClick={() => handleUnblock(b.userId)}
-                className="text-xs font-bold text-red-500 disabled:opacity-50"
+                className="text-xs font-medium text-red-500 disabled:opacity-50"
               >
                 Unblock
               </button>

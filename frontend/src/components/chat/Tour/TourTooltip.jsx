@@ -27,12 +27,12 @@ const TourTooltip = ({ step, index, total, style, cardRef, onNext, onBack, onSki
           >
             <Icon className="h-4 w-4" style={{ color: accent }} strokeWidth={2} />
           </div>
-          <span className="text-[11px] font-semibold uppercase tracking-wide" style={{ color: sub }}>
+          <span className="text-[11px] font-medium" style={{ color: sub }}>
             {index + 1} of {total}
           </span>
         </div>
 
-        <h3 className="text-[15px] font-bold leading-tight mb-1" style={{ color: fg }}>
+        <h3 className="text-[15px] font-medium leading-tight mb-1" style={{ color: fg }}>
           {step.title}
         </h3>
         <p className="text-[13px] leading-[1.5]" style={{ color: sub }}>
@@ -43,7 +43,7 @@ const TourTooltip = ({ step, index, total, style, cardRef, onNext, onBack, onSki
           {Array.from({ length: total }).map((_, i) => (
             <span
               key={i}
-              className="h-1.5 rounded-full transition-all"
+              className="h-1.5 rounded-full transition-[color,background-color,border-color,opacity,transform]"
               style={{
                 width: i === index ? 16 : 6,
                 backgroundColor: i === index ? accent : (isLight ? 'rgba(0,0,0,0.14)' : 'rgba(255,255,255,0.18)'),
@@ -56,7 +56,7 @@ const TourTooltip = ({ step, index, total, style, cardRef, onNext, onBack, onSki
           <button
             type="button"
             onClick={onSkip}
-            className="text-[13px] font-semibold px-1 py-1.5 rounded transition-opacity hover:opacity-70"
+            className="text-[13px] font-medium px-1 py-1.5 rounded transition-opacity hover:opacity-70"
             style={{ color: sub }}
           >
             Skip
@@ -66,7 +66,7 @@ const TourTooltip = ({ step, index, total, style, cardRef, onNext, onBack, onSki
               <button
                 type="button"
                 onClick={onBack}
-                className="text-[13px] font-semibold px-3 py-1.5 rounded-lg transition-colors"
+                className="text-[13px] font-medium px-3 py-1.5 rounded-lg transition-[color,background-color,border-color,opacity,transform]"
                 style={{ color: fg, backgroundColor: isLight ? 'rgba(0,0,0,0.06)' : 'rgba(255,255,255,0.08)' }}
               >
                 Back
@@ -75,7 +75,7 @@ const TourTooltip = ({ step, index, total, style, cardRef, onNext, onBack, onSki
             <button
               type="button"
               onClick={onNext}
-              className="text-[13px] font-semibold px-3.5 py-1.5 rounded-lg transition-[filter] hover:brightness-110"
+              className="text-[13px] font-medium px-3.5 py-1.5 rounded-lg transition-[filter] hover:brightness-110"
               style={{ color: theme.onPrimary, backgroundColor: accent }}
             >
               {isLast ? 'Done' : 'Next'}

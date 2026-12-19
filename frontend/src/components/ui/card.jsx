@@ -18,7 +18,7 @@ CardHeader.displayName = 'CardHeader';
 const CardTitle = forwardRef(({ className, ...props }, ref) => (
   <h3
     ref={ref}
-    className={cn('text-xl font-bold font-display leading-tight tracking-tight text-foreground', className)}
+    className={cn('text-xl font-medium font-display leading-tight tracking-tight text-foreground', className)}
     {...props}
   />
 ));

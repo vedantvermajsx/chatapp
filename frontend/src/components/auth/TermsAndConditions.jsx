@@ -64,7 +64,7 @@ export default function TermsAndConditions() {
               <img src="/icon.png" alt="GatherUp" className="w-10 h-10 object-contain" />
             </div>
             <span
-              className="text-gray-900 font-bold text-[15px]"
+              className="text-gray-900 font-medium text-[15px]"
               style={{ fontFamily: F_HEADING }}
             >
               GatherUp
@@ -73,7 +73,7 @@ export default function TermsAndConditions() {
 
           <Link
             to="/login"
-            className="flex items-center gap-1.5 px-4 py-2 rounded-xl border border-gray-200 bg-white text-[13px] font-medium text-gray-500 hover:text-gray-800 hover:border-gray-300 transition-all"
+            className="flex items-center gap-1.5 px-4 py-2 rounded-xl border border-gray-200 bg-white text-[13px] font-medium text-gray-500 hover:text-gray-800 hover:border-gray-300 transition-[color,background-color,border-color,opacity,transform]"
             style={{ fontFamily: F_BODY }}
           >
             <ArrowLeft size={13} />
@@ -83,13 +83,13 @@ export default function TermsAndConditions() {
 
         <div className="mb-8">
           <p
-            className="text-[12px] font-semibold text-[#16a34a] uppercase tracking-widest mb-3"
+            className="text-[12px] font-medium text-muted-foreground mb-3"
             style={{ fontFamily: F_BODY }}
           >
             Legal
           </p>
           <h1
-            className="text-[2.1rem] font-bold text-gray-900 tracking-tight leading-tight mb-2"
+            className="text-[2.1rem] font-medium text-gray-900 tracking-tight leading-tight mb-2"
             style={{ fontFamily: F_HEADING }}
           >
             Terms &amp; Conditions
@@ -106,7 +106,7 @@ export default function TermsAndConditions() {
           className="text-gray-500 leading-relaxed text-[14.5px] mb-8 pb-8 border-b border-gray-100"
           style={{ fontFamily: F_BODY }}
         >
-          Welcome to <strong className="text-gray-800 font-semibold">GatherUp</strong>. These Terms and Conditions govern your access to and use of our services. Please read them carefully before using the application.
+          Welcome to <strong className="text-gray-800 font-medium">GatherUp</strong>. These Terms and Conditions govern your access to and use of our services. Please read them carefully before using the application.
         </p>
 
         <div className="flex flex-col">
@@ -116,14 +116,14 @@ export default function TermsAndConditions() {
               className="flex items-start gap-5 py-6 border-b border-gray-100 last:border-b-0"
             >
               <span
-                className="text-[11.5px] font-bold tabular-nums text-[#16a34a] shrink-0 mt-0.5 w-6 text-right"
+                className="text-[11.5px] font-medium tabular-nums text-muted-foreground shrink-0 mt-0.5 w-6 text-right"
                 style={{ fontFamily: F_BODY }}
               >
                 {String(index + 1).padStart(2, '0')}
               </span>
               <div>
                 <h2
-                  className="font-semibold text-[15px] text-gray-900 mb-1.5"
+                  className="font-medium text-[15px] text-gray-900 mb-1.5"
                   style={{ fontFamily: F_HEADING }}
                 >
                   {item.title}

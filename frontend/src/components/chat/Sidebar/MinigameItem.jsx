@@ -16,10 +16,10 @@ const MinigameItem = memo(function MinigameItem({ game, label, Icon, onOpen }) {
       aria-label={`Play ${label}`}
       onClick={handleOpen}
       onKeyDown={(e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); handleOpen(); } }}
-      className="group relative mx-1 my-0.5 cursor-pointer transition-all"
+      className="group relative mx-1 my-0.5 cursor-pointer transition-[color,background-color,border-color,opacity,transform]"
     >
       <div
-        className="flex items-center gap-2.5 px-2 py-1.5 rounded-md ml-1 transition-colors duration-100"
+        className="flex items-center gap-2.5 px-2 py-1.5 rounded-md ml-1 transition-[color,background-color,border-color,opacity,transform] duration-100"
         onMouseEnter={(e) => {
           e.currentTarget.style.backgroundColor = theme.isLight
             ? 'rgba(78,80,88,0.10)'
@@ -36,7 +36,7 @@ const MinigameItem = memo(function MinigameItem({ game, label, Icon, onOpen }) {
           {Icon && <Icon className="w-4 h-4" style={{ color: theme.textPrimary }} strokeWidth={2} />}
         </div>
         <div className="flex-1 min-w-0">
-          <h3 className="font-semibold text-[15px] truncate leading-tight" style={{ color: theme.muted }}>
+          <h3 className="font-medium text-[15px] truncate leading-tight" style={{ color: theme.muted }}>
             {label}
           </h3>
           <p className="text-[13px] truncate leading-tight mt-0.5" style={{ color: theme.muted }}>

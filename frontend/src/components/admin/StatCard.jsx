@@ -11,7 +11,7 @@ export default function StatCard({ icon: Icon, label, value, sub, accent }) {
         <span className="text-xs font-medium" style={{ color: theme.muted }}>{label}</span>
         <Icon className="w-4 h-4" style={{ color: accent }} />
       </div>
-      <span className="text-2xl font-bold" style={{ color: theme.otherMessageText }}>{value}</span>
+      <span className="text-2xl font-medium" style={{ color: theme.otherMessageText }}>{value}</span>
       {sub && <span className="text-xs" style={{ color: theme.muted }}>{sub}</span>}
     </div>
   );

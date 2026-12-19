@@ -29,7 +29,7 @@ const SidebarFooter = ({ user, onShowSettings, onToggleThemePicker, onLogout }) 
           <Avatar url={user.avatar} name={user.username} gender={user.gender} size={8} />
           <div className="min-w-0">
             <p
-              className="text-[14px] font-semibold truncate leading-tight"
+              className="text-[14px] font-medium truncate leading-tight"
               style={{ color: theme.isLight ? '#060607' : '#f2f3f5' }}
             >
               {user.username}
@@ -47,7 +47,7 @@ const SidebarFooter = ({ user, onShowSettings, onToggleThemePicker, onLogout }) 
           {(user.isAdmin || user.role === 'admin') && (
             <button
               onClick={() => navigate('/admin')}
-              className="p-1.5 rounded transition-colors flex items-center justify-center"
+              className="p-1.5 rounded transition-[color,background-color,border-color,opacity,transform] flex items-center justify-center"
               title="Admin Analytics"
               style={{ color: theme.isLight ? '#b45309' : '#fbbf24' }}
               onMouseEnter={(e) => { e.currentTarget.style.backgroundColor = iconHoverBg; }}
@@ -58,7 +58,7 @@ const SidebarFooter = ({ user, onShowSettings, onToggleThemePicker, onLogout }) 
           )}
           <button
             onClick={onShowSettings}
-            className="p-1.5 rounded transition-colors flex items-center justify-center"
+            className="p-1.5 rounded transition-[color,background-color,border-color,opacity,transform] flex items-center justify-center"
             title="User Settings"
             style={{ color: iconColor }}
             onMouseEnter={(e) => { e.currentTarget.style.backgroundColor = iconHoverBg; }}
@@ -68,7 +68,7 @@ const SidebarFooter = ({ user, onShowSettings, onToggleThemePicker, onLogout }) 
           </button>
           <button
             onClick={() => setShowDownloads(true)}
-            className="relative p-1.5 rounded transition-colors flex items-center justify-center"
+            className="relative p-1.5 rounded transition-[color,background-color,border-color,opacity,transform] flex items-center justify-center"
             title="Downloads"
             style={{ color: iconColor }}
             onMouseEnter={(e) => { e.currentTarget.style.backgroundColor = iconHoverBg; }}
@@ -77,7 +77,7 @@ const SidebarFooter = ({ user, onShowSettings, onToggleThemePicker, onLogout }) 
             <Download className="w-4.5 h-4.5" style={{ width: '18px', height: '18px' }} />
             {activeCount > 0 && (
               <span
-                className="absolute -top-0.5 -right-0.5 min-w-[16px] h-4 px-1 rounded-full text-[10px] font-bold flex items-center justify-center"
+                className="absolute -top-0.5 -right-0.5 min-w-[16px] h-4 px-1 rounded-full text-[10px] font-medium flex items-center justify-center"
                 style={{ backgroundColor: theme.primary || '#6366f1', color: theme.onPrimary }}
               >
                 {activeCount > 9 ? '9+' : activeCount}
@@ -86,7 +86,7 @@ const SidebarFooter = ({ user, onShowSettings, onToggleThemePicker, onLogout }) 
           </button>
           <button
             onClick={onToggleThemePicker}
-            className="p-1.5 rounded transition-colors flex items-center justify-center"
+            className="p-1.5 rounded transition-[color,background-color,border-color,opacity,transform] flex items-center justify-center"
             title="Switch Theme"
             style={{ color: iconColor }}
             onMouseEnter={(e) => { e.currentTarget.style.backgroundColor = iconHoverBg; }}
@@ -96,7 +96,7 @@ const SidebarFooter = ({ user, onShowSettings, onToggleThemePicker, onLogout }) 
           </button>
           <button
             onClick={() => setShowSecurityPolicy(true)}
-            className="p-1.5 rounded transition-colors flex items-center justify-center"
+            className="p-1.5 rounded transition-[color,background-color,border-color,opacity,transform] flex items-center justify-center"
             title="Security & Policy"
             style={{ color: iconColor }}
             onMouseEnter={(e) => { e.currentTarget.style.backgroundColor = iconHoverBg; }}
@@ -106,7 +106,7 @@ const SidebarFooter = ({ user, onShowSettings, onToggleThemePicker, onLogout }) 
           </button>
           <button
             onClick={onLogout}
-            className="p-1.5 rounded transition-colors flex items-center justify-center"
+            className="p-1.5 rounded transition-[color,background-color,border-color,opacity,transform] flex items-center justify-center"
             title="Log Out"
             style={{ color: iconColor }}
             onMouseEnter={(e) => { e.currentTarget.style.backgroundColor = iconHoverBg; }}

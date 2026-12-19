@@ -35,7 +35,7 @@ export default function BlockUserModal({ userId, username, onClose, onDone }) {
         onClick={(e) => e.stopPropagation()}
       >
         <div className="flex items-center justify-between">
-          <h3 className="text-base font-semibold truncate" style={{ color: theme.otherMessageText }}>
+          <h3 className="text-base font-medium truncate" style={{ color: theme.otherMessageText }}>
             Block {username || 'user'}
           </h3>
           <button onClick={onClose} className="p-1 rounded-full flex-shrink-0" style={{ color: theme.muted }}>

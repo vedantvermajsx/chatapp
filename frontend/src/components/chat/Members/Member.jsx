@@ -38,7 +38,7 @@ const Member = memo(function Member({
 
             <div className="flex-1 min-w-0">
                 <p
-                    className="font-semibold truncate"
+                    className="font-medium truncate"
                     style={{ color: theme.otherMessageText }}
                 >
                     {member.username}
@@ -56,7 +56,7 @@ const Member = memo(function Member({
             {canBlock && member._id !== currentUserId && (
                 <button
                     onClick={() => onToggleBlock(member._id)}
-                    className="p-2 rounded-full transition-all"
+                    className="p-2 rounded-full transition-[color,background-color,border-color,opacity,transform]"
                     {...getNeumorphicProps(1, 1, 1, 2)}
                     title={isBlocked ? 'Unblock from messaging' : 'Block from messaging'}
                 >
@@ -70,7 +70,7 @@ const Member = memo(function Member({
             {member._id !== currentUserId && (
                 <button
                     onClick={() => onStartPrivateChat({ ...member, id: member.id || member._id })}
-                    className="p-2 rounded-full transition-all"
+                    className="p-2 rounded-full transition-[color,background-color,border-color,opacity,transform]"
                     {...getNeumorphicProps(1, 1, 1, 2)}
                     title="Private Chat"
                 >

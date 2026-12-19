@@ -88,11 +88,11 @@ const MembersPanel = memo(function MembersPanel({
           <div className="flex items-center justify-between">
             <div className="flex items-center gap-3">
               <Users className="w-6 h-6" style={{ color: theme.otherUsernameColor }} />
-              <h2 className="text-xl font-bold" style={{ color: theme.otherMessageText }}>Members</h2>
+              <h2 className="text-xl font-medium" style={{ color: theme.otherMessageText }}>Members</h2>
             </div>
             <button
               onClick={onClose}
-              className="p-3 rounded-full transition-all"
+              className="p-3 rounded-full transition-[color,background-color,border-color,opacity,transform]"
               style={{
                 backgroundColor: theme.background,
                 boxShadow: isLight ? '1px 1px 3px rgba(0,0,0,0.1), -1px -1px 3px rgba(255,255,255,0.8)' : '1px 1px 3px rgba(0,0,0,0.4), -1px -1px 3px rgba(255,255,255,0.05)'
@@ -146,7 +146,7 @@ const MembersPanel = memo(function MembersPanel({
             <>
               {onlineMembers.length > 0 && (
                 <div key={admin + 'panel' + 'online'} className="mb-5">
-                  <h3 className="text-sm font-bold mb-4 px-2" style={{ color: theme.otherUsernameColor }}>Online</h3>
+                  <h3 className="text-sm font-medium mb-4 px-2" style={{ color: theme.otherUsernameColor }}>Online</h3>
                   <div className="space-y-3">
                     {onlineMembers.map((member) => (
                       <Member
@@ -168,7 +168,7 @@ const MembersPanel = memo(function MembersPanel({
               {offlineMembers.length > 0 && (
                 <div key={admin + 'panel' + 'offline'}>
                   <div className="border-t my-4 mx-2" style={{ borderColor: isLight ? '#cbd5e0' : '#4a5568' }} />
-                  <h3 className="text-sm font-bold mb-4 px-2" style={{ color: theme.otherUsernameColor }}>Offline</h3>
+                  <h3 className="text-sm font-medium mb-4 px-2" style={{ color: theme.otherUsernameColor }}>Offline</h3>
                   <div className="space-y-3">
                     {offlineMembers.map((member) => (
                       <Member

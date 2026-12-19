@@ -76,7 +76,7 @@ const ChatHeader = memo(function ChatHeader({
   const iconHoverBg = theme.isLight ? 'rgba(0,0,0,0.06)' : 'rgba(255,255,255,0.06)';
 
   const iconBtn = (extraClass = '') => ({
-    className: `p-1.5 rounded-md transition-colors flex items-center justify-center ${extraClass}`,
+    className: `p-1.5 rounded-md transition-[color,background-color,border-color,opacity,transform] flex items-center justify-center ${extraClass}`,
     style: { color: iconColor },
     onMouseEnter: (e) => { e.currentTarget.style.backgroundColor = iconHoverBg; },
     onMouseLeave: (e) => { e.currentTarget.style.backgroundColor = 'transparent'; },
@@ -89,7 +89,7 @@ const ChatHeader = memo(function ChatHeader({
     >
       <button
         onClick={onToggleSidebar}
-        className="relative p-1.5 mr-2 rounded-md transition-colors flex-shrink-0 md:hidden flex items-center justify-center"
+        className="relative p-1.5 mr-2 rounded-md transition-[color,background-color,border-color,opacity,transform] flex-shrink-0 md:hidden flex items-center justify-center"
         style={{ color: iconColor }}
         onMouseEnter={(e) => { e.currentTarget.style.backgroundColor = iconHoverBg; }}
         onMouseLeave={(e) => { e.currentTarget.style.backgroundColor = 'transparent'; }}
@@ -98,7 +98,7 @@ const ChatHeader = memo(function ChatHeader({
         <ArrowLeft className="w-5 h-5" />
         {hiddenUnreadCount > 0 && (
           <span
-            className="absolute -top-1 -right-1 min-w-[18px] h-[18px] px-1.5 rounded-full flex items-center justify-center text-[11px] font-bold"
+            className="absolute -top-1 -right-1 min-w-[18px] h-[18px] px-1.5 rounded-full flex items-center justify-center text-[11px] font-medium"
             style={{ backgroundColor: '#f23f43', color: '#fff' }}
           >
             {hiddenUnreadCount > 99 ? '99+' : hiddenUnreadCount}
@@ -114,10 +114,10 @@ const ChatHeader = memo(function ChatHeader({
                 className="w-6 h-6 rounded flex items-center justify-center flex-shrink-0"
                 style={{ backgroundColor: theme.isLight ? 'rgba(0,0,0,0.06)' : 'rgba(255,255,255,0.06)' }}
               >
-                <span style={{ color: subText }} className="text-[13px] font-bold">#</span>
+                <span style={{ color: subText }} className="text-[13px] font-medium">#</span>
               </div>
               <div className="min-w-0">
-                <h2 className="text-[16px] font-semibold truncate leading-tight" style={{ color: headerText }}>
+                <h2 className="text-[16px] font-medium truncate leading-tight" style={{ color: headerText }}>
                   {currentRoom.groupName}
                 </h2>
                 {currentRoom.groupDescription && (
@@ -148,7 +148,7 @@ const ChatHeader = memo(function ChatHeader({
               <button
                 onClick={(isRoomAdmin && !currentRoom?.isDeleted) ? handleDeleteRoom : handleLeaveRoom}
                 disabled={leaveRoomMutation.isPending || deleteRoomMutation.isPending}
-                className="px-2 py-1 rounded-md transition-colors text-[13px] font-semibold disabled:opacity-50 flex items-center gap-1"
+                className="px-2 py-1 rounded-md transition-[color,background-color,border-color,opacity,transform] text-[13px] font-medium disabled:opacity-50 flex items-center gap-1"
                 style={{ color: '#f23f43' }}
                 onMouseEnter={(e) => { e.currentTarget.style.backgroundColor = theme.isLight ? 'rgba(242,63,67,0.10)' : 'rgba(242,63,67,0.16)'; }}
                 onMouseLeave={(e) => { e.currentTarget.style.backgroundColor = 'transparent'; }}
@@ -189,7 +189,7 @@ const ChatHeader = memo(function ChatHeader({
                 )}
               </button>
               <div className="min-w-0">
-                <h2 className="text-[16px] font-semibold truncate leading-tight" style={{ color: headerText }}>
+                <h2 className="text-[16px] font-medium truncate leading-tight" style={{ color: headerText }}>
                   {currentPrivateChat.username}
                 </h2>
                 <p className="text-[14px] leading-tight" style={{ color: subText }}>

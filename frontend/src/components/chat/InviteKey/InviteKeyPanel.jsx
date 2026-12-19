@@ -58,7 +58,7 @@ const InviteKeyPanel = ({ room }) => {
 
   return (
     <div>
-      <label className="flex items-center gap-1.5 text-sm font-bold mb-2" style={{ color: theme.otherUsernameColor }}>
+      <label className="flex items-center gap-1.5 text-sm font-medium mb-2" style={{ color: theme.otherUsernameColor }}>
         <KeyRound className="w-3.5 h-3.5" strokeWidth={1.75} /> Invite key
       </label>
 
@@ -66,7 +66,7 @@ const InviteKeyPanel = ({ room }) => {
         <>
           <div className="flex items-center gap-1.5">
             <code
-              className="flex-1 min-w-0 truncate text-[15px] font-semibold"
+              className="flex-1 min-w-0 truncate text-[15px] font-medium"
               style={{ color: theme.otherMessageText, letterSpacing: '0.25em' }}
               aria-label="Invite key hidden"
             >
@@ -77,7 +77,7 @@ const InviteKeyPanel = ({ room }) => {
               onClick={copy}
               title="Copy invite key"
               aria-label="Copy invite key"
-              className="flex-shrink-0 p-1.5 rounded-md transition-colors"
+              className="flex-shrink-0 p-1.5 rounded-md transition-[color,background-color,border-color,opacity,transform]"
               style={{ color: copied ? '#23a559' : accent }}
             >
               {copied ? <Check className="w-4 h-4" strokeWidth={1.75} /> : <Copy className="w-4 h-4" strokeWidth={1.75} />}
@@ -99,7 +99,7 @@ const InviteKeyPanel = ({ room }) => {
         type="button"
         onClick={generate}
         disabled={isGenerating}
-        className="w-full py-2.5 rounded-xl font-bold text-[13.5px] transition-all flex items-center justify-center gap-2 disabled:opacity-50 disabled:cursor-not-allowed"
+        className="w-full py-2.5 rounded-xl font-medium text-[13.5px] transition-[color,background-color,border-color,opacity,transform] flex items-center justify-center gap-2 disabled:opacity-50 disabled:cursor-not-allowed"
         style={{
           backgroundColor: theme.background,
           color: theme.primary || theme.myMessageBubble,

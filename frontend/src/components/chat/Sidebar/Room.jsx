@@ -16,18 +16,18 @@ const Room = memo(function Room({ room, currentRoom, handleJoinRoom, unread = 0 
             aria-label={`${room.groupName}${room.isPrivate ? ', private' : ''}${room.readOnly ? ', read-only' : ''}${unread > 0 ? `, ${unread} unread` : ''}${room.isDeleted ? ', deleted' : ''}`}
             onClick={() => handleJoinRoom(room._id, room)}
             onKeyDown={(e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); handleJoinRoom(room._id, room); } }}
-            className={`group relative mx-1 my-0.5 cursor-pointer transition-all`}
+            className={`group relative mx-1 my-0.5 cursor-pointer transition-[color,background-color,border-color,opacity,transform]`}
             style={room.isDeleted ? { opacity: 0.45 } : undefined}
         >
             <div
-                className={`absolute left-0 top-1/2 -translate-y-1/2 w-1 rounded-r-full transition-all duration-150`}
+                className={`absolute left-0 top-1/2 -translate-y-1/2 w-1 rounded-r-full transition-[color,background-color,border-color,opacity,transform] duration-150`}
                 style={{
                     height: '0px',
                     backgroundColor: isActive ? theme.otherMessageText : 'transparent',
                 }}
             />
             <div
-                className={`flex items-center gap-2.5 px-2.5 py-2 rounded-xl ml-1 transition-colors duration-150`}
+                className={`flex items-center gap-2.5 px-2.5 py-2 rounded-xl ml-1 transition-[color,background-color,border-color,opacity,transform] duration-150`}
                 style={{
                     backgroundColor: isActive
                         ? 'color-mix(in srgb, var(--g-accent) 22%, transparent)'
@@ -52,7 +52,7 @@ const Room = memo(function Room({ room, currentRoom, handleJoinRoom, unread = 0 
                 </div>
                 <div className="flex-1 min-w-0">
                     <h3
-                        className="flex items-center gap-1.5 font-semibold text-[15px] leading-tight"
+                        className="flex items-center gap-1.5 font-medium text-[15px] leading-tight"
                         style={{
                             color: isActive
                                 ? theme.otherMessageText
@@ -101,7 +101,7 @@ const Room = memo(function Room({ room, currentRoom, handleJoinRoom, unread = 0 
                 {unread > 0 && (
                     <div className="flex-shrink-0 flex items-center justify-center">
                         <span
-                            className="min-w-[18px] h-[18px] px-1.5 rounded-full flex items-center justify-center text-[11px] font-bold"
+                            className="min-w-[18px] h-[18px] px-1.5 rounded-full flex items-center justify-center text-[11px] font-medium"
                             style={{ backgroundColor: '#d92d31', color: '#ffffff' }}
                         >
                             {unread > 99 ? '99+' : unread}

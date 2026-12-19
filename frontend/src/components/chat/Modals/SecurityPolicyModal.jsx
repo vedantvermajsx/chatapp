@@ -25,7 +25,7 @@ const SecurityPolicyModal = ({ onClose }) => {
         <Icon className="w-4 h-4" style={{ color: accent }} />
       </div>
       <div className="flex-1 min-w-0">
-        <p className="text-sm font-semibold" style={{ color: theme.otherMessageText }}>{label}</p>
+        <p className="text-sm font-medium" style={{ color: theme.otherMessageText }}>{label}</p>
       </div>
       {external && <ExternalLink className="w-3.5 h-3.5 flex-shrink-0" style={{ color: subText }} />}
     </div>
@@ -40,15 +40,15 @@ const SecurityPolicyModal = ({ onClose }) => {
         className="glass-strong pop-in relative rounded-2xl w-full max-w-md overflow-hidden flex flex-col max-h-[90vh]"
       >
         <div className="p-5 border-b flex items-center justify-between" style={{ borderColor: border }}>
-          <h2 className="text-base font-bold" style={{ color: theme.otherMessageText }}>Security &amp; Policy</h2>
-          <button onClick={onClose} className="p-1.5 rounded-full transition-all">
+          <h2 className="text-base font-medium" style={{ color: theme.otherMessageText }}>Security &amp; Policy</h2>
+          <button onClick={onClose} className="p-1.5 rounded-full transition-[color,background-color,border-color,opacity,transform]">
             <X className="w-6 h-6" style={{ color: theme.otherUsernameColor }} />
           </button>
         </div>
 
         <div className="p-5 overflow-y-auto custom-scrollbar space-y-5">
           <div>
-            <p className="text-xs font-bold mb-2 px-1" style={{ color: subText }}>ACCOUNT SECURITY</p>
+            <p className="text-xs font-medium mb-2 px-1" style={{ color: subText }}>ACCOUNT SECURITY</p>
             <div className="rounded-2xl overflow-hidden border" style={{ backgroundColor: cardBg, borderColor: border }}>
               <Row icon={Lock} label="Session token" sub="Your login is protected with a secure token stored only in this browser." />
               <div style={{ borderBottom: 'none' }}>
@@ -58,7 +58,7 @@ const SecurityPolicyModal = ({ onClose }) => {
           </div>
 
           <div>
-            <p className="text-xs font-bold mb-2 px-1" style={{ color: subText }}>LEGAL</p>
+            <p className="text-xs font-medium mb-2 px-1" style={{ color: subText }}>LEGAL</p>
             <div className="rounded-2xl overflow-hidden border" style={{ backgroundColor: cardBg, borderColor: border }}>
               {LINKS.map((item) => (
                 <a key={item.key} href={item.url} target="_blank" rel="noopener noreferrer" className="block">
@@ -69,7 +69,7 @@ const SecurityPolicyModal = ({ onClose }) => {
           </div>
 
           <div className="px-1">
-            <p className="text-sm font-bold mb-1.5" style={{ color: theme.otherMessageText }}>How we handle your data</p>
+            <p className="text-sm font-medium mb-1.5" style={{ color: theme.otherMessageText }}>How we handle your data</p>
             <p className="text-xs leading-relaxed" style={{ color: subText }}>
               Messages and media are stored to keep your chats in sync across sessions. Cached data lives
               in this browser and is managed automatically.

@@ -44,7 +44,7 @@ export default function ChatMediaPreview({ selectedFile, isProcessingMedia, onRe
             <LoaderMini className="w-8 h-8 animate-spin" style={{ color: theme.otherMessageText }} />
           </div>
           <div className="flex-1 min-w-0">
-            <p className="text-sm font-semibold" style={{ color: theme.otherMessageText }}>Processing media...</p>
+            <p className="text-sm font-medium" style={{ color: theme.otherMessageText }}>Processing media...</p>
             <p className="text-xs" style={{ color: theme.otherUsernameColor }}>Please wait</p>
           </div>
         </>
@@ -87,7 +87,7 @@ export default function ChatMediaPreview({ selectedFile, isProcessingMedia, onRe
             </div>
           )}
           <div className="flex-1 min-w-0">
-            <p className="text-sm font-semibold truncate" style={{ color: theme.otherMessageText }}>{selectedFile.name}</p>
+            <p className="text-sm font-medium truncate" style={{ color: theme.otherMessageText }}>{selectedFile.name}</p>
             <p className="text-xs" style={{ color: theme.otherUsernameColor }}>{formatFileSize(selectedFile.size)}</p>
           </div>
           <button

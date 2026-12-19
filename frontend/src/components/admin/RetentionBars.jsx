@@ -13,7 +13,7 @@ export default function RetentionBars({ activity }) {
     <div className="flex items-end gap-4 h-32">
       {items.map((it) => (
         <div key={it.label} className="flex-1 flex flex-col items-center gap-1 h-full justify-end">
-          <span className="text-xs font-semibold" style={{ color: theme.otherMessageText }}>{formatNumber(it.value)}</span>
+          <span className="text-xs font-medium" style={{ color: theme.otherMessageText }}>{formatNumber(it.value)}</span>
           <div
             className="w-full rounded-t-md"
             style={{ height: `${Math.max((it.value / max) * 100, 2)}%`, backgroundColor: it.color }}

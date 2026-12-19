@@ -91,13 +91,13 @@ class MessageService {
     const { iv, senderKeyWrapped, receiverKeyWrapped, ...clean } = replyTo;
     const isOwn = String(replyTo.senderId) === String(selfId);
     const wrappedKeyForMe = isOwn ? senderKeyWrapped : receiverKeyWrapped;
-    if (!wrappedKeyForMe) return { ...clean, text: '🔒 Unable to decrypt message' };
+    if (!wrappedKeyForMe) return { ...clean, text: 'Unable to decrypt message' };
     try {
       const text = await decryptPrivateMessage(replyTo.text, iv, wrappedKeyForMe, privateKeyPem);
       return { ...clean, text };
     } catch (err) {
       console.error('[messageService] private replyTo decrypt failed:', err.message);
-      return { ...clean, text: '🔒 Unable to decrypt message' };
+      return { ...clean, text: 'Unable to decrypt message' };
     }
   }
 
@@ -113,13 +113,13 @@ class MessageService {
       const { iv, senderKeyWrapped, receiverKeyWrapped, ...clean } = msg;
       const isOwn = String(msg.senderId) === String(selfId);
       const wrappedKeyForMe = isOwn ? senderKeyWrapped : receiverKeyWrapped;
-      if (!wrappedKeyForMe) return { ...clean, text: '🔒 Unable to decrypt message', replyTo };
+      if (!wrappedKeyForMe) return { ...clean, text: 'Unable to decrypt message', replyTo };
       try {
         const text = await decryptPrivateMessage(msg.text ?? msg.content, iv, wrappedKeyForMe, privateKeyPem);
         return { ...clean, text, replyTo };
       } catch (err) {
         console.error('[messageService] private decrypt failed:', err.message);
-        return { ...clean, text: '🔒 Unable to decrypt message', replyTo };
+        return { ...clean, text: 'Unable to decrypt message', replyTo };
       }
     }));
   }

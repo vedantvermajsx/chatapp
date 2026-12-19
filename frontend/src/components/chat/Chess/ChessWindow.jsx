@@ -145,14 +145,14 @@ const ChessWindow = ({ username, joinCode, onClose, onGameCreated, onActiveChang
             <button
               onClick={toggleFullscreen}
               aria-label="Exit fullscreen"
-              className="w-7 h-7 rounded-full bg-white/10 hover:bg-white/20 text-white flex items-center justify-center transition-colors"
+              className="w-7 h-7 rounded-full bg-white/10 hover:bg-white/20 text-white flex items-center justify-center transition-[color,background-color,border-color,opacity,transform]"
             >
               <Minimize2 className="w-3.5 h-3.5" />
             </button>
             <button
               onClick={handleClose}
               aria-label="Close chess"
-              className="w-7 h-7 rounded-full bg-red-500 hover:bg-red-600 text-white flex items-center justify-center transition-colors"
+              className="w-7 h-7 rounded-full bg-red-500 hover:bg-red-600 text-white flex items-center justify-center transition-[color,background-color,border-color,opacity,transform]"
             >
               <X className="w-4 h-4" />
             </button>
@@ -180,7 +180,7 @@ const ChessWindow = ({ username, joinCode, onClose, onGameCreated, onActiveChang
         willChange: 'transform',
         transform: `translate(${posRef.current.x}px, ${posRef.current.y}px)`,
       }}
-      className="bg-gray-950 rounded-2xl shadow-2xl overflow-hidden flex flex-col border border-white/10"
+      className="bg-gray-950 rounded-2xl shadow-lg overflow-hidden flex flex-col border border-white/10"
     >
       <div
         onPointerDown={onPointerDown}
@@ -199,21 +199,21 @@ const ChessWindow = ({ username, joinCode, onClose, onGameCreated, onActiveChang
           <button
             onClick={toggleFullscreen}
             aria-label="Fullscreen chess"
-            className="w-7 h-7 rounded-full bg-white/10 hover:bg-white/20 text-white flex items-center justify-center transition-colors"
+            className="w-7 h-7 rounded-full bg-white/10 hover:bg-white/20 text-white flex items-center justify-center transition-[color,background-color,border-color,opacity,transform]"
           >
             <Maximize2 className="w-3.5 h-3.5" />
           </button>
           <button
             onClick={() => setMinimized((m) => !m)}
             aria-label={minimized ? 'Restore chess' : 'Minimize chess'}
-            className="w-7 h-7 rounded-full bg-white/10 hover:bg-white/20 text-white flex items-center justify-center transition-colors"
+            className="w-7 h-7 rounded-full bg-white/10 hover:bg-white/20 text-white flex items-center justify-center transition-[color,background-color,border-color,opacity,transform]"
           >
             {minimized ? <Maximize2 className="w-3.5 h-3.5" /> : <Minus className="w-4 h-4" />}
           </button>
           <button
             onClick={handleClose}
             aria-label="Close chess"
-            className="w-7 h-7 rounded-full bg-red-500 hover:bg-red-600 text-white flex items-center justify-center transition-colors"
+            className="w-7 h-7 rounded-full bg-red-500 hover:bg-red-600 text-white flex items-center justify-center transition-[color,background-color,border-color,opacity,transform]"
           >
             <X className="w-4 h-4" />
           </button>

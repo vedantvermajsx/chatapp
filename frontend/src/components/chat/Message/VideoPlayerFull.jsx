@@ -563,7 +563,7 @@ function VideoPlayer({
             aria-label="Loading"
           />
         ) : !playing ? (
-          <div className="rounded-full bg-black/55 p-3.5 backdrop-blur-sm" aria-hidden="true">
+          <div className="rounded-full bg-black/55 p-3.5" aria-hidden="true">
             <Play className="h-7 w-7 text-white" fill="currentColor" />
           </div>
         ) : null}
@@ -572,7 +572,7 @@ function VideoPlayer({
       {/* on-screen display, like VLC */}
       {hud && (
         <div
-          className="pointer-events-none absolute left-1/2 top-3 -translate-x-1/2 rounded-md bg-black/70 px-3 py-1 text-xs font-semibold text-white"
+          className="pointer-events-none absolute left-1/2 top-3 -translate-x-1/2 rounded-md bg-black/70 px-3 py-1 text-xs font-medium text-white"
           role="status"
         >
           {hud}
@@ -664,7 +664,7 @@ function VideoPlayer({
                 value={effectiveVolume}
                 onChange={(e) => changeVolume(Number(e.target.value), { announce: false })}
                 aria-label="Volume"
-                className="h-1 w-0 cursor-pointer opacity-0 transition-all duration-150 group-focus-within/vol:mx-1 group-focus-within/vol:w-16 group-focus-within/vol:opacity-100 group-hover/vol:mx-1 group-hover/vol:w-16 group-hover/vol:opacity-100"
+                className="h-1 w-0 cursor-pointer opacity-0 transition-[color,background-color,border-color,opacity,transform] duration-150 group-focus-within/vol:mx-1 group-focus-within/vol:w-16 group-focus-within/vol:opacity-100 group-hover/vol:mx-1 group-hover/vol:w-16 group-hover/vol:opacity-100"
                 style={{ accentColor: ACCENT }}
               />
             )}
@@ -694,7 +694,7 @@ function VideoPlayer({
               title="Settings"
             >
               <Settings className={`h-4 w-4 transition-transform ${menu !== 'closed' ? 'rotate-45' : ''}`} />
-              {canSwitch && <span className="text-[11px] font-bold">{current?.label || 'HD'}</span>}
+              {canSwitch && <span className="text-[11px] font-medium">{current?.label || 'HD'}</span>}
             </button>
 
             {menu !== 'closed' && (
@@ -702,7 +702,7 @@ function VideoPlayer({
                 role="menu"
                 aria-label={menu === 'main' ? 'Settings' : menu === 'quality' ? 'Quality' : 'Playback speed'}
                 style={{ maxHeight: height ? Math.max(88, Math.min(256, height - 64)) : 256 }}
-                className="absolute bottom-10 right-0 z-20 w-48 overflow-y-auto rounded-lg bg-black/90 py-1 shadow-xl backdrop-blur-sm"
+                className="absolute bottom-10 right-0 z-20 w-48 overflow-y-auto rounded-lg bg-black/90 py-1 shadow-xl"
               >
                 {menu === 'main' && (
                   <>
@@ -743,7 +743,7 @@ function VideoPlayer({
 
                 {menu === 'quality' && (
                   <>
-                    <button type="button" className={`${menuRow} justify-start border-b border-white/10 font-semibold`} onClick={() => setMenu('main')}>
+                    <button type="button" className={`${menuRow} justify-start border-b border-white/10 font-medium`} onClick={() => setMenu('main')}>
                       <ChevronLeft className="h-3.5 w-3.5" />
                       Quality
                     </button>
@@ -765,7 +765,7 @@ function VideoPlayer({
 
                 {menu === 'speed' && (
                   <>
-                    <button type="button" className={`${menuRow} justify-start border-b border-white/10 font-semibold`} onClick={() => setMenu('main')}>
+                    <button type="button" className={`${menuRow} justify-start border-b border-white/10 font-medium`} onClick={() => setMenu('main')}>
                       <ChevronLeft className="h-3.5 w-3.5" />
                       Speed
                     </button>

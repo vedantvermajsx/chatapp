@@ -64,7 +64,7 @@ const DownloadsModal = ({ onClose }) => {
       disabled={disabled}
       title={title}
       aria-label={title}
-      className="dl-btn p-2 rounded-lg transition-colors disabled:opacity-50"
+      className="dl-btn p-2 rounded-lg transition-[color,background-color,border-color,opacity,transform] disabled:opacity-50"
       style={{ color: subText, '--dl-hover': danger ? '#ef444422' : hoverBg, '--dl-hover-color': danger ? '#ef4444' : titleColor }}
     >
       {children}
@@ -87,7 +87,7 @@ const DownloadsModal = ({ onClose }) => {
               <HardDriveDownload className="w-[18px] h-[18px]" style={{ color: accent }} />
             </div>
             <div className="min-w-0">
-              <h2 className="text-[15px] font-bold leading-tight" style={{ color: titleColor }}>Downloads</h2>
+              <h2 className="text-[15px] font-medium leading-tight" style={{ color: titleColor }}>Downloads</h2>
               <p className="text-[11px] leading-tight mt-0.5" style={{ color: subText }}>
                 {activeCount > 0 ? `${activeCount} in progress` : `${downloads.length} ${downloads.length === 1 ? 'file' : 'files'}`}
               </p>
@@ -110,7 +110,7 @@ const DownloadsModal = ({ onClose }) => {
               <div className="w-12 h-12 rounded-2xl flex items-center justify-center mb-1" style={{ backgroundColor: `${accent}1a` }}>
                 <Download className="w-6 h-6" style={{ color: accent }} />
               </div>
-              <p className="text-sm font-semibold" style={{ color: titleColor }}>No downloads yet</p>
+              <p className="text-sm font-medium" style={{ color: titleColor }}>No downloads yet</p>
               <p className="text-xs max-w-[15rem]" style={{ color: subText }}>
                 Images, videos and files you download from chats will show up here.
               </p>
@@ -129,7 +129,7 @@ const DownloadsModal = ({ onClose }) => {
                 return (
                   <li
                     key={item.id}
-                    className="dl-row flex items-center gap-3 px-3 py-2.5 rounded-xl transition-colors"
+                    className="dl-row flex items-center gap-3 px-3 py-2.5 rounded-xl transition-[color,background-color,border-color,opacity,transform]"
                     style={{ '--dl-row': cardBg }}
                   >
                     <div
@@ -144,7 +144,7 @@ const DownloadsModal = ({ onClose }) => {
                     </div>
 
                     <div className="flex-1 min-w-0">
-                      <p className="text-[13px] font-semibold truncate" style={{ color: titleColor }} title={item.filename}>
+                      <p className="text-[13px] font-medium truncate" style={{ color: titleColor }} title={item.filename}>
                         {item.filename}
                       </p>
                       {isActive ? (
@@ -192,7 +192,7 @@ const DownloadsModal = ({ onClose }) => {
           <div className="px-5 py-3 border-t flex justify-end" style={{ borderColor: border }}>
             <button
               onClick={clearDownloads}
-              className="dl-btn flex items-center gap-2 px-3 py-1.5 rounded-lg text-xs font-semibold transition-colors"
+              className="dl-btn flex items-center gap-2 px-3 py-1.5 rounded-lg text-xs font-medium transition-[color,background-color,border-color,opacity,transform]"
               style={{ color: subText, '--dl-hover': '#ef444422', '--dl-hover-color': '#ef4444' }}
             >
               <Trash2 className="w-3.5 h-3.5" />

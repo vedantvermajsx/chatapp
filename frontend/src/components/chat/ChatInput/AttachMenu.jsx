@@ -4,11 +4,11 @@ import { Paperclip, FileText, Image as ImageIcon, Video, Music, Folder, X } from
 const DOC_ACCEPT = '.pdf,.doc,.docx,.xls,.xlsx,.ppt,.pptx,.odt,.ods,.odp,.txt,.rtf,.csv,.md,.epub';
 
 const OPTIONS = [
-  { id: 'photo', label: 'Photos', hint: 'JPG, PNG, GIF', accept: 'image/*', Icon: ImageIcon, from: '#f0568a', to: '#c42a60' },
-  { id: 'video', label: 'Videos', hint: 'MP4, MOV, WebM', accept: 'video/*', Icon: Video, from: '#c566e8', to: '#8f2fb3' },
-  { id: 'music', label: 'Music', hint: 'MP3, WAV, OGG', accept: 'audio/*', Icon: Music, from: '#f7973a', to: '#d9680c' },
-  { id: 'document', label: 'Document', hint: 'PDF, DOCX, XLSX', accept: DOC_ACCEPT, Icon: FileText, from: '#6f76d6', to: '#444a9c' },
-  { id: 'file', label: 'Any file', hint: 'Up to 50 MB', accept: '*/*', Icon: Folder, from: '#2bb5a8', to: '#0b7f75' },
+  { id: 'photo', label: 'Photos', hint: 'JPG, PNG, GIF', accept: 'image/*', Icon: ImageIcon },
+  { id: 'video', label: 'Videos', hint: 'MP4, MOV, WebM', accept: 'video/*', Icon: Video },
+  { id: 'music', label: 'Music', hint: 'MP3, WAV, OGG', accept: 'audio/*', Icon: Music },
+  { id: 'document', label: 'Document', hint: 'PDF, DOCX, XLSX', accept: DOC_ACCEPT, Icon: FileText },
+  { id: 'file', label: 'Any file', hint: 'Up to 50 MB', accept: '*/*', Icon: Folder },
 ];
 
 export default function AttachMenu({ theme, disabled, onPick }) {
@@ -37,7 +37,7 @@ export default function AttachMenu({ theme, disabled, onPick }) {
         onClick={() => setOpen((v) => !v)}
         onMouseDown={(e) => e.preventDefault()}
         onTouchStart={(e) => e.preventDefault()}
-        className="flex items-center justify-center rounded-full transition-transform duration-200 cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed hover:scale-110 active:scale-95"
+        className="flex items-center justify-center rounded-full transition-transform duration-200 cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed active:scale-95"
         aria-haspopup="menu"
         aria-expanded={open}
         aria-label="Attach"
@@ -57,7 +57,7 @@ export default function AttachMenu({ theme, disabled, onPick }) {
         <div
           role="menu"
           aria-label="Attach a file"
-          className="attach-menu absolute bottom-full right-0 mb-3 z-30 w-60 rounded-2xl p-1.5 backdrop-blur-md"
+          className="attach-menu absolute bottom-full right-0 mb-3 z-30 w-60 rounded-2xl p-1.5"
           style={{
             backgroundColor: theme.background,
             border: `1px solid ${border}`,
@@ -75,22 +75,22 @@ export default function AttachMenu({ theme, disabled, onPick }) {
             }
             @media (prefers-reduced-motion: reduce) { .attach-menu { animation: none !important; } }
           `}</style>
-          {OPTIONS.map(({ id, label, hint, accept, Icon, from, to }) => (
+          {OPTIONS.map(({ id, label, hint, accept, Icon }) => (
             <button
               key={id}
               type="button"
               role="menuitem"
               onClick={() => { setOpen(false); onPick(accept); }}
-              className="group w-full flex items-center gap-3 px-2.5 py-2 rounded-xl text-left transition-colors duration-150 cursor-pointer hover:bg-black/[0.07] focus-visible:bg-black/[0.07] focus-visible:outline-none active:scale-[0.98]"
+              className="group w-full flex items-center gap-3 px-2.5 py-2 rounded-xl text-left transition-[color,background-color,border-color,opacity,transform] duration-150 cursor-pointer hover:bg-black/[0.07] focus-visible:bg-black/[0.07] focus-visible:outline-none active:scale-[0.98]"
             >
               <span
-                className="w-10 h-10 rounded-xl flex items-center justify-center flex-shrink-0 shadow-sm transition-transform duration-150 group-hover:scale-105"
-                style={{ background: `linear-gradient(135deg, ${from}, ${to})` }}
+                className="w-10 h-10 rounded-xl flex items-center justify-center flex-shrink-0"
+                style={{ background: theme.isLight ? 'rgba(0,0,0,0.05)' : 'rgba(255,255,255,0.07)' }}
               >
-                <Icon className="w-5 h-5 text-white" aria-hidden="true" />
+                <Icon className="w-5 h-5" style={{ color: theme.otherMessageText }} aria-hidden="true" />
               </span>
               <span className="min-w-0 flex flex-col leading-tight">
-                <span className="text-sm font-semibold truncate" style={{ color: theme.otherMessageText }}>{label}</span>
+                <span className="text-sm font-medium truncate" style={{ color: theme.otherMessageText }}>{label}</span>
                 <span className="text-[11px] truncate opacity-60" style={{ color: theme.otherMessageText }}>{hint}</span>
               </span>
             </button>

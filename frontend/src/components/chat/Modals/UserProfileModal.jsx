@@ -71,8 +71,8 @@ const UserProfileModal = ({ userId, fallback, onClose }) => {
       <div className="absolute inset-0 glass-scrim" onClick={onClose} />
       <div role="dialog" aria-modal="true" className="glass-strong pop-in relative rounded-2xl w-full max-w-sm overflow-hidden flex flex-col max-h-[85vh]">
         <div className="p-5 border-b flex items-center justify-between" style={{ borderColor: border }}>
-          <h2 className="text-base font-bold" style={{ color: theme.otherMessageText }}>Profile</h2>
-          <button onClick={onClose} className="p-1.5 rounded-full transition-all">
+          <h2 className="text-base font-medium" style={{ color: theme.otherMessageText }}>Profile</h2>
+          <button onClick={onClose} className="p-1.5 rounded-full transition-[color,background-color,border-color,opacity,transform]">
             <X className="w-4 h-4" style={{ color: theme.otherUsernameColor }} />
           </button>
         </div>
@@ -80,7 +80,7 @@ const UserProfileModal = ({ userId, fallback, onClose }) => {
         <div className="p-6 overflow-y-auto custom-scrollbar">
           <div className="flex flex-col items-center gap-3 mb-5">
             <Avatar url={displayAvatar} name={displayName} size={24} />
-            <span className="text-lg font-bold" style={{ color: theme.otherMessageText }}>
+            <span className="text-lg font-medium" style={{ color: theme.otherMessageText }}>
               {displayName}
             </span>
           </div>
@@ -94,11 +94,11 @@ const UserProfileModal = ({ userId, fallback, onClose }) => {
           ) : (
             <div className="space-y-4">
               <div>
-                <p className="text-xs font-semibold opacity-60" style={{ color: theme.otherUsernameColor }}>Gender</p>
+                <p className="text-xs font-medium opacity-60" style={{ color: theme.otherUsernameColor }}>Gender</p>
                 <p className="text-sm mt-1" style={{ color: theme.otherMessageText }}>{genderLabel(profile?.gender)}</p>
               </div>
               <div>
-                <p className="text-xs font-semibold opacity-60" style={{ color: theme.otherUsernameColor }}>Bio</p>
+                <p className="text-xs font-medium opacity-60" style={{ color: theme.otherUsernameColor }}>Bio</p>
                 <p className="text-sm mt-1" style={{ color: theme.otherMessageText }}>{profile?.bio || 'No bio yet'}</p>
               </div>
             </div>
@@ -110,7 +110,7 @@ const UserProfileModal = ({ userId, fallback, onClose }) => {
             <button
               onClick={toggleBlock}
               disabled={blockBusy}
-              className="w-full py-3 rounded-xl text-sm font-bold flex items-center justify-center gap-2 disabled:opacity-50"
+              className="w-full py-3 rounded-xl text-sm font-medium flex items-center justify-center gap-2 disabled:opacity-50"
               style={{ color: isBlocked ? theme.otherMessageText : '#ef4444' }}
             >
               <Ban className="w-4 h-4" />

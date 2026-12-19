@@ -162,7 +162,7 @@ const JoinByInviteKeyForm = ({ onJoined, accent }) => {
           <KeyRound className="w-4 h-4" style={{ color: ringColor }} />
         </div>
         <div className="flex-1 min-w-0">
-          <div className="text-[15px] font-semibold leading-tight">Join a private group</div>
+          <div className="text-[15px] font-medium leading-tight">Join a private group</div>
           <div className="text-[13px] leading-tight mt-0.5" style={{ color: mutedText }}>
             {open ? 'Enter the 8-character invite key' : 'Tap to enter your invite key'}
           </div>
@@ -204,7 +204,7 @@ const JoinByInviteKeyForm = ({ onJoined, accent }) => {
                   autoCorrect="off"
                   spellCheck={false}
                   inputMode="text"
-                  className="flex-1 text-center font-bold uppercase outline-none transition-colors"
+                  className="flex-1 text-center font-medium uppercase outline-none transition-[color,background-color,border-color,opacity,transform]"
                   style={boxStyle(i)}
                 />
               ))}
@@ -214,7 +214,7 @@ const JoinByInviteKeyForm = ({ onJoined, accent }) => {
               type="button"
               onClick={handleJoin}
               disabled={joining || !canSubmit}
-              className="w-full py-2.5 text-[13.5px] font-semibold rounded-[10px] transition-all disabled:opacity-40 disabled:cursor-not-allowed"
+              className="w-full py-2.5 text-[13.5px] font-medium rounded-[10px] transition-[color,background-color,border-color,opacity,transform] disabled:opacity-40 disabled:cursor-not-allowed"
               style={{ backgroundColor: ringColor, color: theme.onPrimary, border: 'none' }}
             >
               {joining ? 'Joining…' : 'Join group'}

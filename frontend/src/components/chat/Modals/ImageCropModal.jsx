@@ -292,7 +292,7 @@ const ImageCropModal = ({ file, shape = 'round', title = 'Adjust picture', onCan
 
   const neumorph = isLight ? '0 1px 2px rgba(0,0,0,0.08)' : '0 1px 2px rgba(0,0,0,0.35)'; // flat, subtle
   const iconButton =
-    'flex h-10 w-10 items-center justify-center rounded-full transition-all hover:brightness-110 active:scale-95 disabled:opacity-50';
+    'flex h-10 w-10 items-center justify-center rounded-full transition-[color,background-color,border-color,opacity,transform] hover:brightness-110 active:scale-95 disabled:opacity-50';
   const iconButtonStyle = { backgroundColor: theme.background, boxShadow: neumorph, color: theme.otherUsernameColor };
   const labelStyle = { color: theme.otherUsernameColor };
 
@@ -307,10 +307,10 @@ const ImageCropModal = ({ file, shape = 'round', title = 'Adjust picture', onCan
         className="glass-strong pop-in relative flex max-h-[95vh] w-full max-w-md flex-col overflow-hidden rounded-2xl"
       >
         <div className="flex items-center justify-between border-b px-5 py-4" style={{ borderColor: isLight ? '#cbd5e0' : '#4a5568' }}>
-          <h2 className="text-lg font-bold" style={{ color: theme.otherMessageText }}>
+          <h2 className="text-lg font-medium" style={{ color: theme.otherMessageText }}>
             {title}
           </h2>
-          <button type="button" onClick={onCancel} aria-label="Cancel" className="rounded-full p-2 transition-all" style={{ backgroundColor: theme.background, boxShadow: neumorph }}>
+          <button type="button" onClick={onCancel} aria-label="Cancel" className="rounded-full p-2 transition-[color,background-color,border-color,opacity,transform]" style={{ backgroundColor: theme.background, boxShadow: neumorph }}>
             <X className="h-5 w-5" style={labelStyle} />
           </button>
         </div>
@@ -388,7 +388,7 @@ const ImageCropModal = ({ file, shape = 'round', title = 'Adjust picture', onCan
               <RotateCcw className="h-5 w-5" />
             </button>
             <div className="flex-1">
-              <div className="mb-1 flex items-center justify-between text-xs font-semibold" style={labelStyle}>
+              <div className="mb-1 flex items-center justify-between text-xs font-medium" style={labelStyle}>
                 <span>Straighten</span>
                 <span className="tabular-nums">{fine > 0 ? '+' : ''}{fine.toFixed(1)}°</span>
               </div>
@@ -420,7 +420,7 @@ const ImageCropModal = ({ file, shape = 'round', title = 'Adjust picture', onCan
             type="button"
             onClick={onCancel}
             disabled={isApplying}
-            className="flex-1 rounded-2xl py-3 font-bold transition-all disabled:opacity-50"
+            className="flex-1 rounded-2xl py-3 font-medium transition-[color,background-color,border-color,opacity,transform] disabled:opacity-50"
             style={{ backgroundColor: theme.background, color: theme.otherMessageText, boxShadow: neumorph }}
           >
             Cancel
@@ -429,7 +429,7 @@ const ImageCropModal = ({ file, shape = 'round', title = 'Adjust picture', onCan
             type="button"
             onClick={apply}
             disabled={!ready || isApplying}
-            className="flex flex-1 items-center justify-center gap-2 rounded-2xl py-3 font-bold transition-all disabled:opacity-50"
+            className="flex flex-1 items-center justify-center gap-2 rounded-2xl py-3 font-medium transition-[color,background-color,border-color,opacity,transform] disabled:opacity-50"
             style={{ backgroundColor: theme.background, color: accent, boxShadow: neumorph }}
           >
             {isApplying ? <LoaderMini className="h-5 w-5 animate-spin" /> : <Check className="h-5 w-5" />}

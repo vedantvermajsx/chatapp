@@ -7,7 +7,7 @@ const Checkbox = forwardRef(({ className, ...props }, ref) => (
   <CheckboxPrimitive.Root
     ref={ref}
     className={cn(
-      'peer h-4 w-4 shrink-0 rounded-[4px] border border-border shadow-sm transition-colors outline-none',
+      'peer h-4 w-4 shrink-0 rounded-[4px] border border-border shadow-sm transition-[color,background-color,border-color,opacity,transform] outline-none',
       'focus-visible:ring-4 focus-visible:ring-primary/15',
       'disabled:cursor-not-allowed disabled:opacity-50',
       'data-[state=checked]:bg-primary data-[state=checked]:border-primary data-[state=checked]:text-primary-foreground',

@@ -17,7 +17,7 @@ const SidebarSearch = ({ searchQuery, setSearchQuery }) => {
           placeholder="Find or start a conversation"
           value={searchQuery}
           onChange={(e) => setSearchQuery(e.target.value)}
-          className="w-full pl-9 pr-8 py-[6px] rounded-md border-none text-[14px] transition-all leading-5"
+          className="w-full pl-9 pr-8 py-[6px] rounded-md border-none text-[14px] transition-[color,background-color,border-color,opacity,transform] leading-5"
           style={{
             backgroundColor: searchBg,
             color: theme.isLight ? '#313338' : '#dbdee1',

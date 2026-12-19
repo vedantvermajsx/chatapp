@@ -8,7 +8,7 @@ const Avatar = ({ url, name, gender, size = 12, mdSize, isOnline, lastSeen, styl
   return (
     <div className="relative">
       <div
-        className={`w-${size} h-${size} ${mdSize ? `md:w-${mdSize} md:h-${mdSize}` : ''} rounded-full flex items-center justify-center font-bold overflow-hidden flex-shrink-0`}
+        className={`w-${size} h-${size} ${mdSize ? `md:w-${mdSize} md:h-${mdSize}` : ''} rounded-full flex items-center justify-center font-medium overflow-hidden flex-shrink-0`}
         style={{
           boxShadow: getShadow(theme.isLight, false, 2, 4),
           ...style

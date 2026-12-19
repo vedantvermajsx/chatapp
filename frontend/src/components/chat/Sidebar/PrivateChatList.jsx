@@ -14,7 +14,7 @@ const PrivateChatList = memo(function PrivateChatList({ privateChats = [], curre
       <button
         type="button"
         onClick={() => setCollapsed(c => !c)}
-        className="w-full flex items-center gap-0.5 px-2 py-1 group transition-colors"
+        className="w-full flex items-center gap-0.5 px-2 py-1 group transition-[color,background-color,border-color,opacity,transform]"
         style={{ color: headerColor }}
         onMouseEnter={(e) => { e.currentTarget.style.color = theme.isLight ? '#060607' : '#f2f3f5'; }}
         onMouseLeave={(e) => { e.currentTarget.style.color = headerColor; }}
@@ -23,7 +23,7 @@ const PrivateChatList = memo(function PrivateChatList({ privateChats = [], curre
           ? <ChevronRight className="w-3 h-3 flex-shrink-0" strokeWidth={2.5} />
           : <ChevronDown className="w-3 h-3 flex-shrink-0" strokeWidth={2.5} />
         }
-        <span className="text-[12px] font-bold uppercase tracking-wide leading-tight truncate">
+        <span className="text-[12px] font-medium leading-tight truncate">
           Direct Messages
         </span>
         <span className="ml-auto opacity-0 group-hover:opacity-100 transition-opacity">

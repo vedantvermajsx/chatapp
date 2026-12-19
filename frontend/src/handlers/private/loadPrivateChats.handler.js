@@ -15,7 +15,7 @@ async function decryptLastMessage(lastMessage, selfId, privateKeyPem) {
   const wrappedKeyForMe = isOwn ? senderKeyWrapped : receiverKeyWrapped;
 
   if (!wrappedKeyForMe || !privateKeyPem) {
-    return { ...rest, content: '🔒 Encrypted message' };
+    return { ...rest, content: 'Encrypted message' };
   }
 
   try {
@@ -23,7 +23,7 @@ async function decryptLastMessage(lastMessage, selfId, privateKeyPem) {
     return { ...rest, content: decryptedContent };
   } catch (err) {
     console.error('[loadPrivateChats] lastMessage decrypt failed:', err.message);
-    return { ...rest, content: '🔒 Encrypted message' };
+    return { ...rest, content: 'Encrypted message' };
   }
 }
 

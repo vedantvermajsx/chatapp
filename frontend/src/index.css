@@ -64,11 +64,11 @@
 }
 
 .animate-fade-in-left {
-    animation: fadeInLeft 0.3s ease-out;
+    animation: fadeInLeft 0.3s var(--ease-out);
 }
 
 .animate-bubble-in {
-    animation: bubbleIn 0.2s ease-out;
+    animation: bubbleIn 0.2s var(--ease-out);
 }
 
 /* Slow continuous "breathing" zoom on the hero video, layered underneath
@@ -87,7 +87,7 @@
 }
 
 .hero-video-ambient {
-    animation: hero-video-zoom 24s ease-in-out infinite;
+    animation: none;
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -399,7 +399,7 @@ body,
     }
 }
 
-/* ================= Liquid Glass =================
+/* ================= Surfaces =================
    Vars (--g-*) are set once per theme change in ThemeContext.
    Surfaces are translucent, blurred and saturated, with a thin specular rim
    (inset top highlight) and a soft drop shadow. Clean, Telegram-like restraint:
@@ -407,22 +407,19 @@ body,
 :root {
     --g-bg: #1e1f22;
     --g-fg: #fff;
-    --g-accent: #5865f2;
+    --g-accent: #16a34a;
     --g-line: rgba(255, 255, 255, 0.09);
-    --g-hi: rgba(255, 255, 255, 0.10);
+    --g-hi: rgba(255, 255, 255, 0.06);
     --g-shadow: rgba(0, 0, 0, 0.30);
-    --glass-blur: 22px;
+    --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+    --glass-blur: 0px;
     --glass-sat: 180%;
-    --glass-rim: rgba(255, 255, 255, 0.14);
+    --glass-rim: rgba(255, 255, 255, 0.08);
     --glass-rim-soft: rgba(255, 255, 255, 0.05);
 }
 
 body {
-    /* Soft colour wells behind the UI so the glass has something to refract. */
-    background-image:
-        radial-gradient(60vmax 50vmax at 8% -10%, color-mix(in srgb, var(--g-accent) 14%, transparent), transparent 62%),
-        radial-gradient(55vmax 45vmax at 100% 105%, color-mix(in srgb, var(--g-accent) 10%, transparent), transparent 60%);
-    background-attachment: fixed;
+    background-color: var(--g-bg);
 }
 
 @layer components {
@@ -432,21 +429,19 @@ body {
     .glass-lite,
     .glass-sidebar,
     .glass-input {
-        -webkit-backdrop-filter: blur(var(--glass-blur)) saturate(var(--glass-sat));
-        backdrop-filter: blur(var(--glass-blur)) saturate(var(--glass-sat));
         border: 0;
     }
 
     /* Top bars: lightest, content scrolls beneath it */
     .glass {
-        background-color: color-mix(in srgb, var(--g-bg) 58%, transparent);
+        background-color: color-mix(in srgb, var(--g-fg) 3%, var(--g-bg));
         box-shadow: inset 0 -1px 0 var(--g-line);
     }
 
     /* Modals / popovers / drawers */
     .glass-strong {
         --glass-blur: 30px;
-        background-color: color-mix(in srgb, var(--g-bg) 78%, transparent);
+        background-color: color-mix(in srgb, var(--g-fg) 3%, var(--g-bg));
         border: 1px solid var(--g-line);
         box-shadow:
             inset 0 1px 0 var(--glass-rim),
@@ -457,19 +452,19 @@ body {
     /* Small controls */
     .glass-lite {
         --glass-blur: 14px;
-        background-color: color-mix(in srgb, var(--g-fg) 8%, transparent);
+        background-color: color-mix(in srgb, var(--g-fg) 7%, var(--g-bg));
         box-shadow: inset 0 1px 0 var(--glass-rim), inset 0 0 0 1px var(--glass-rim-soft);
     }
 
     /* Chat list column */
     .glass-sidebar {
-        background-color: color-mix(in srgb, var(--g-bg) 66%, transparent);
+        background-color: color-mix(in srgb, var(--g-fg) 3%, var(--g-bg));
         box-shadow: inset -1px 0 0 var(--g-line);
     }
 
     /* Floating composer pill */
     .glass-input {
-        background-color: color-mix(in srgb, var(--g-bg) 70%, transparent);
+        background-color: color-mix(in srgb, var(--g-fg) 3%, var(--g-bg));
         border: 1px solid var(--g-line);
         box-shadow:
             inset 0 1px 0 var(--glass-rim);
@@ -490,9 +485,7 @@ body {
 
 .glass-scrim {
     background: color-mix(in srgb, #000 38%, transparent);
-    -webkit-backdrop-filter: blur(6px);
-    backdrop-filter: blur(6px);
-}
+    }
 
 /* Chat canvas: faint accent glow so message-list glass has depth */
 .ambient {
@@ -505,9 +498,6 @@ body {
     inset: 0;
     z-index: 0;
     pointer-events: none;
-    background:
-        radial-gradient(70% 45% at 85% 0%, color-mix(in srgb, var(--g-accent) 7%, transparent), transparent 70%),
-        radial-gradient(60% 40% at 0% 100%, color-mix(in srgb, var(--g-accent) 5%, transparent), transparent 70%);
 }
 
 /* Message bubbles: soft gloss rim */
@@ -521,9 +511,7 @@ body {
 }
 
 [data-sonner-toast] {
-    -webkit-backdrop-filter: blur(24px) saturate(180%);
-    backdrop-filter: blur(24px) saturate(180%);
-    background-color: color-mix(in srgb, var(--g-bg) 74%, transparent) !important;
+    background-color: color-mix(in srgb, var(--g-fg) 3%, var(--g-bg)) !important;
     color: var(--g-fg) !important;
     border: 1px solid var(--g-line) !important;
     border-radius: 16px !important;
@@ -552,23 +540,13 @@ body {
 }
 
 [data-sonner-toast] [data-close-button] {
-    background: color-mix(in srgb, var(--g-bg) 85%, transparent) !important;
+    background: var(--g-bg) !important;
     border-color: var(--g-line) !important;
     color: var(--g-fg) !important;
 }
 
 /* Fallbacks: no backdrop-filter support, or user asked for reduced transparency */
-@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
-
-    .glass,
-    .glass-sidebar,
-    .glass-input {
-        background-color: var(--g-bg);
-    }
-
-    .glass-strong {
-        background-color: color-mix(in srgb, var(--g-fg) 6%, var(--g-bg));
-    }
+@supports not ((}
 
     [data-sonner-toast] {
         background-color: var(--g-bg) !important;
@@ -598,9 +576,7 @@ body {
     .glass-input,
     .glass-scrim,
     [data-sonner-toast] {
-        -webkit-backdrop-filter: none;
-        backdrop-filter: none;
-    }
+        }
 
     [data-sonner-toast] {
         background-color: var(--g-bg) !important;
@@ -770,7 +746,7 @@ input::-webkit-credentials-auto-fill-button {
 
 .mk-link:hover {
     color: var(--g-fg);
-    background-color: color-mix(in srgb, var(--g-fg) 8%, transparent);
+    background-color: color-mix(in srgb, var(--g-fg) 7%, var(--g-bg));
 }
 
 .mk-link-plain {
@@ -813,9 +789,7 @@ input::-webkit-credentials-auto-fill-button {
 }
 
 .mk-btn-glass {
-    background: color-mix(in srgb, var(--g-fg) 8%, transparent);
-    -webkit-backdrop-filter: blur(14px) saturate(180%);
-    backdrop-filter: blur(14px) saturate(180%);
+    background: color-mix(in srgb, var(--g-fg) 7%, var(--g-bg));
     box-shadow: inset 0 1px 0 var(--glass-rim), inset 0 0 0 1px var(--glass-rim-soft);
 }
 
@@ -833,15 +807,13 @@ input::-webkit-credentials-auto-fill-button {
 }
 
 .mk-icon-btn:hover {
-    background: color-mix(in srgb, var(--g-fg) 8%, transparent);
+    background: color-mix(in srgb, var(--g-fg) 7%, var(--g-bg));
 }
 
 .mk-card {
     border-radius: 22px;
     padding: 22px;
     background-color: color-mix(in srgb, var(--g-fg) 5%, transparent);
-    -webkit-backdrop-filter: blur(8px) saturate(70%);
-    backdrop-filter: blur(8px) saturate(70%);
     border: 0px solid var(--g-line);
 }
 

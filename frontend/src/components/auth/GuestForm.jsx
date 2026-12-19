@@ -120,8 +120,8 @@ function GuestForm({ setCurrForm }) {
                             disabled={isLoading}
                             className={cn(
                                 'appearance-none flex h-11 w-full rounded-xl border border-input bg-secondary/50 pl-3.5 pr-9 py-2.5 text-[14px] font-sans text-foreground',
-                                'transition-all duration-150 outline-none ring-0',
-                                'focus:bg-background focus:border-foreground/30 focus:shadow-[0_0_0_3px_rgba(0,0,0,0.07)]',
+                                'transition-[color,background-color,border-color,opacity,transform] duration-150 outline-none ring-0',
+                                'focus:bg-background focus:border-foreground/30 focus-visible:ring-1 focus-visible:ring-foreground/20',
                                 'disabled:cursor-not-allowed disabled:opacity-50'
                             )}
                         >
@@ -152,7 +152,7 @@ function GuestForm({ setCurrForm }) {
                             to="/terms"
                             target="_blank"
                             rel="noopener noreferrer"
-                            className="font-semibold text-foreground hover:underline underline-offset-2"
+                            className="font-medium text-foreground hover:underline underline-offset-2"
                         >
                             Terms and Conditions
                         </Link>
@@ -168,7 +168,7 @@ function GuestForm({ setCurrForm }) {
                 Want a full account?{' '}
                 <button
                     onClick={() => setCurrForm(2)}
-                    className="font-semibold text-foreground hover:underline underline-offset-2"
+                    className="font-medium text-foreground hover:underline underline-offset-2"
                 >
                     Register
                 </button>
